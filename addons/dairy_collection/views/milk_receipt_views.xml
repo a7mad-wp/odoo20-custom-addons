@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_milk_receipt_list" model="ir.ui.view">
+        <field name="name">dairy.milk.receipt.list</field>
+        <field name="model">dairy.milk.receipt</field>
+        <field name="arch" type="xml">
+            <list string="Milk Receipts"
+                  decoration-info="state == 'draft'"
+                  decoration-success="state == 'paid'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="supplier_id"/>
+                <field name="shift"/>
+                <field name="milk_type"/>
+                <field name="quantity_kg" sum="Total Quantity"/>
+                <field name="fat_percentage"/>
+                <field name="unit_price"/>
+                <field name="total_amount" sum="Total Amount"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_receipt_form" model="ir.ui.view">
+        <field name="name">dairy.milk.receipt.form</field>
+        <field name="model">dairy.milk.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Milk Collection Receipt">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_mark_paid" string="Mark as Paid" type="object"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('paid', 'cancelled')"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="supplier_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="shift" readonly="state != 'draft'"/>
+                            <field name="milk_type" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="quantity_kg" readonly="state != 'draft'"/>
+                            <field name="fat_percentage" readonly="state != 'draft'"/>
+                            <field name="unit_price" readonly="state != 'draft'"/>
+                            <field name="total_amount"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Quality notes or remarks..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_receipt_search" model="ir.ui.view">
+        <field name="name">dairy.milk.receipt.search</field>
+        <field name="model">dairy.milk.receipt</field>
+        <field name="arch" type="xml">
+            <search string="Search Milk Receipts">
+                <field name="name"/>
+                <field name="supplier_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Buffalo Milk" name="buffalo" domain="[('milk_type', '=', 'buffalo')]"/>
+                <filter string="Cow Milk" name="cow" domain="[('milk_type', '=', 'cow')]"/>
+                <group>
+                    <filter string="Supplier" name="group_supplier" context="{'group_by': 'supplier_id'}"/>
+                    <filter string="Milk Type" name="group_milk_type" context="{'group_by': 'milk_type'}"/>
+                    <filter string="Shift" name="group_shift" context="{'group_by': 'shift'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_milk_receipt" model="ir.actions.act_window">
+        <field name="name">Milk Receipts</field>
+        <field name="res_model">dairy.milk.receipt</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dairy_root" name="Dairy" sequence="10"/>
+    <menuitem id="menu_dairy_collection" name="Milk Receipts"
+              parent="menu_dairy_root" action="action_dairy_milk_receipt" sequence="10"/>
+</odoo>

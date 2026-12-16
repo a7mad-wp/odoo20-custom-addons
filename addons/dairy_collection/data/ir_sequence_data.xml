@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_dairy_milk_receipt" model="ir.sequence">
+        <field name="name">Milk Collection Receipt</field>
+        <field name="code">dairy.milk.receipt</field>
+        <field name="prefix">MRC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
