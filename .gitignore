@@ -1,0 +1,11 @@
+# حماية ملف Odoo Enterprise .deb الضخم والمرخص
+*.deb
+
+# حماية الإعدادات وكلمات السر المحلية
+config/odoo.conf
+
+# ملفات Python المؤقتة
+__pycache__/
+*.py[cod]
+*.pyc
+.env
