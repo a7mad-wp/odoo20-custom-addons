@@ -13,17 +13,17 @@ class DairyMilkDelivery(models.Model):
     )
     customer_id = fields.Many2one(
         'res.partner',
-        string='Customer',
+        string='Customer', index=True,
         required=True,
         domain="[('is_milk_customer', '=', True)]",
         tracking=True,
     )
     date = fields.Date(
-        string='Delivery Date', required=True, default=fields.Date.context_today, tracking=True
+        string='Delivery Date', index=True, required=True, default=fields.Date.context_today, tracking=True
     )
     milk_type = fields.Selection(
         [('cow', 'Cow Milk'), ('buffalo', 'Buffalo Milk')],
-        string='Milk Type',
+        string='Milk Type', index=True,
         required=True,
         default='buffalo',
         tracking=True,
@@ -44,13 +44,13 @@ class DairyMilkDelivery(models.Model):
             ('delivered', 'Delivered'),
             ('cancelled', 'Cancelled'),
         ],
-        string='Status',
+        string='Status', index=True,
         default='draft',
         required=True,
         tracking=True,
     )
     company_id = fields.Many2one(
-        'res.company', string='Company', required=True, default=lambda self: self.env.company
+        'res.company', string='Company', index=True, required=True, default=lambda self: self.env.company
     )
     notes = fields.Text(string='Notes')
 

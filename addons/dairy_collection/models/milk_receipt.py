@@ -13,13 +13,13 @@ class DairyMilkReceipt(models.Model):
     )
     supplier_id = fields.Many2one(
         'res.partner',
-        string='Supplier',
+        string='Supplier', index=True,
         required=True,
         domain="[('is_milk_supplier', '=', True)]",
         tracking=True,
     )
     date = fields.Date(
-        string='Receipt Date', required=True, default=fields.Date.context_today, tracking=True
+        string='Receipt Date', index=True, required=True, default=fields.Date.context_today, tracking=True
     )
     shift = fields.Selection(
         [('morning', 'Morning'), ('evening', 'Evening')],
@@ -29,7 +29,7 @@ class DairyMilkReceipt(models.Model):
     )
     milk_type = fields.Selection(
         [('cow', 'Cow Milk'), ('buffalo', 'Buffalo Milk')],
-        string='Milk Type',
+        string='Milk Type', index=True,
         required=True,
         default='buffalo',
         tracking=True,
@@ -47,13 +47,13 @@ class DairyMilkReceipt(models.Model):
             ('paid', 'Paid'),
             ('cancelled', 'Cancelled'),
         ],
-        string='Status',
+        string='Status', index=True,
         default='draft',
         required=True,
         tracking=True,
     )
     company_id = fields.Many2one(
-        'res.company', string='Company', required=True, default=lambda self: self.env.company
+        'res.company', string='Company', index=True, required=True, default=lambda self: self.env.company
     )
     notes = fields.Text(string='Notes')
 
