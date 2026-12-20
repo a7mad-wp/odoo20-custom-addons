@@ -1,0 +1,85 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: dairy_collection
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_root
+msgid "Dairy"
+msgstr "الألبان"
+
+#. module: dairy_collection
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
+msgid "Milk Receipts"
+msgstr "إيصالات استلام الألبان"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__supplier_id
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__date
+msgid "Receipt Date"
+msgstr "تاريخ الاستلام"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__shift
+msgid "Shift"
+msgstr "الوردية"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__milk_type
+msgid "Milk Type"
+msgstr "نوع اللبن"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__quantity_kg
+msgid "Quantity (kg)"
+msgstr "الكمية (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__fat_percentage
+msgid "Fat %"
+msgstr "نسبة الدسم %"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__unit_price
+msgid "Unit Price"
+msgstr "سعر الكيلو"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__total_amount
+msgid "Total Amount"
+msgstr "الإجمالي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__is_milk_supplier
+msgid "Milk Supplier"
+msgstr "مورد ألبان"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__default_milk_price
+msgid "Default Milk Price (per kg)"
+msgstr "سعر الكيلو الافتراضي"
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_bulk_price_wizard
+msgid "Bulk Update Unit Price"
+msgstr "تحديث سعر الكيلو جماعياً"

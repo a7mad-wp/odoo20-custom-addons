@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_bulk_price_wizard_form" model="ir.ui.view">
+        <field name="name">dairy.bulk.price.wizard.form</field>
+        <field name="model">dairy.bulk.price.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Update Unit Price">
+                <group>
+                    <field name="new_unit_price"/>
+                </group>
+                <footer>
+                    <button name="action_apply" string="Apply Price" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_bulk_price_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Update Unit Price</field>
+        <field name="res_model">dairy.bulk.price.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_dairy_milk_receipt"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

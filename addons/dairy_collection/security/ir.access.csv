@@ -1,2 +1,4 @@
 id,name,model_id,group_id/id,operation,domain
-access_dairy_milk_receipt_user,dairy.milk.receipt user,dairy.milk.receipt,base.group_user,crud,
+access_dairy_milk_receipt_user,dairy.milk.receipt user,dairy.milk.receipt,dairy_collection.group_dairy_user,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_milk_receipt_manager,dairy.milk.receipt manager,dairy.milk.receipt,dairy_collection.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_bulk_price_wizard_manager,dairy.bulk.price.wizard manager,dairy.bulk.price.wizard,dairy_collection.group_dairy_manager,crud,
