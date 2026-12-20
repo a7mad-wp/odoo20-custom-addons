@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_milk_analysis_pivot" model="ir.ui.view">
+        <field name="name">dairy.milk.analysis.pivot</field>
+        <field name="model">dairy.milk.analysis</field>
+        <field name="arch" type="xml">
+            <pivot string="Milk In/Out &amp; Profit Analysis">
+                <field name="milk_type" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="in_qty" type="measure"/>
+                <field name="out_qty" type="measure"/>
+                <field name="net_qty" type="measure"/>
+                <field name="purchase_amount" type="measure"/>
+                <field name="sale_amount" type="measure"/>
+                <field name="profit" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_analysis_graph" model="ir.ui.view">
+        <field name="name">dairy.milk.analysis.graph</field>
+        <field name="model">dairy.milk.analysis</field>
+        <field name="arch" type="xml">
+            <graph string="Milk Stock &amp; Profit" type="bar">
+                <field name="milk_type"/>
+                <field name="net_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_dairy_milk_analysis" model="ir.actions.act_window">
+        <field name="name">Milk Analysis (In/Out &amp; Profit)</field>
+        <field name="res_model">dairy.milk.analysis</field>
+        <field name="view_mode">pivot,graph</field>
+    </record>
+
+    <menuitem id="menu_dairy_reporting" name="Reporting"
+              parent="dairy_collection.menu_dairy_root" sequence="30"/>
+    <menuitem id="menu_dairy_milk_analysis" name="Milk Analysis"
+              parent="menu_dairy_reporting" action="action_dairy_milk_analysis" sequence="10"/>
+</odoo>

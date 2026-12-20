@@ -10,6 +10,7 @@
         'data/ir_sequence_data.xml',
         'views/res_partner_views.xml',
         'views/milk_delivery_views.xml',
+        'report/milk_analysis_views.xml',
     ],
     'application': True,
     'installable': True,

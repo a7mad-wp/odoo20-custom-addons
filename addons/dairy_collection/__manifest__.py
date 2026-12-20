@@ -12,6 +12,7 @@
         'views/res_partner_views.xml',
         'views/milk_receipt_views.xml',
         'wizard/bulk_price_wizard_views.xml',
+        'report/milk_receipt_report.xml',
     ],
     'application': True,
     'installable': True,

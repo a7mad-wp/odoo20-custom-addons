@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 access_dairy_milk_delivery_user,dairy.milk.delivery user,dairy.milk.delivery,dairy_collection.group_dairy_user,cru,"[('company_id', 'in', company_ids)]"
 access_dairy_milk_delivery_manager,dairy.milk.delivery manager,dairy.milk.delivery,dairy_collection.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_milk_analysis_user,dairy.milk.analysis user,dairy.milk.analysis,dairy_collection.group_dairy_user,r,"[('company_id', 'in', company_ids)]"
+access_dairy_milk_analysis_manager,dairy.milk.analysis manager,dairy.milk.analysis,dairy_collection.group_dairy_manager,r,"[('company_id', 'in', company_ids)]"
