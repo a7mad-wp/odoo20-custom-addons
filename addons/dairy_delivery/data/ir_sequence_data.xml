@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_dairy_milk_delivery" model="ir.sequence">
+        <field name="name">Milk Delivery Order</field>
+        <field name="code">dairy.milk.delivery</field>
+        <field name="prefix">MDL/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

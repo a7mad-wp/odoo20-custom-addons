@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_dairy_customer" model="ir.ui.view">
+        <field name="name">res.partner.form.dairy.customer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="dairy_collection.view_partner_form_dairy_supplier"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_milk_price']" position="after">
+                <field name="is_milk_customer"/>
+                <field name="default_sale_price" invisible="not is_milk_customer"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
