@@ -10,8 +10,15 @@
         'data/ir_sequence_data.xml',
         'views/res_partner_views.xml',
         'views/milk_delivery_views.xml',
+        'views/dairy_dashboard_views.xml',
         'report/milk_analysis_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'dairy_delivery/static/src/dashboard/dairy_dashboard.js',
+            'dairy_delivery/static/src/dashboard/dairy_dashboard.xml',
+        ],
+    },
     'application': True,
     'installable': True,
     'license': 'LGPL-3',

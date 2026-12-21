@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dairy_delivery.DairyDashboard">
+        <div class="o_dairy_dashboard p-4 h-100 overflow-auto">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                <h2 class="m-0 fw-bold">🥛 Dairy Operations Live Dashboard (OWL 3)</h2>
+                <div class="d-flex gap-2">
+                    <div class="btn-group">
+                        <button class="btn"
+                                t-att-class="this.state.milkType === 'all' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => this.setFilter('all')">All Milk</button>
+                        <button class="btn"
+                                t-att-class="this.state.milkType === 'buffalo' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => this.setFilter('buffalo')">Buffalo</button>
+                        <button class="btn"
+                                t-att-class="this.state.milkType === 'cow' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => this.setFilter('cow')">Cow</button>
+                    </div>
+                    <button class="btn btn-success" t-on-click="() => this.onRefresh()">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card border-primary h-100 shadow-sm" style="cursor:pointer;" t-on-click="() => this.openReceipts()">
+                        <div class="card-body">
+                            <div class="text-muted small">Total Received (kg)</div>
+                            <h2 class="fw-bold text-primary my-2"><t t-esc="this.state.inQty"/> kg</h2>
+                            <div class="small text-muted">Cost: <t t-esc="this.state.purchaseAmount"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-info h-100 shadow-sm" style="cursor:pointer;" t-on-click="() => this.openDeliveries()">
+                        <div class="card-body">
+                            <div class="text-muted small">Total Delivered (kg)</div>
+                            <h2 class="fw-bold text-info my-2"><t t-esc="this.state.outQty"/> kg</h2>
+                            <div class="small text-muted">Revenue: <t t-esc="this.state.saleAmount"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-warning h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Net Available Stock</div>
+                            <h2 class="fw-bold text-warning my-2"><t t-esc="this.state.netQty"/> kg</h2>
+                            <div class="small text-muted">In − Out Balance</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-success h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Net Profit</div>
+                            <h2 class="fw-bold text-success my-2"><t t-esc="this.state.profit"/></h2>
+                            <div class="small text-muted">Revenue − Purchase Cost</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
