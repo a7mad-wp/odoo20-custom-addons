@@ -9,6 +9,7 @@
         'security/dairy_security.xml',
         'security/ir.access.csv',
         'data/ir_sequence_data.xml',
+        'data/api_config_data.xml',
         'views/res_partner_views.xml',
         'views/milk_receipt_views.xml',
         'wizard/bulk_price_wizard_views.xml',
