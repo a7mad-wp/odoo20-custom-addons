@@ -1,0 +1,21 @@
+{
+    "name": "Dairy ERP Core",
+    "version": "20.0.1.0.0",
+    "category": "Operations/Dairy",
+    "summary": "Core engine for Dairy ERP: Accounting Weeks, Shift Closures, Maker-Checker Approvals, Price History & Price Masking",
+    "author": "Ahmed Magdy",
+    "license": "LGPL-3",
+    "depends": ["base", "mail"],
+    "data": [
+        "security/dairy_core_security.xml",
+        "security/ir.access.csv",
+        "views/res_partner_views.xml",
+        "views/accounting_week_views.xml",
+        "views/shift_closure_views.xml",
+        "views/approval_request_views.xml",
+        "views/price_history_views.xml",
+        "views/dairy_core_menus.xml",
+    ],
+    "installable": True,
+    "application": True,
+}

@@ -1,8 +1,8 @@
 {
     'name': 'Dairy Delivery',
-    'version': '20.0.1.0.0',
-    'summary': 'Manage milk delivery orders to factories/customers with live stock check',
-    'category': 'Operations',
+    'version': '20.0.2.0.0',
+    'summary': 'Milk delivery (Fixed/Pont, transport, credit limit), internal factory transfers, SQL report & OWL 3 Dashboard',
+    'category': 'Operations/Dairy',
     'author': 'Ahmed Magdy',
     'depends': ['dairy_collection', 'mail'],
     'data': [
@@ -11,6 +11,7 @@
         'views/res_partner_views.xml',
         'views/milk_delivery_views.xml',
         'views/dairy_dashboard_views.xml',
+        'views/internal_transfer_views.xml',
         'report/milk_analysis_views.xml',
     ],
     'assets': {
@@ -19,7 +20,7 @@
             'dairy_delivery/static/src/dashboard/dairy_dashboard.xml',
         ],
     },
-    'application': True,
+    'application': False,
     'installable': True,
     'license': 'LGPL-3',
 }

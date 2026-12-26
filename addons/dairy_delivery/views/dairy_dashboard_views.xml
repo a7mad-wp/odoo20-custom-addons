@@ -4,8 +4,4 @@
         <field name="name">Dairy Dashboard</field>
         <field name="tag">dairy_delivery.dashboard</field>
     </record>
-
-    <menuitem id="menu_dairy_dashboard" name="Dashboard"
-              parent="dairy_collection.menu_dairy_root"
-              action="action_dairy_dashboard" sequence="1"/>
 </odoo>

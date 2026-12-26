@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Treasury Accounts -->
+    <record id="view_dairy_treasury_account_list" model="ir.ui.view">
+        <field name="name">dairy.treasury.account.list</field>
+        <field name="model">dairy.treasury.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="account_type"/>
+                <field name="account_number"/>
+                <field name="opening_balance"/>
+                <field name="current_balance" sum="Total Balance"/>
+                <field name="is_default"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_treasury_account_form" model="ir.ui.view">
+        <field name="name">dairy.treasury.account.form</field>
+        <field name="model">dairy.treasury.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="account_type"/>
+                            <field name="account_number"/>
+                        </group>
+                        <group>
+                            <field name="opening_balance"/>
+                            <field name="current_balance"/>
+                            <field name="is_default"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_treasury_account_search" model="ir.ui.view">
+        <field name="name">dairy.treasury.account.search</field>
+        <field name="model">dairy.treasury.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <group>
+                    <filter string="Type" name="grp_type" context="{'group_by': 'account_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_treasury_account" model="ir.actions.act_window">
+        <field name="name">Treasury Accounts</field>
+        <field name="res_model">dairy.treasury.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 2. Treasury Transfers -->
+    <record id="view_dairy_treasury_transfer_list" model="ir.ui.view">
+        <field name="name">dairy.treasury.transfer.list</field>
+        <field name="model">dairy.treasury.transfer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="transfer_date"/>
+                <field name="from_treasury_id"/>
+                <field name="to_treasury_id"/>
+                <field name="amount" sum="Total Transferred"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_treasury_transfer_form" model="ir.ui.view">
+        <field name="name">dairy.treasury.transfer.form</field>
+        <field name="model">dairy.treasury.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="transfer_date"/>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="from_treasury_id"/>
+                            <field name="to_treasury_id"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_treasury_transfer_search" model="ir.ui.view">
+        <field name="name">dairy.treasury.transfer.search</field>
+        <field name="model">dairy.treasury.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="from_treasury_id"/>
+                <field name="to_treasury_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_treasury_transfer" model="ir.actions.act_window">
+        <field name="name">Treasury Transfers</field>
+        <field name="res_model">dairy.treasury.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 3. Expense Categories -->
+    <record id="view_dairy_expense_category_list" model="ir.ui.view">
+        <field name="name">dairy.expense.category.list</field>
+        <field name="model">dairy.expense.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_expense_category_form" model="ir.ui.view">
+        <field name="name">dairy.expense.category.form</field>
+        <field name="model">dairy.expense.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_expense_category_search" model="ir.ui.view">
+        <field name="name">dairy.expense.category.search</field>
+        <field name="model">dairy.expense.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_expense_category" model="ir.actions.act_window">
+        <field name="name">Expense Categories</field>
+        <field name="res_model">dairy.expense.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 4. Financial Transactions / Vouchers -->
+    <record id="view_dairy_financial_transaction_list" model="ir.ui.view">
+        <field name="name">dairy.financial.transaction.list</field>
+        <field name="model">dairy.financial.transaction</field>
+        <field name="arch" type="xml">
+            <list decoration-success="direction == 'in'" decoration-warning="direction == 'out'">
+                <field name="name"/>
+                <field name="tx_date"/>
+                <field name="week_id" optional="show"/>
+                <field name="tx_type"/>
+                <field name="direction" widget="badge"/>
+                <field name="partner_id"/>
+                <field name="treasury_id"/>
+                <field name="amount" sum="Total Amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_financial_transaction_form" model="ir.ui.view">
+        <field name="name">dairy.financial.transaction.form</field>
+        <field name="model">dairy.financial.transaction</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="tx_date"/>
+                            <field name="week_id"/>
+                            <field name="tx_type"/>
+                            <field name="direction"/>
+                        </group>
+                        <group>
+                            <field name="treasury_id"/>
+                            <field name="partner_id"/>
+                            <field name="expense_category_id" invisible="tx_type != 'general_expense'"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_financial_transaction_search" model="ir.ui.view">
+        <field name="name">dairy.financial.transaction.search</field>
+        <field name="model">dairy.financial.transaction</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="treasury_id"/>
+                <filter string="Inflow" name="inflow" domain="[('direction', '=', 'in')]"/>
+                <filter string="Outflow" name="outflow" domain="[('direction', '=', 'out')]"/>
+                <group>
+                    <filter string="Transaction Type" name="grp_type" context="{'group_by': 'tx_type'}"/>
+                    <filter string="Treasury" name="grp_treasury" context="{'group_by': 'treasury_id'}"/>
+                    <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_financial_transaction" model="ir.actions.act_window">
+        <field name="name">Vouchers, Advances &amp; Expenses</field>
+        <field name="res_model">dairy.financial.transaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 5. Workers -->
+    <record id="view_dairy_worker_list" model="ir.ui.view">
+        <field name="name">dairy.worker.list</field>
+        <field name="model">dairy.worker</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="role_title"/>
+                <field name="pay_structure"/>
+                <field name="rate_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_worker_form" model="ir.ui.view">
+        <field name="name">dairy.worker.form</field>
+        <field name="model">dairy.worker</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="role_title"/>
+                        </group>
+                        <group>
+                            <field name="pay_structure"/>
+                            <field name="rate_amount"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_worker_search" model="ir.ui.view">
+        <field name="name">dairy.worker.search</field>
+        <field name="model">dairy.worker</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="role_title"/>
+                <group>
+                    <filter string="Pay Structure" name="grp_pay" context="{'group_by': 'pay_structure'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_worker" model="ir.actions.act_window">
+        <field name="name">Workers</field>
+        <field name="res_model">dairy.worker</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 6. Worker Payments -->
+    <record id="view_dairy_worker_payment_list" model="ir.ui.view">
+        <field name="name">dairy.worker.payment.list</field>
+        <field name="model">dairy.worker.payment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="payment_date"/>
+                <field name="worker_id"/>
+                <field name="payment_type"/>
+                <field name="days_worked"/>
+                <field name="treasury_id"/>
+                <field name="amount" sum="Total Paid"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_worker_payment_form" model="ir.ui.view">
+        <field name="name">dairy.worker.payment.form</field>
+        <field name="model">dairy.worker.payment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="payment_date"/>
+                            <field name="week_id"/>
+                            <field name="worker_id"/>
+                            <field name="payment_type"/>
+                        </group>
+                        <group>
+                            <field name="days_worked"/>
+                            <field name="treasury_id"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_worker_payment_search" model="ir.ui.view">
+        <field name="name">dairy.worker.payment.search</field>
+        <field name="model">dairy.worker.payment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="worker_id"/>
+                <group>
+                    <filter string="Worker" name="grp_worker" context="{'group_by': 'worker_id'}"/>
+                    <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_worker_payment" model="ir.actions.act_window">
+        <field name="name">Worker Payments</field>
+        <field name="res_model">dairy.worker.payment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 7. Partner Weekly Settlements -->
+    <record id="view_dairy_partner_invoice_list" model="ir.ui.view">
+        <field name="name">dairy.partner.invoice.list</field>
+        <field name="model">dairy.partner.invoice</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="week_id"/>
+                <field name="partner_type"/>
+                <field name="partner_id"/>
+                <field name="amount" sum="Net Amount"/>
+                <field name="paid_amount" sum="Paid Amount"/>
+                <field name="payment_method"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_partner_invoice_form" model="ir.ui.view">
+        <field name="name">dairy.partner.invoice.form</field>
+        <field name="model">dairy.partner.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object" class="btn-success" invisible="state != 'submitted'" groups="dairy_core.group_dairy_manager"/>
+                    <button name="action_mark_paid" string="Mark Paid" type="object" class="btn-primary" invisible="state != 'approved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,paid"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="week_id" readonly="state != 'draft'"/>
+                            <field name="partner_type" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="paid_amount"/>
+                            <field name="payment_method"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_partner_invoice_search" model="ir.ui.view">
+        <field name="name">dairy.partner.invoice.search</field>
+        <field name="model">dairy.partner.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="week_id"/>
+                <filter string="Farms" name="farms" domain="[('partner_type', '=', 'farm')]"/>
+                <filter string="Customers" name="customers" domain="[('partner_type', '=', 'customer')]"/>
+                <group>
+                    <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
+                    <filter string="Status" name="grp_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_partner_invoice" model="ir.actions.act_window">
+        <field name="name">Weekly Settlements</field>
+        <field name="res_model">dairy.partner.invoice</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dairy_erp_finance" name="Treasury &amp; Payroll" parent="dairy_core.menu_dairy_erp_root" sequence="60" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_treasury" name="Treasury Accounts" parent="menu_dairy_erp_finance" action="action_dairy_treasury_account" sequence="10"/>
+    <menuitem id="menu_dairy_vouchers" name="Vouchers &amp; Expenses" parent="menu_dairy_erp_finance" action="action_dairy_financial_transaction" sequence="20"/>
+    <menuitem id="menu_dairy_transfers" name="Treasury Transfers" parent="menu_dairy_erp_finance" action="action_dairy_treasury_transfer" sequence="30"/>
+    <menuitem id="menu_dairy_settlements" name="Weekly Settlements" parent="menu_dairy_erp_finance" action="action_dairy_partner_invoice" sequence="40"/>
+    <menuitem id="menu_dairy_workers" name="Workers" parent="menu_dairy_erp_finance" action="action_dairy_worker" sequence="50"/>
+    <menuitem id="menu_dairy_worker_payments" name="Worker Payments" parent="menu_dairy_erp_finance" action="action_dairy_worker_payment" sequence="60"/>
+    <menuitem id="menu_dairy_expense_categories" name="Expense Categories" parent="menu_dairy_erp_finance" action="action_dairy_expense_category" sequence="70"/>
+</odoo>

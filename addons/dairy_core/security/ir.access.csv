@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_dairy_week_operator,dairy.week.operator,dairy.accounting.week,dairy_core.group_dairy_operator,r,"[('company_id', 'in', company_ids)]"
+access_dairy_week_accountant,dairy.week.accountant,dairy.accounting.week,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_week_manager,dairy.week.manager,dairy.accounting.week,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_shift_operator,dairy.shift.operator,dairy.shift.closure,dairy_core.group_dairy_operator,cr,"[('company_id', 'in', company_ids)]"
+access_dairy_shift_accountant,dairy.shift.accountant,dairy.shift.closure,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_shift_manager,dairy.shift.manager,dairy.shift.closure,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_approval_operator,dairy.approval.operator,dairy.approval.request,dairy_core.group_dairy_operator,cr,"[('company_id', 'in', company_ids)]"
+access_dairy_approval_accountant,dairy.approval.accountant,dairy.approval.request,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_approval_manager,dairy.approval.manager,dairy.approval.request,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_price_hist_accountant,dairy.price.hist.accountant,dairy.price.history,dairy_core.group_dairy_accountant,cr,"[('company_id', 'in', company_ids)]"
+access_dairy_price_hist_manager,dairy.price.hist.manager,dairy.price.history,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"

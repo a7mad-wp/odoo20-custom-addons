@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_accounting_week_list" model="ir.ui.view">
+        <field name="name">dairy.accounting.week.list</field>
+        <field name="model">dairy.accounting.week</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="opening_buffalo_kg"/>
+                <field name="opening_cow_kg"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-warning="state == 'pending'" decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_accounting_week_form" model="ir.ui.view">
+        <field name="name">dairy.accounting.week.form</field>
+        <field name="model">dairy.accounting.week</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit for Approval" type="object" class="btn-primary" invisible="state != 'open'" groups="dairy_core.group_dairy_accountant"/>
+                    <button name="action_approve_close" string="Approve &amp; Close" type="object" class="btn-success" invisible="state == 'closed'" groups="dairy_core.group_dairy_manager"/>
+                    <button name="action_reopen" string="Reopen Week" type="object" class="btn-secondary" invisible="state != 'closed'" groups="dairy_core.group_dairy_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,pending,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="opening_buffalo_kg"/>
+                            <field name="opening_cow_kg"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                        <field name="reopen_reason" invisible="state != 'closed' and not reopen_reason"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_accounting_week" model="ir.actions.act_window">
+        <field name="name">Accounting Weeks</field>
+        <field name="res_model">dairy.accounting.week</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_dairy_accounting_week_search" model="ir.ui.view">
+        <field name="name">dairy.accounting.week.search</field>
+        <field name="model">dairy.accounting.week</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Pending Approval" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]"/>
+                <group>
+                    <filter string="Status" name="grp_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

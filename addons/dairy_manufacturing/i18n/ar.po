@@ -1,0 +1,811 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dairy_manufacturing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261003\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 11:11+0000\n"
+"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dairy_manufacturing
+#: model:ir.module.module,description:base.module_dairy_manufacturing
+msgid ""
+"===============================\n"
+"Dairy Manufacturing & Inventory\n"
+"===============================\n"
+"\n"
+"Cheese factory production batches (yield %, unit costing, weighted average cost), stock movements, finished-goods sales, and raw material purchases.\n"
+"\n"
+"* **Odoo Version:** 20.0\n"
+"* **Author:** Ahmed Magdy\n"
+"* **License:** LGPL-3\n"
+msgstr "===============================\nDairy Manufacturing & Inventory\n===============================\n\nCheese factory production batches (yield %, unit costing, weighted average cost), stock movements, finished-goods sales, and raw material purchases.\n\n* **Odoo Version:** 20.0\n* **Author:** Ahmed Magdy\n* **License:** LGPL-3\n"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__week_id
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_search
+msgid "Accounting Week"
+msgstr "الأسبوع المحاسبي"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_needaction
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_needaction
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__movement_type__adjustment_in
+msgid "Adjustment (In)"
+msgstr "تسوية جرد (إضافة)"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__movement_type__adjustment_out
+msgid "Adjustment / Wastage (Out)"
+msgstr "تسوية جرد / هالك (صرف)"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__name
+msgid "Batch Number"
+msgstr "رقم التشغيلة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__cogs_amount
+msgid "COGS"
+msgstr "تكلفة البضاعة المباعة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_product_purchase__state__cancelled
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_product_sale__state__cancelled
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_production_batch__state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/production_batch.py:0
+msgid "Cannot record production batches in a closed accounting week."
+msgstr "لا يمكن تسجيل تشغيلات تصنيع في أسبوع محاسبي مغلق."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__category
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_inventory_item_search
+msgid "Category"
+msgstr "التصنيف"
+
+#. module: dairy_manufacturing
+#: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_erp_factory
+msgid "Cheese Factory & Inventory"
+msgstr "معمل الأجبان والمخزون"
+
+#. module: dairy_manufacturing
+#: model:ir.model,name:dairy_manufacturing.model_dairy_production_batch
+msgid "Cheese Factory Production Batch"
+msgstr "تشغيلة تصنيع معمل الأجبان"
+
+#. module: dairy_manufacturing
+#: model:ir.module.module,summary:base.module_dairy_manufacturing
+msgid ""
+"Cheese Factory Production Batches (Yield %, Costing, WAC), Inventory "
+"Movements, Product Sales & Purchases"
+msgstr "تشغيلات معمل الأجبان (نسبة التصافي والتكلفة)، المخزون، والمبيعات والمشتريات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__company_id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__company_id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__company_id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__company_id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_form
+msgid "Confirm Batch"
+msgstr "اعتماد التشغيلة"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_purchase_form
+msgid "Confirm Purchase"
+msgstr "اعتماد الشراء"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_form
+msgid "Confirm Sale"
+msgstr "اعتماد البيع"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_product_purchase__state__confirmed
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_product_sale__state__confirmed
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_purchase_search
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__create_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__create_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__create_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__create_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__create_uid
+msgid "Created by"
+msgstr "أُنشئ بواسطة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__create_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__create_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__create_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__create_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__current_stock
+msgid "Current Stock"
+msgstr "الرصيد الحالي بالمخزن"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__customer_id
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/product_trade.py:0
+msgid ""
+"Customer credit limit exceeded! Current balance: %.2f + Sale: %.2f > Limit: "
+"%.2f"
+msgstr "تم تجاوز حد الائتمان للعميل! الرصيد الحالي: %.2f + الفاتورة: %.2f أكبر من الحد: %.2f"
+
+#. module: dairy_manufacturing
+#: model:ir.model,name:dairy_manufacturing.model_dairy_product_sale
+msgid "Dairy Finished Product Sale"
+msgstr "فاتورة بيع منتجات المعمل"
+
+#. module: dairy_manufacturing
+#: model:ir.model,name:dairy_manufacturing.model_dairy_inventory_item
+msgid "Dairy Inventory Item"
+msgstr "صنف مخزني"
+
+#. module: dairy_manufacturing
+#: model:ir.module.module,shortdesc:base.module_dairy_manufacturing
+msgid "Dairy Manufacturing & Inventory"
+msgstr "معمل الأجبان والمخزون"
+
+#. module: dairy_manufacturing
+#: model:ir.model,name:dairy_manufacturing.model_dairy_product_purchase
+msgid "Dairy Materials & Product Purchase"
+msgstr "فاتورة مشتريات خامات ومنتجات"
+
+#. module: dairy_manufacturing
+#: model:ir.model,name:dairy_manufacturing.model_dairy_stock_movement
+msgid "Dairy Stock Movement"
+msgstr "حركة مخزون"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__movement_date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__default_sale_price
+msgid "Default Sale Price"
+msgstr "سعر البيع الافتراضي"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__display_name
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__display_name
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__display_name
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__display_name
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_production_batch__state__done
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_search
+msgid "Done"
+msgstr "مكتمل"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_product_purchase__state__draft
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_product_sale__state__draft
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_production_batch__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: dairy_manufacturing
+#: model:ir.actions.act_window,name:dairy_manufacturing.action_dairy_product_sale
+#: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_product_sales
+msgid "Factory Product Sales"
+msgstr "مبيعات منتجات المعمل"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_inventory_item__category__finished_good
+msgid "Finished Good (Cheese / Dairy)"
+msgstr "منتج تام (أجبان / ألبان)"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_inventory_item_search
+msgid "Finished Goods"
+msgstr "منتجات تامة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__output_item_id
+msgid "Finished Product"
+msgstr "المنتج التام"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__gross_profit
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_list
+msgid "Gross Profit"
+msgstr "مجمل الربح"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__has_message
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__has_message
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسائل"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_purchase__message_needaction
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_sale__message_needaction
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، توجد رسائل جديدة تتطلب انتباهك."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_purchase__message_has_error
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_sale__message_has_error
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، يوجد خطأ تسليم في بعض الرسائل."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__direction__in
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_stock_movement_search
+msgid "In"
+msgstr "وارد"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/production_batch.py:0
+msgid ""
+"Insufficient buffalo milk in tank! Available: %.2f kg, Required: %.2f kg"
+msgstr "رصيد اللبن الجاموسي بالتانك غير كافٍ! المتاح: %.2f كجم، المطلوب: %.2f كجم"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/production_batch.py:0
+msgid "Insufficient cow milk in tank! Available: %.2f kg, Required: %.2f kg"
+msgstr "رصيد اللبن البقري بالتانك غير كافٍ! المتاح: %.2f كجم، المطلوب: %.2f كجم"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/product_trade.py:0
+msgid "Insufficient stock for %s! Available: %.2f, Requested: %.2f"
+msgstr "المخزون المتاح من %s غير كافٍ! المتاح: %.2f، المطلوب: %.2f"
+
+#. module: dairy_manufacturing
+#: model:ir.actions.act_window,name:dairy_manufacturing.action_dairy_inventory_item
+#: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_inventory_items
+msgid "Inventory Items"
+msgstr "الأصناف والمخزون"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__name
+msgid "Invoice No."
+msgstr "رقم الفاتورة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_is_follower
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_is_follower
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__item_id
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__item_id
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_purchase_search
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_stock_movement_search
+msgid "Item"
+msgstr "الصنف"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__code
+msgid "Item Code"
+msgstr "كود الصنف"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__name
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+#. module: dairy_manufacturing
+#: model:ir.model.constraint,message:dairy_manufacturing.constraint_dairy_inventory_item_unique_item_code
+msgid "Item code must be unique per company!"
+msgstr "كود الصنف يجب أن يكون فريداً داخل الشركة!"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__labor_overhead_cost
+msgid "Labor & Overhead Cost"
+msgstr "تكلفة العمالة والتشغيل"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__write_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__write_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__write_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__write_uid
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__write_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__write_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__write_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__write_date
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__is_low_stock
+msgid "Low Stock"
+msgstr "مخزون منخفض"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة الرمز"
+
+#. module: dairy_manufacturing
+#: model:ir.actions.act_window,name:dairy_manufacturing.action_dairy_product_purchase
+msgid "Materials & Product Purchases"
+msgstr "مشتريات الخامات والمنتجات"
+
+#. module: dairy_manufacturing
+#: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_product_purchases
+msgid "Materials & Purchases"
+msgstr "مشتريات الخامات والمنتجات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_has_error
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_has_error
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_ids
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_ids
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__min_stock_qty
+msgid "Min Stock Qty"
+msgstr "حد الطلب الأدنى"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__movement_type
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_stock_movement_search
+msgid "Movement Type"
+msgstr "نوع الحركة"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/inventory_item.py:0
+msgid "Movement quantity must be greater than zero."
+msgstr "كمية الحركة يجب أن تكون أكبر من صفر."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط القادم"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط القادم"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط القادم"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__notes
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__notes
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__notes
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__notes
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__notes
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_purchase__message_needaction_counter
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_sale__message_needaction_counter
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_purchase__message_has_error_counter
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_product_sale__message_has_error_counter
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ تسليم"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/production_batch.py:0
+msgid "Only draft batches can be confirmed."
+msgstr "التشغيلات المسودة فقط يمكن اعتمادها."
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/product_trade.py:0
+msgid "Only draft purchases can be confirmed."
+msgstr "فواتير المشتريات المسودة فقط يمكن اعتمادها."
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/product_trade.py:0
+msgid "Only draft sales can be confirmed."
+msgstr "فواتير البيع المسودة فقط يمكن اعتمادها."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__other_materials_cost
+msgid "Other Materials Cost"
+msgstr "تكلفة الخامات المساعدة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__direction__out
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_stock_movement_search
+msgid "Out"
+msgstr "منصرف"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_inventory_item__category__packaging
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_inventory_item_search
+msgid "Packaging"
+msgstr "عبوات وتغليف"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__produced_qty
+msgid "Produced Quantity"
+msgstr "الكمية المنتجة"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/production_batch.py:0
+msgid "Produced quantity must be greater than zero."
+msgstr "الكمية المنتجة يجب أن تكون أكبر من صفر."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__item_id
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_search
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__movement_type__sale_out
+msgid "Product Sale"
+msgstr "صرف مبيعات"
+
+#. module: dairy_manufacturing
+#: model:ir.actions.act_window,name:dairy_manufacturing.action_dairy_production_batch
+#: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_production_batches
+msgid "Production Batches"
+msgstr "تشغيلات التصنيع"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__production_date
+msgid "Production Date"
+msgstr "تاريخ الإنتاج"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__movement_type__production_in
+msgid "Production Output"
+msgstr "إضافة إنتاج تام"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__purchase_date
+msgid "Purchase Date"
+msgstr "تاريخ الشراء"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__name
+msgid "Purchase No."
+msgstr "رقم فاتورة الشراء"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_stock_movement__movement_type__purchase_in
+msgid "Purchase Receipt"
+msgstr "استلام مشتريات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__quantity
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__quantity
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__raw_buffalo_kg
+msgid "Raw Buffalo Milk (kg)"
+msgstr "لبن خام جاموسي مستهلك (كجم)"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__raw_cow_kg
+msgid "Raw Cow Milk (kg)"
+msgstr "لبن خام بقري مستهلك (كجم)"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields.selection,name:dairy_manufacturing.selection__dairy_inventory_item__category__raw_material
+msgid "Raw Material (Rennet / Salt)"
+msgstr "خامات مساعدة (منفحة / ملح)"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_inventory_item_search
+msgid "Raw Materials"
+msgstr "خامات مساعدة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__milk_cost_total
+msgid "Raw Milk Cost"
+msgstr "تكلفة اللبن الخام"
+
+#. module: dairy_manufacturing
+#. odoo-python
+#: code:addons/dairy_manufacturing/models/production_batch.py:0
+msgid "Raw milk quantities cannot be negative."
+msgstr "كميات اللبن الخام لا يمكن أن تكون سالبة."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__ref_number
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__sale_date
+msgid "Sale Date"
+msgstr "تاريخ البيع"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__state
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__state
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: مستحق اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: dairy_manufacturing
+#: model:ir.actions.act_window,name:dairy_manufacturing.action_dairy_stock_movement
+#: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_stock_movements
+msgid "Stock Movements"
+msgstr "حركات المخزون"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__stock_value
+msgid "Stock Value"
+msgstr "قيمة المخزون"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__supplier_id
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_purchase_search
+msgid "Supplier"
+msgstr "المورد / المزرعة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__total_amount
+msgid "Total Amount"
+msgstr "الإجمالي"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__total_batch_cost
+msgid "Total Batch Cost"
+msgstr "إجمالي تكلفة التشغيلة"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_list
+msgid "Total Buffalo"
+msgstr "إجمالي الجاموسي"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_list
+msgid "Total COGS"
+msgstr "إجمالي تكلفة المبيعات"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__total_cost
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__total_cost
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_purchase_list
+msgid "Total Cost"
+msgstr "إجمالي التكلفة"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_list
+msgid "Total Cow"
+msgstr "إجمالي البقري"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_list
+msgid "Total Produced"
+msgstr "إجمالي الإنتاج"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_purchase_list
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_list
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_stock_movement_list
+msgid "Total Qty"
+msgstr "إجمالي الكمية"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_product_sale_list
+msgid "Total Sales"
+msgstr "إجمالي المبيعات"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_inventory_item_list
+msgid "Total Stock Value"
+msgstr "إجمالي قيمة المخزون"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_stock_movement_list
+msgid "Total Value"
+msgstr "إجمالي القيمة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,help:dairy_manufacturing.field_dairy_production_batch__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي على السجل."
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__uom_name
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_purchase__unit_cost
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__unit_cost
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__unit_cost
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_product_sale__unit_price
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_inventory_item__avg_unit_cost
+msgid "Weighted Avg Cost"
+msgstr "متوسط التكلفة المرجح"
+
+#. module: dairy_manufacturing
+#: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__yield_pct
+msgid "Yield %"
+msgstr "نسبة التصافي %"

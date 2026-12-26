@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_milk_return_list" model="ir.ui.view">
+        <field name="name">dairy.milk.return.list</field>
+        <field name="model">dairy.milk.return</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="entry_date"/>
+                <field name="shift"/>
+                <field name="entry_type"/>
+                <field name="milk_type"/>
+                <field name="partner_id"/>
+                <field name="quantity_kg"/>
+                <field name="credit_or_loss_amount" groups="dairy_core.group_dairy_accountant"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_milk_return_form" model="ir.ui.view">
+        <field name="name">dairy.milk.return.form</field>
+        <field name="model">dairy.milk.return</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="week_id"/>
+                            <field name="entry_date"/>
+                            <field name="shift"/>
+                            <field name="entry_type"/>
+                        </group>
+                        <group>
+                            <field name="milk_type"/>
+                            <field name="partner_id"/>
+                            <field name="quantity_kg"/>
+                            <field name="pricing_mode" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="pont"/>
+                            <field name="unit_price" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="credit_or_loss_amount" groups="dairy_core.group_dairy_accountant"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_milk_return" model="ir.actions.act_window">
+        <field name="name">Milk Returns &amp; Wastage</field>
+        <field name="res_model">dairy.milk.return</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dairy_erp_intake" name="Milk Intake &amp; Quality" parent="dairy_core.menu_dairy_erp_root" sequence="30"/>
+    <menuitem id="menu_dairy_erp_receipts" name="Milk Receipts" parent="menu_dairy_erp_intake" action="action_dairy_milk_receipt" sequence="10"/>
+    <menuitem id="menu_dairy_erp_returns" name="Returns &amp; Wastage" parent="menu_dairy_erp_intake" action="action_dairy_milk_return" sequence="20"/>
+    <record id="view_dairy_milk_return_search" model="ir.ui.view">
+        <field name="name">dairy.milk.return.search</field>
+        <field name="model">dairy.milk.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="week_id"/>
+                <filter string="Buffalo Milk" name="buffalo" domain="[('milk_type', '=', 'buffalo')]"/>
+                <filter string="Cow Milk" name="cow" domain="[('milk_type', '=', 'cow')]"/>
+                <group>
+                    <filter string="Entry Type" name="grp_type" context="{'group_by': 'entry_type'}"/>
+                    <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

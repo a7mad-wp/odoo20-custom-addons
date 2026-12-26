@@ -1,0 +1,757 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dairy_finance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261003\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 11:11+0000\n"
+"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dairy_finance
+#: model:ir.module.module,description:base.module_dairy_finance
+msgid ""
+"=====================================\n"
+"Dairy Treasury, Payroll & Settlements\n"
+"=====================================\n"
+"\n"
+"Multi-treasury safes/wallets/banks, treasury transfers, vouchers/advances/expenses, daily/weekly worker payroll, and weekly partner settlements.\n"
+"\n"
+"* **Odoo Version:** 20.0\n"
+"* **Author:** Ahmed Magdy\n"
+"* **License:** LGPL-3\n"
+msgstr "=====================================\nDairy Treasury, Payroll & Settlements\n=====================================\n\nMulti-treasury safes/wallets/banks, treasury transfers, vouchers/advances/expenses, daily/weekly worker payroll, and weekly partner settlements.\n\n* **Odoo Version:** 20.0\n* **Author:** Ahmed Magdy\n* **License:** LGPL-3\n"
+
+#. module: dairy_finance
+#: model:ir.model.constraint,message:dairy_finance.constraint_dairy_partner_invoice_unique_partner_week
+msgid "A weekly settlement already exists for this partner and week!"
+msgstr "توجد تسوية أسبوعية مسجلة بالفعل لهذا الشريك في هذا الأسبوع!"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__account_number
+msgid "Account / Wallet Number"
+msgstr "رقم الحساب / المحفظة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__week_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__week_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__week_id
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_payment_search
+msgid "Accounting Week"
+msgstr "الأسبوع المحاسبي"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_needaction
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__active
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__active
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid ""
+"Advance (%.2f) exceeds farm limit (%.2f). Manager approval is required!"
+msgstr "قيمة السلفة (%.2f) تتجاوز الحد المسموح للمزرعة (%.2f) — يلزم اعتماد المدير!"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__amount
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__amount
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Amount must be greater than zero."
+msgstr "يجب أن يكون المبلغ أكبر من صفر."
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__bank
+msgid "Bank Account"
+msgstr "حساب بنكي"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__transfer
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker_payment__payment_type__bonus
+msgid "Bonus"
+msgstr "مكافأة / حافز"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Cannot record vouchers in a closed accounting week."
+msgstr "لا يمكن تسجيل سندات مالية في أسبوع محاسبي مغلق."
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__capital_deposit
+msgid "Capital Deposit"
+msgstr "إيداع رأس مال"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__capital_withdrawal
+msgid "Capital Withdrawal"
+msgstr "مسحوبات شركاء"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__cash
+msgid "Cash"
+msgstr "نقدي (كاش)"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__cash
+msgid "Cash Safe"
+msgstr "خزينة نقدية"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__name
+msgid "Category Name"
+msgstr "اسم التصنيف"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__cheque
+msgid "Cheque"
+msgstr "شيك"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__create_uid
+msgid "Created by"
+msgstr "أُنشئ بواسطة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__current_balance
+msgid "Current Balance"
+msgstr "الرصيد الحالي"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__partner_type__customer
+msgid "Customer"
+msgstr "العميل"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__customer_advance
+msgid "Customer Advance"
+msgstr "دفعة مقدمة من عميل"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__customer_payment
+msgid "Customer Collection"
+msgstr "تحصيل من عميل"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+msgid "Customers"
+msgstr "العملاء"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker__pay_structure__daily
+msgid "Daily"
+msgstr "يومي"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_expense_category
+msgid "Dairy Expense Category"
+msgstr "تصنيف مصروفات"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_financial_transaction
+msgid "Dairy Financial Voucher"
+msgstr "سند مالي"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_treasury_account
+msgid "Dairy Treasury Account"
+msgstr "حساب خزينة / محفظة"
+
+#. module: dairy_finance
+#: model:ir.module.module,shortdesc:base.module_dairy_finance
+msgid "Dairy Treasury, Payroll & Settlements"
+msgstr "الخزينة والعمالة والتسويات"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_worker
+msgid "Dairy Worker"
+msgstr "عامل"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_worker_payment
+msgid "Dairy Worker Payment"
+msgstr "سند صرف أجور ويوميات"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__tx_date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__days_worked
+msgid "Days Worked"
+msgstr "عدد أيام العمل"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__is_default
+msgid "Default Safe"
+msgstr "الخزينة الافتراضية"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__description
+msgid "Description"
+msgstr "البيان / الوصف"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_expense_category
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_expense_categories
+msgid "Expense Categories"
+msgstr "تصنيفات المصروفات"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__expense_category_id
+msgid "Expense Category"
+msgstr "تصنيف المصروف"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__partner_type__farm
+msgid "Farm"
+msgstr "مزرعة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__partner_id
+msgid "Farm / Customer"
+msgstr "المزرعة / العميل"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__farm_advance
+msgid "Farm Advance"
+msgstr "سلفة مزرعة"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__farm_settlement
+msgid "Farm Settlement"
+msgstr "تسوية / سداد مزرعة"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+msgid "Farms"
+msgstr "المزارع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__from_treasury_id
+msgid "From Treasury"
+msgstr "من خزينة"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__general_expense
+msgid "General Expense"
+msgstr "مصروف عام"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__has_message
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسائل"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_needaction
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، توجد رسائل جديدة تتطلب انتباهك."
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_has_error
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، يوجد خطأ تسليم في بعض الرسائل."
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__direction__in
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Inflow"
+msgstr "وارد (تحصيل)"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__instapay
+msgid "InstaPay"
+msgstr "إنستا باي (InstaPay)"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Insufficient treasury balance in '%s'! Available: %.2f, Required: %.2f"
+msgstr "رصيد الخزينة '%s' غير كافٍ! المتاح: %.2f، المطلوب: %.2f"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_is_follower
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__role_title
+msgid "Job Role"
+msgstr "المسمى الوظيفي"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_form
+msgid "Mark Paid"
+msgstr "تسجيل كمدفوع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_has_error
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_ids
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__mobile_wallet
+msgid "Mobile Wallet (Vodafone Cash)"
+msgstr "محفظة إلكترونية (فودافون كاش)"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker__pay_structure__monthly
+msgid "Monthly"
+msgstr "شهري"
+
+#. module: dairy_finance
+#: model:ir.module.module,summary:base.module_dairy_finance
+msgid ""
+"Multi-Treasury (Cash/Wallet/InstaPay/Bank), Transfers, Expenses, Advances, "
+"Workers Payroll & Weekly Partner Settlements"
+msgstr "الخزائن المتعددة، التحويلات، المصروفات، السلف، يوميات العمالة، والتسويات الأسبوعية"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__amount
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_list
+msgid "Net Amount"
+msgstr "صافي المبلغ المستحق"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__notes
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_needaction_counter
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_has_error_counter
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ تسليم"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/partner_settlement.py:0
+msgid "Only Dairy Managers can approve weekly settlements."
+msgstr "المدير العام فقط يمكنه اعتماد التسويات الأسبوعية."
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__opening_balance
+msgid "Opening Balance"
+msgstr "الرصيد الافتتاحي"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__direction__out
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Outflow"
+msgstr "منصرف (صرف)"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__paid_amount
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_list
+msgid "Paid Amount"
+msgstr "المبلغ المدفوع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__partner_id
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__partner_type
+msgid "Partner Type"
+msgstr "نوع الشريك"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__pay_structure
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_search
+msgid "Pay Structure"
+msgstr "نظام الأجر"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__payment_date
+msgid "Payment Date"
+msgstr "تاريخ الصرف"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__payment_method
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__payment_type
+msgid "Payment Type"
+msgstr "نوع الصرف"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/workers.py:0
+msgid "Payment amount must be greater than zero."
+msgstr "مبلغ الصرف يجب أن يكون أكبر من صفر."
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__phone
+msgid "Phone"
+msgstr "رقم الهاتف"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__rate_amount
+msgid "Rate / Salary"
+msgstr "اليومية / الراتب"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Source and destination treasury accounts must be different."
+msgstr "يجب أن تختلف الخزينة المحوَّل منها عن الخزينة المحوَّل إليها."
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__state
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_form
+msgid "Submit"
+msgstr "إرسال للاعتماد"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__submitted
+msgid "Submitted"
+msgstr "مُرسل للاعتماد"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__to_treasury_id
+msgid "To Treasury"
+msgstr "إلى خزينة"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_list
+msgid "Total Amount"
+msgstr "الإجمالي"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_treasury_account_list
+msgid "Total Balance"
+msgstr "إجمالي الرصيد"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_payment_list
+msgid "Total Paid"
+msgstr "إجمالي المدفوع"
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_treasury_transfer_list
+msgid "Total Transferred"
+msgstr "إجمالي المحوَّل"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__tx_type
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Transaction Type"
+msgstr "نوع السند / العملية"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__transfer_date
+msgid "Transfer Date"
+msgstr "تاريخ التحويل"
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Transfer amount must be greater than zero."
+msgstr "مبلغ التحويل يجب أن يكون أكبر من صفر."
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Treasury"
+msgstr "الخزينة"
+
+#. module: dairy_finance
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_erp_finance
+msgid "Treasury & Payroll"
+msgstr "الخزينة والعمالة"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__treasury_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__treasury_id
+msgid "Treasury Account"
+msgstr "حساب الخزينة"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_treasury_account
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_treasury
+msgid "Treasury Accounts"
+msgstr "الخزائن والمحافظ"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__name
+msgid "Treasury Name"
+msgstr "اسم الخزينة / المحفظة"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_treasury_transfer
+msgid "Treasury Transfer"
+msgstr "تحويل بين الخزائن"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_treasury_transfer
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_transfers
+msgid "Treasury Transfers"
+msgstr "التحويلات بين الخزائن"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__account_type
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_treasury_account_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__name
+msgid "Voucher No."
+msgstr "رقم السند"
+
+#. module: dairy_finance
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_vouchers
+msgid "Vouchers & Expenses"
+msgstr "السندات والسلف والمصروفات"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_financial_transaction
+msgid "Vouchers, Advances & Expenses"
+msgstr "السندات والسلف والمصروفات"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker_payment__payment_type__wage
+msgid "Wage / Salary"
+msgstr "أجر / راتب"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__wallet
+msgid "Wallet"
+msgstr "محفظة إلكترونية"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker__pay_structure__weekly
+msgid "Weekly"
+msgstr "أسبوعي"
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_partner_invoice
+msgid "Weekly Partner Settlement Invoice"
+msgstr "فاتورة تسوية أسبوعية لشريك"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_partner_invoice
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_settlements
+msgid "Weekly Settlements"
+msgstr "التسويات الأسبوعية"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__worker_id
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_payment_search
+msgid "Worker"
+msgstr "العامل"
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker_payment__payment_type__advance
+msgid "Worker Advance"
+msgstr "سلفة عامل"
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__name
+msgid "Worker Name"
+msgstr "اسم العامل"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_worker_payment
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_worker_payments
+msgid "Worker Payments"
+msgstr "صرف اليوميات والرواتب"
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_worker
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_workers
+msgid "Workers"
+msgstr "العمالة"

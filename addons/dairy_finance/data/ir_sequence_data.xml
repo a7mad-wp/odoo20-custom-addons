@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_dairy_voucher" model="ir.sequence">
+        <field name="name">Dairy Financial Voucher</field>
+        <field name="code">dairy.financial.transaction</field>
+        <field name="prefix">VCH/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_dairy_treasury_transfer" model="ir.sequence">
+        <field name="name">Dairy Treasury Transfer</field>
+        <field name="code">dairy.treasury.transfer</field>
+        <field name="prefix">TRF/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_dairy_worker_payment" model="ir.sequence">
+        <field name="name">Dairy Worker Payment</field>
+        <field name="code">dairy.worker.payment</field>
+        <field name="prefix">PAY/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

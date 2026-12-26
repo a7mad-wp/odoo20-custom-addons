@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="group_dairy_user" model="res.groups">
-        <field name="name">Dairy / User</field>
+        <field name="name">Dairy / User (Legacy)</field>
         <field name="comment">Can create, read, and edit milk collection receipts (cannot delete).</field>
         <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
     </record>
 
     <record id="group_dairy_manager" model="res.groups">
-        <field name="name">Dairy / Manager</field>
+        <field name="name">Dairy / Manager (Legacy)</field>
         <field name="comment">Full access to milk collection receipts including delete and bulk price update.</field>
         <field name="implied_ids" eval="[Command.link(ref('group_dairy_user'))]"/>
         <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Bridge dairy_core roles so assigning Dairy ERP roles covers everything seamlessly -->
+    <record id="dairy_core.group_dairy_operator" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_dairy_user'))]"/>
+    </record>
+    <record id="dairy_core.group_dairy_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_dairy_manager'))]"/>
     </record>
 </odoo>

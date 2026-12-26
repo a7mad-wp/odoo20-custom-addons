@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_dairy_inv_item_op,dairy.inv.item.op,dairy.inventory.item,dairy_core.group_dairy_operator,r,"[('company_id', 'in', company_ids)]"
+access_dairy_inv_item_acc,dairy.inv.item.acc,dairy.inventory.item,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_inv_item_mgr,dairy.inv.item.mgr,dairy.inventory.item,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_stock_mv_op,dairy.stock.mv.op,dairy.stock.movement,dairy_core.group_dairy_operator,cr,"[('company_id', 'in', company_ids)]"
+access_dairy_stock_mv_acc,dairy.stock.mv.acc,dairy.stock.movement,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_stock_mv_mgr,dairy.stock.mv.mgr,dairy.stock.movement,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_batch_op,dairy.batch.op,dairy.production.batch,dairy_core.group_dairy_operator,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_batch_mgr,dairy.batch.mgr,dairy.production.batch,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_psale_acc,dairy.psale.acc,dairy.product.sale,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_psale_mgr,dairy.psale.mgr,dairy.product.sale,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_ppurch_acc,dairy.ppurch.acc,dairy.product.purchase,dairy_core.group_dairy_accountant,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_ppurch_mgr,dairy.ppurch.mgr,dairy.product.purchase,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Inventory Items -->
+    <record id="view_dairy_inventory_item_list" model="ir.ui.view">
+        <field name="name">dairy.inventory.item.list</field>
+        <field name="model">dairy.inventory.item</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_low_stock">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="uom_name"/>
+                <field name="current_stock"/>
+                <field name="min_stock_qty"/>
+                <field name="avg_unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                <field name="stock_value" sum="Total Stock Value" groups="dairy_core.group_dairy_accountant"/>
+                <field name="is_low_stock"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_inventory_item_form" model="ir.ui.view">
+        <field name="name">dairy.inventory.item.form</field>
+        <field name="model">dairy.inventory.item</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="uom_name"/>
+                        </group>
+                        <group>
+                            <field name="current_stock"/>
+                            <field name="min_stock_qty"/>
+                            <field name="default_sale_price" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="avg_unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="stock_value" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_inventory_item_search" model="ir.ui.view">
+        <field name="name">dairy.inventory.item.search</field>
+        <field name="model">dairy.inventory.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="name"/>
+                <filter string="Finished Goods" name="fg" domain="[('category', '=', 'finished_good')]"/>
+                <filter string="Raw Materials" name="rm" domain="[('category', '=', 'raw_material')]"/>
+                <filter string="Packaging" name="pkg" domain="[('category', '=', 'packaging')]"/>
+                <group>
+                    <filter string="Category" name="grp_cat" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_inventory_item" model="ir.actions.act_window">
+        <field name="name">Inventory Items</field>
+        <field name="res_model">dairy.inventory.item</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 2. Stock Movements -->
+    <record id="view_dairy_stock_movement_list" model="ir.ui.view">
+        <field name="name">dairy.stock.movement.list</field>
+        <field name="model">dairy.stock.movement</field>
+        <field name="arch" type="xml">
+            <list decoration-success="direction == 'in'" decoration-warning="direction == 'out'">
+                <field name="movement_date"/>
+                <field name="item_id"/>
+                <field name="movement_type"/>
+                <field name="direction" widget="badge"/>
+                <field name="quantity" sum="Total Qty"/>
+                <field name="unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                <field name="total_cost" sum="Total Value" groups="dairy_core.group_dairy_accountant"/>
+                <field name="ref_number"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_stock_movement_form" model="ir.ui.view">
+        <field name="name">dairy.stock.movement.form</field>
+        <field name="model">dairy.stock.movement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="movement_date"/>
+                            <field name="item_id"/>
+                            <field name="movement_type"/>
+                            <field name="direction"/>
+                        </group>
+                        <group>
+                            <field name="quantity"/>
+                            <field name="unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="total_cost" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="ref_number"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_stock_movement_search" model="ir.ui.view">
+        <field name="name">dairy.stock.movement.search</field>
+        <field name="model">dairy.stock.movement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="item_id"/>
+                <field name="ref_number"/>
+                <filter string="In" name="in" domain="[('direction', '=', 'in')]"/>
+                <filter string="Out" name="out" domain="[('direction', '=', 'out')]"/>
+                <group>
+                    <filter string="Item" name="grp_item" context="{'group_by': 'item_id'}"/>
+                    <filter string="Movement Type" name="grp_type" context="{'group_by': 'movement_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_stock_movement" model="ir.actions.act_window">
+        <field name="name">Stock Movements</field>
+        <field name="res_model">dairy.stock.movement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 3. Production Batches -->
+    <record id="view_dairy_production_batch_list" model="ir.ui.view">
+        <field name="name">dairy.production.batch.list</field>
+        <field name="model">dairy.production.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="production_date"/>
+                <field name="week_id" optional="show"/>
+                <field name="output_item_id"/>
+                <field name="raw_buffalo_kg" sum="Total Buffalo"/>
+                <field name="raw_cow_kg" sum="Total Cow"/>
+                <field name="produced_qty" sum="Total Produced"/>
+                <field name="yield_pct"/>
+                <field name="unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_production_batch_form" model="ir.ui.view">
+        <field name="name">dairy.production.batch.form</field>
+        <field name="model">dairy.production.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm Batch" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="production_date" readonly="state != 'draft'"/>
+                            <field name="week_id" readonly="state != 'draft'"/>
+                            <field name="output_item_id" readonly="state != 'draft'"/>
+                            <field name="produced_qty" readonly="state != 'draft'"/>
+                            <field name="yield_pct"/>
+                        </group>
+                        <group>
+                            <field name="raw_buffalo_kg" readonly="state != 'draft'"/>
+                            <field name="raw_cow_kg" readonly="state != 'draft'"/>
+                            <field name="milk_cost_total" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="other_materials_cost" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="labor_overhead_cost" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="total_batch_cost" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_production_batch_search" model="ir.ui.view">
+        <field name="name">dairy.production.batch.search</field>
+        <field name="model">dairy.production.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="output_item_id"/>
+                <field name="week_id"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Product" name="grp_prod" context="{'group_by': 'output_item_id'}"/>
+                    <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_production_batch" model="ir.actions.act_window">
+        <field name="name">Production Batches</field>
+        <field name="res_model">dairy.production.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 4. Product Sales -->
+    <record id="view_dairy_product_sale_list" model="ir.ui.view">
+        <field name="name">dairy.product.sale.list</field>
+        <field name="model">dairy.product.sale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="sale_date"/>
+                <field name="customer_id"/>
+                <field name="item_id"/>
+                <field name="quantity" sum="Total Qty"/>
+                <field name="unit_price"/>
+                <field name="total_amount" sum="Total Sales"/>
+                <field name="cogs_amount" sum="Total COGS"/>
+                <field name="gross_profit" sum="Gross Profit"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_product_sale_form" model="ir.ui.view">
+        <field name="name">dairy.product.sale.form</field>
+        <field name="model">dairy.product.sale</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm Sale" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="sale_date" readonly="state != 'draft'"/>
+                            <field name="customer_id" readonly="state != 'draft'"/>
+                            <field name="item_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="quantity" readonly="state != 'draft'"/>
+                            <field name="unit_price" readonly="state != 'draft'"/>
+                            <field name="total_amount"/>
+                            <field name="cogs_amount"/>
+                            <field name="gross_profit"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_product_sale_search" model="ir.ui.view">
+        <field name="name">dairy.product.sale.search</field>
+        <field name="model">dairy.product.sale</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="item_id"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <group>
+                    <filter string="Customer" name="grp_cust" context="{'group_by': 'customer_id'}"/>
+                    <filter string="Product" name="grp_item" context="{'group_by': 'item_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_product_sale" model="ir.actions.act_window">
+        <field name="name">Factory Product Sales</field>
+        <field name="res_model">dairy.product.sale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 5. Product Purchases -->
+    <record id="view_dairy_product_purchase_list" model="ir.ui.view">
+        <field name="name">dairy.product.purchase.list</field>
+        <field name="model">dairy.product.purchase</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="purchase_date"/>
+                <field name="supplier_id"/>
+                <field name="item_id"/>
+                <field name="quantity" sum="Total Qty"/>
+                <field name="unit_cost"/>
+                <field name="total_cost" sum="Total Cost"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_product_purchase_form" model="ir.ui.view">
+        <field name="name">dairy.product.purchase.form</field>
+        <field name="model">dairy.product.purchase</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm Purchase" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="purchase_date" readonly="state != 'draft'"/>
+                            <field name="supplier_id" readonly="state != 'draft'"/>
+                            <field name="item_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="quantity" readonly="state != 'draft'"/>
+                            <field name="unit_cost" readonly="state != 'draft'"/>
+                            <field name="total_cost"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dairy_product_purchase_search" model="ir.ui.view">
+        <field name="name">dairy.product.purchase.search</field>
+        <field name="model">dairy.product.purchase</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="supplier_id"/>
+                <field name="item_id"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <group>
+                    <filter string="Supplier" name="grp_sup" context="{'group_by': 'supplier_id'}"/>
+                    <filter string="Item" name="grp_item" context="{'group_by': 'item_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dairy_product_purchase" model="ir.actions.act_window">
+        <field name="name">Materials &amp; Product Purchases</field>
+        <field name="res_model">dairy.product.purchase</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_dairy_erp_factory" name="Cheese Factory &amp; Inventory" parent="dairy_core.menu_dairy_erp_root" sequence="50"/>
+    <menuitem id="menu_dairy_inventory_items" name="Inventory Items" parent="menu_dairy_erp_factory" action="action_dairy_inventory_item" sequence="10"/>
+    <menuitem id="menu_dairy_stock_movements" name="Stock Movements" parent="menu_dairy_erp_factory" action="action_dairy_stock_movement" sequence="15"/>
+    <menuitem id="menu_dairy_production_batches" name="Production Batches" parent="menu_dairy_erp_factory" action="action_dairy_production_batch" sequence="20"/>
+    <menuitem id="menu_dairy_product_sales" name="Factory Product Sales" parent="menu_dairy_erp_factory" action="action_dairy_product_sale" sequence="30" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_product_purchases" name="Materials &amp; Purchases" parent="menu_dairy_erp_factory" action="action_dairy_product_purchase" sequence="40" groups="dairy_core.group_dairy_accountant"/>
+</odoo>

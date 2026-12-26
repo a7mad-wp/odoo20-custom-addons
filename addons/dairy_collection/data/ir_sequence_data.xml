@@ -7,4 +7,10 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+    <record id="seq_dairy_milk_return" model="ir.sequence">
+        <field name="name">Milk Return &amp; Wastage Sequence</field>
+        <field name="code">dairy.milk.return</field>
+        <field name="prefix">RTN/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
 </odoo>

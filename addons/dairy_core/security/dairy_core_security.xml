@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Operator: records weights & shifts, CANNOT see prices/money (Price Masking) -->
+    <record id="group_dairy_operator" model="res.groups">
+        <field name="name">Dairy ERP / Operator (No Prices)</field>
+        <field name="comment">Records weights and shifts; price and money fields are hidden.</field>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <!-- 2. Accountant: sees prices, manages statements & submits weeks -->
+    <record id="group_dairy_accountant" model="res.groups">
+        <field name="name">Dairy ERP / Accountant</field>
+        <field name="comment">Full visibility of prices, statements, and week submission.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_dairy_operator'))]"/>
+    </record>
+
+    <!-- 3. Manager: full access, approves weeks/requests & reopens shifts -->
+    <record id="group_dairy_manager" model="res.groups">
+        <field name="name">Dairy ERP / Manager</field>
+        <field name="comment">Full Dairy ERP access including approvals and reopening closed periods.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_dairy_accountant'))]"/>
+        <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+    </record>
+</odoo>

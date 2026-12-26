@@ -7,4 +7,10 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+    <record id="seq_dairy_internal_transfer" model="ir.sequence">
+        <field name="name">Internal Milk Transfer Sequence</field>
+        <field name="code">dairy.internal.transfer</field>
+        <field name="prefix">ITR/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
 </odoo>

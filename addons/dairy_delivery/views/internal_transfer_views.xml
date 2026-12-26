@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_internal_transfer_list" model="ir.ui.view">
+        <field name="name">dairy.internal.transfer.list</field>
+        <field name="model">dairy.internal.transfer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="transfer_date"/>
+                <field name="from_location"/>
+                <field name="to_location"/>
+                <field name="milk_type"/>
+                <field name="sent_qty_kg"/>
+                <field name="received_qty_kg"/>
+                <field name="loss_qty_kg"/>
+                <field name="state" widget="badge" decoration-info="state == 'sent'" decoration-success="state == 'received'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dairy_internal_transfer_form" model="ir.ui.view">
+        <field name="name">dairy.internal.transfer.form</field>
+        <field name="model">dairy.internal.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" string="Send to Factory" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_receive" string="Confirm Receipt" type="object" class="btn-success" invisible="state != 'sent'"/>
+                    <button name="action_reject" string="Reject" type="object" class="btn-danger" invisible="state != 'sent'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,received"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="transfer_date"/>
+                            <field name="from_location"/>
+                            <field name="to_location"/>
+                            <field name="milk_type"/>
+                        </group>
+                        <group>
+                            <field name="sent_qty_kg"/>
+                            <field name="received_qty_kg"/>
+                            <field name="loss_qty_kg"/>
+                            <field name="unit_cost" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="total_cost" groups="dairy_core.group_dairy_accountant"/>
+                        </group>
+                    </group>
+                    <field name="quality_notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dairy_internal_transfer" model="ir.actions.act_window">
+        <field name="name">Internal Milk Transfers</field>
+        <field name="res_model">dairy.internal.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dairy_erp_distribution" name="Distribution &amp; Transfers" parent="dairy_core.menu_dairy_erp_root" sequence="40"/>
+    <menuitem id="menu_dairy_erp_deliveries" name="Milk Deliveries" parent="menu_dairy_erp_distribution" action="action_dairy_milk_delivery" sequence="10"/>
+    <menuitem id="menu_dairy_erp_transfers" name="Internal Transfers (Factory)" parent="menu_dairy_erp_distribution" action="action_dairy_internal_transfer" sequence="20"/>
+    <menuitem id="menu_dairy_erp_dashboard" name="Live KPI Dashboard" parent="dairy_core.menu_dairy_erp_root" action="action_dairy_dashboard" sequence="5"/>
+    <record id="view_dairy_internal_transfer_search" model="ir.ui.view">
+        <field name="name">dairy.internal.transfer.search</field>
+        <field name="model">dairy.internal.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="from_location"/>
+                <field name="to_location"/>
+                <filter string="Sent" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Received" name="received" domain="[('state', '=', 'received')]"/>
+                <group>
+                    <filter string="Milk Type" name="grp_type" context="{'group_by': 'milk_type'}"/>
+                    <filter string="Status" name="grp_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,757 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dairy_finance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261003\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 11:11+0000\n"
+"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dairy_finance
+#: model:ir.module.module,description:base.module_dairy_finance
+msgid ""
+"=====================================\n"
+"Dairy Treasury, Payroll & Settlements\n"
+"=====================================\n"
+"\n"
+"Multi-treasury safes/wallets/banks, treasury transfers, vouchers/advances/expenses, daily/weekly worker payroll, and weekly partner settlements.\n"
+"\n"
+"* **Odoo Version:** 20.0\n"
+"* **Author:** Ahmed Magdy\n"
+"* **License:** LGPL-3\n"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.constraint,message:dairy_finance.constraint_dairy_partner_invoice_unique_partner_week
+msgid "A weekly settlement already exists for this partner and week!"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__account_number
+msgid "Account / Wallet Number"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__week_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__week_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__week_id
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_payment_search
+msgid "Accounting Week"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_needaction
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__active
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__active
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__active
+msgid "Active"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid ""
+"Advance (%.2f) exceeds farm limit (%.2f). Manager approval is required!"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__amount
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__amount
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__amount
+msgid "Amount"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Amount must be greater than zero."
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_form
+msgid "Approve"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__bank
+msgid "Bank Account"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__transfer
+msgid "Bank Transfer"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker_payment__payment_type__bonus
+msgid "Bonus"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Cannot record vouchers in a closed accounting week."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__capital_deposit
+msgid "Capital Deposit"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__capital_withdrawal
+msgid "Capital Withdrawal"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__cash
+msgid "Cash"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__cash
+msgid "Cash Safe"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__name
+msgid "Category Name"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__cheque
+msgid "Cheque"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__code
+msgid "Code"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__company_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__company_id
+msgid "Company"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__create_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__create_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__current_balance
+msgid "Current Balance"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__partner_type__customer
+msgid "Customer"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__customer_advance
+msgid "Customer Advance"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__customer_payment
+msgid "Customer Collection"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+msgid "Customers"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker__pay_structure__daily
+msgid "Daily"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_expense_category
+msgid "Dairy Expense Category"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_financial_transaction
+msgid "Dairy Financial Voucher"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_treasury_account
+msgid "Dairy Treasury Account"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.module.module,shortdesc:base.module_dairy_finance
+msgid "Dairy Treasury, Payroll & Settlements"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_worker
+msgid "Dairy Worker"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_worker_payment
+msgid "Dairy Worker Payment"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__tx_date
+msgid "Date"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__days_worked
+msgid "Days Worked"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__is_default
+msgid "Default Safe"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__description
+msgid "Description"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__direction
+msgid "Direction"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__display_name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_expense_category
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_expense_categories
+msgid "Expense Categories"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__expense_category_id
+msgid "Expense Category"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__partner_type__farm
+msgid "Farm"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__partner_id
+msgid "Farm / Customer"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__farm_advance
+msgid "Farm Advance"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__farm_settlement
+msgid "Farm Settlement"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+msgid "Farms"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__from_treasury_id
+msgid "From Treasury"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__tx_type__general_expense
+msgid "General Expense"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__has_message
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__id
+msgid "ID"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_needaction
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_has_error
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__direction__in
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Inflow"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__instapay
+msgid "InstaPay"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Insufficient treasury balance in '%s'! Available: %.2f, Required: %.2f"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_is_follower
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__role_title
+msgid "Job Role"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__write_uid
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_expense_category__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__write_date
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_form
+msgid "Mark Paid"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_has_error
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_ids
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_treasury_account__account_type__mobile_wallet
+msgid "Mobile Wallet (Vodafone Cash)"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker__pay_structure__monthly
+msgid "Monthly"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.module.module,summary:base.module_dairy_finance
+msgid ""
+"Multi-Treasury (Cash/Wallet/InstaPay/Bank), Transfers, Expenses, Advances, "
+"Workers Payroll & Weekly Partner Settlements"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__amount
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_list
+msgid "Net Amount"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__notes
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__notes
+msgid "Notes"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_needaction_counter
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,help:dairy_finance.field_dairy_financial_transaction__message_has_error_counter
+#: model:ir.model.fields,help:dairy_finance.field_dairy_partner_invoice__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/partner_settlement.py:0
+msgid "Only Dairy Managers can approve weekly settlements."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__opening_balance
+msgid "Opening Balance"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_financial_transaction__direction__out
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Outflow"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__paid_amount
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_list
+msgid "Paid Amount"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__partner_type
+msgid "Partner Type"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__pay_structure
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_search
+msgid "Pay Structure"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__payment_date
+msgid "Payment Date"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__payment_method
+msgid "Payment Method"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__payment_type
+msgid "Payment Type"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/workers.py:0
+msgid "Payment amount must be greater than zero."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__phone
+msgid "Phone"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__rate_amount
+msgid "Rate / Salary"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__name
+msgid "Reference"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Source and destination treasury accounts must be different."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_partner_invoice__state
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_search
+msgid "Status"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_partner_invoice_form
+msgid "Submit"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__state__submitted
+msgid "Submitted"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__to_treasury_id
+msgid "To Treasury"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_list
+msgid "Total Amount"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_treasury_account_list
+msgid "Total Balance"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_payment_list
+msgid "Total Paid"
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_treasury_transfer_list
+msgid "Total Transferred"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__tx_type
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Transaction Type"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_transfer__transfer_date
+msgid "Transfer Date"
+msgstr ""
+
+#. module: dairy_finance
+#. odoo-python
+#: code:addons/dairy_finance/models/treasury.py:0
+msgid "Transfer amount must be greater than zero."
+msgstr ""
+
+#. module: dairy_finance
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_financial_transaction_search
+msgid "Treasury"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_erp_finance
+msgid "Treasury & Payroll"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__treasury_id
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__treasury_id
+msgid "Treasury Account"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_treasury_account
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_treasury
+msgid "Treasury Accounts"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__name
+msgid "Treasury Name"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_treasury_transfer
+msgid "Treasury Transfer"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_treasury_transfer
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_transfers
+msgid "Treasury Transfers"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_treasury_account__account_type
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_treasury_account_search
+msgid "Type"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_financial_transaction__name
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__name
+msgid "Voucher No."
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_vouchers
+msgid "Vouchers & Expenses"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_financial_transaction
+msgid "Vouchers, Advances & Expenses"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker_payment__payment_type__wage
+msgid "Wage / Salary"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_partner_invoice__payment_method__wallet
+msgid "Wallet"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker__pay_structure__weekly
+msgid "Weekly"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model,name:dairy_finance.model_dairy_partner_invoice
+msgid "Weekly Partner Settlement Invoice"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_partner_invoice
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_settlements
+msgid "Weekly Settlements"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker_payment__worker_id
+#: model_terms:ir.ui.view,arch_db:dairy_finance.view_dairy_worker_payment_search
+msgid "Worker"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields.selection,name:dairy_finance.selection__dairy_worker_payment__payment_type__advance
+msgid "Worker Advance"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.model.fields,field_description:dairy_finance.field_dairy_worker__name
+msgid "Worker Name"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_worker_payment
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_worker_payments
+msgid "Worker Payments"
+msgstr ""
+
+#. module: dairy_finance
+#: model:ir.actions.act_window,name:dairy_finance.action_dairy_worker
+#: model:ir.ui.menu,name:dairy_finance.menu_dairy_workers
+msgid "Workers"
+msgstr ""

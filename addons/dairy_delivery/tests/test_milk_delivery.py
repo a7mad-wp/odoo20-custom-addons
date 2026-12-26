@@ -8,6 +8,7 @@ class TestDairyMilkDelivery(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.co = cls.env['res.company'].create({'name': 'TestDeliveryIsolatedCo'})
         cls.supplier = cls.env['res.partner'].create({
             'name': 'Test Farm',
             'is_milk_supplier': True,
@@ -26,25 +27,26 @@ class TestDairyMilkDelivery(TransactionCase):
             'milk_type': 'cow',
             'quantity_kg': 100.0,
             'unit_price': 20.0,
+            'company_id': self.co.id,
         })
         receipt.action_confirm()
 
-        # Trying to deliver more than available stock must fail
         over_delivery = self.env['dairy.milk.delivery'].create({
             'customer_id': self.customer.id,
             'milk_type': 'cow',
             'quantity_kg': 100000.0,
             'unit_price': 30.0,
+            'company_id': self.co.id,
         })
         with self.assertRaises(ValidationError):
             over_delivery.action_deliver()
 
-        # Delivering valid quantity must succeed
         valid_delivery = self.env['dairy.milk.delivery'].create({
             'customer_id': self.customer.id,
             'milk_type': 'cow',
             'quantity_kg': 60.0,
             'unit_price': 30.0,
+            'company_id': self.co.id,
         })
         valid_delivery.action_deliver()
         self.assertEqual(valid_delivery.state, 'delivered')

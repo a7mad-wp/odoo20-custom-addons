@@ -1,0 +1,879 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dairy_delivery
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261003\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 11:11+0000\n"
+"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dairy_delivery
+#: model:ir.module.module,description:base.module_dairy_delivery
+msgid ""
+"==============\n"
+"Dairy Delivery\n"
+"==============\n"
+"\n"
+"Milk delivery orders (Fixed/Pont, transport fees, credit limit checks), internal factory transfers, SQL profit view, and OWL 3 Live KPI Dashboard.\n"
+"\n"
+"* **Odoo Version:** 20.0\n"
+"* **Author:** Ahmed Magdy\n"
+"* **License:** LGPL-3\n"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__week_id
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_search
+msgid "Accounting Week"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_needaction
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_ids
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_exception_decoration
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_plans_ids
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_state
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_type_icon
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "All Milk"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__available_qty
+msgid "Available Stock (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Buffalo"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__milk_type__buffalo
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_analysis__milk_type__buffalo
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__milk_type__buffalo
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_search
+msgid "Buffalo Milk"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__pricing_mode__pont
+msgid "By Pont"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_form
+msgid "Cancel"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__state__cancelled
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Cannot add or modify deliveries in a closed accounting week."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__company_id
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__company_id
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__company_id
+msgid "Company"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_form
+msgid "Confirm Receipt"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model,name:dairy_delivery.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Cost:"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Cow"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__milk_type__cow
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_analysis__milk_type__cow
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__milk_type__cow
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_search
+msgid "Cow Milk"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__create_uid
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__create_date
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__customer_id
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_search
+msgid "Customer"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid ""
+"Customer credit limit exceeded! Current balance: %.2f + This delivery: %.2f "
+"> Limit: %.2f"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.actions.client,name:dairy_delivery.action_dairy_dashboard
+msgid "Dairy Dashboard"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.module.module,shortdesc:base.module_dairy_delivery
+msgid "Dairy Delivery"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model,name:dairy_delivery.model_dairy_milk_analysis
+msgid "Dairy Milk In/Out & Profit Analysis"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__date
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_search
+msgid "Date"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_res_partner__default_sale_price
+#: model:ir.model.fields,field_description:dairy_delivery.field_res_users__default_sale_price
+msgid "Default Sale Price (per kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_form
+msgid "Deliver"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__state__delivered
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_search
+msgid "Delivered"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__out_qty
+msgid "Delivered / Used (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__date
+msgid "Delivery Date"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Delivery date must fall within the selected accounting week."
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_form
+msgid "Delivery notes..."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__display_name
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__display_name
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__display_name
+#: model:ir.model.fields,field_description:dairy_delivery.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.ui.menu,name:dairy_delivery.menu_dairy_erp_distribution
+msgid "Distribution & Transfers"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__state__draft
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__state__draft
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_search
+msgid "Draft"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__driver_name
+msgid "Driver Name"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__shift__evening
+msgid "Evening"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__pricing_mode__fixed
+msgid "Fixed / kg"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__transport_mode__flat
+msgid "Flat Rate"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__from_location
+msgid "From Location"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__has_message
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__id
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__id
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__id
+#: model:ir.model.fields,field_description:dairy_delivery.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_exception_icon
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__activity_exception_icon
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__message_needaction
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__message_has_error
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "In − Out Balance"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Insufficient milk stock! Available: %.2f kg, Requested: %.2f kg."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.actions.act_window,name:dairy_delivery.action_dairy_internal_transfer
+msgid "Internal Milk Transfers"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model,name:dairy_delivery.model_dairy_internal_transfer
+msgid "Internal Raw Milk Transfer (Center to Factory)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.ui.menu,name:dairy_delivery.menu_dairy_erp_transfers
+msgid "Internal Transfers (Factory)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_is_follower
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__write_uid
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__write_date
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.ui.menu,name:dairy_delivery.menu_dairy_erp_dashboard
+msgid "Live KPI Dashboard"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__activity_type_icon
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_has_error
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_ids
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.ui.menu,name:dairy_delivery.menu_dairy_milk_analysis
+msgid "Milk & Profit Analysis"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.actions.act_window,name:dairy_delivery.action_dairy_milk_analysis
+msgid "Milk Analysis (In/Out & Profit)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_res_partner__is_milk_customer
+#: model:ir.model.fields,field_description:dairy_delivery.field_res_users__is_milk_customer
+msgid "Milk Customer"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.actions.act_window,name:dairy_delivery.action_dairy_milk_delivery
+#: model:ir.ui.menu,name:dairy_delivery.menu_dairy_erp_deliveries
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_list
+msgid "Milk Deliveries"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model,name:dairy_delivery.model_dairy_milk_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_form
+msgid "Milk Delivery Order"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_pivot
+msgid "Milk In/Out & Profit Analysis"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_graph
+msgid "Milk Stock & Profit"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__milk_subtotal
+msgid "Milk Subtotal"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__milk_type
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__milk_type
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__milk_type
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_search
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_search
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_search
+msgid "Milk Type"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.module.module,summary:base.module_dairy_delivery
+msgid ""
+"Milk delivery (Fixed/Pont, transport, credit limit), internal factory "
+"transfers, SQL report & OWL 3 Dashboard"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__milk_type__mixed
+msgid "Mixed"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__shift__morning
+msgid "Morning"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__my_activity_date_deadline
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Net Available Stock"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__profit
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_list
+msgid "Net Profit"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_list
+msgid "Net Stock"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__net_qty
+msgid "Net Tank Stock (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_date_deadline
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_summary
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_type_id
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__notes
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_form
+msgid "Notes"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__message_needaction_counter
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__message_has_error_counter
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Only draft deliveries can be confirmed."
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/internal_transfer.py:0
+msgid "Only draft transfers can be sent."
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/internal_transfer.py:0
+msgid "Only sent transfers can be received."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_milk_delivery__transport_mode__per_kg
+msgid "Per kg"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__pont
+msgid "Pont / Fat %"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Pont must be greater than zero when Pricing Mode is By Pont."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__pricing_mode
+msgid "Pricing Mode"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__purchase_amount
+msgid "Purchase Cost"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__quality_notes
+msgid "Quality Notes"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__quantity_kg
+msgid "Quantity (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Quantity (kg) must be greater than zero."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__state__received
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_search
+msgid "Received"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__in_qty
+msgid "Received (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__received_at
+msgid "Received At"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__received_qty_kg
+msgid "Received Quantity (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/internal_transfer.py:0
+msgid "Received quantity cannot be negative."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__name
+msgid "Reference"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_form
+msgid "Reject"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.ui.menu,name:dairy_delivery.menu_dairy_reporting
+msgid "Reporting & Analytics"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__activity_user_id
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Revenue − Purchase Cost"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Revenue:"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__unit_price
+msgid "Sale / Pont Price"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_analysis__sale_amount
+msgid "Sale Revenue"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Sale price cannot be negative."
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_form
+msgid "Send to Factory"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields.selection,name:dairy_delivery.selection__dairy_internal_transfer__state__sent
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_search
+msgid "Sent"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__sent_qty_kg
+msgid "Sent Quantity (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/internal_transfer.py:0
+msgid "Sent quantity must be greater than zero."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__shift
+msgid "Shift"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__state
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__state
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_internal_transfer_search
+msgid "Status"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__activity_state
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid ""
+"This shift is already closed. Only a Dairy Manager can modify closed shifts."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__to_location
+msgid "To Location"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__total_amount
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_list
+msgid "Total Amount"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__total_cost
+msgid "Total Cost"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Total Delivered (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_list
+msgid "Total In"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_list
+msgid "Total Out"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_list
+msgid "Total Purchase"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_delivery_list
+msgid "Total Quantity"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "Total Received (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model_terms:ir.ui.view,arch_db:dairy_delivery.view_dairy_milk_analysis_list
+msgid "Total Sales"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__transfer_date
+msgid "Transfer Date"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__name
+msgid "Transfer No."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__loss_qty_kg
+msgid "Transit Loss (kg)"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__transport_mode
+msgid "Transport Mode"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__transport_rate
+msgid "Transport Rate"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__transport_total
+msgid "Transport Total"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-python
+#: code:addons/dairy_delivery/models/milk_delivery.py:0
+msgid "Transport rate cannot be negative."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_internal_transfer__activity_exception_decoration
+#: model:ir.model.fields,help:dairy_delivery.field_dairy_milk_delivery__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_internal_transfer__unit_cost
+msgid "Unit Cost"
+msgstr ""
+
+#. module: dairy_delivery
+#: model:ir.model.fields,field_description:dairy_delivery.field_dairy_milk_delivery__vehicle_no
+msgid "Vehicle No."
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "kg"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "🔄 Refresh"
+msgstr ""
+
+#. module: dairy_delivery
+#. odoo-javascript
+#: code:addons/dairy_delivery/static/src/dashboard/dairy_dashboard.xml:0
+msgid "🥛 Dairy Operations Live Dashboard (OWL 3)"
+msgstr ""

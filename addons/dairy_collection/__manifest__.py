@@ -1,10 +1,10 @@
 {
     'name': 'Dairy Collection',
-    'version': '20.0.1.0.0',
-    'summary': 'Manage daily milk collection receipts from farm suppliers',
-    'category': 'Operations',
+    'version': '20.0.2.0.0',
+    'summary': 'Raw milk intake (Fixed/Pont), separation, returns/wastage, weekly tank audit & REST API',
+    'category': 'Operations/Dairy',
     'author': 'Ahmed Magdy',
-    'depends': ['base', 'mail'],
+    'depends': ['base', 'mail', 'dairy_core'],
     'data': [
         'security/dairy_security.xml',
         'security/ir.access.csv',
@@ -12,10 +12,12 @@
         'data/api_config_data.xml',
         'views/res_partner_views.xml',
         'views/milk_receipt_views.xml',
+        'views/milk_return_views.xml',
+        'views/tank_audit_views.xml',
         'wizard/bulk_price_wizard_views.xml',
         'report/milk_receipt_report.xml',
     ],
-    'application': True,
+    'application': False,
     'installable': True,
     'license': 'LGPL-3',
 }

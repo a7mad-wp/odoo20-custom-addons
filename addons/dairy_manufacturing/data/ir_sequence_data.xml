@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_dairy_production_batch" model="ir.sequence">
+        <field name="name">Production Batch Sequence</field>
+        <field name="code">dairy.production.batch</field>
+        <field name="prefix">PRD/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_dairy_product_sale" model="ir.sequence">
+        <field name="name">Product Sale Sequence</field>
+        <field name="code">dairy.product.sale</field>
+        <field name="prefix">PSV/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_dairy_product_purchase" model="ir.sequence">
+        <field name="name">Product Purchase Sequence</field>
+        <field name="code">dairy.product.purchase</field>
+        <field name="prefix">PUR/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dairy_farms" model="ir.actions.act_window">
+        <field name="name">Farms &amp; Suppliers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_dairy_farm', '=', True)]</field>
+        <field name="context">{'default_is_dairy_farm': True}</field>
+    </record>
+
+    <record id="action_dairy_customers" model="ir.actions.act_window">
+        <field name="name">Customers &amp; Factories</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_dairy_customer', '=', True)]</field>
+        <field name="context">{'default_is_dairy_customer': True}</field>
+    </record>
+
+    <menuitem id="menu_dairy_erp_root" name="Dairy ERP" sequence="10"/>
+
+    <menuitem id="menu_dairy_core_partners" name="Partners" parent="menu_dairy_erp_root" sequence="20"/>
+    <menuitem id="menu_dairy_farms" name="Farms &amp; Suppliers" parent="menu_dairy_core_partners" action="action_dairy_farms" sequence="10"/>
+    <menuitem id="menu_dairy_customers" name="Customers &amp; Factories" parent="menu_dairy_core_partners" action="action_dairy_customers" sequence="20"/>
+
+    <menuitem id="menu_dairy_core_control" name="Control &amp; Periods" parent="menu_dairy_erp_root" sequence="90"/>
+    <menuitem id="menu_dairy_accounting_week" name="Accounting Weeks" parent="menu_dairy_core_control" action="action_dairy_accounting_week" sequence="10"/>
+    <menuitem id="menu_dairy_shift_closure" name="Shift Closures" parent="menu_dairy_core_control" action="action_dairy_shift_closure" sequence="20"/>
+    <menuitem id="menu_dairy_approval_request" name="Approval Requests" parent="menu_dairy_core_control" action="action_dairy_approval_request" sequence="30"/>
+    <menuitem id="menu_dairy_price_history" name="Price History" parent="menu_dairy_core_control" action="action_dairy_price_history" sequence="40" groups="dairy_core.group_dairy_accountant"/>
+</odoo>

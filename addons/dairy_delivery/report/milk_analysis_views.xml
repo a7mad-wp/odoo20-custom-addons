@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="view_dairy_milk_analysis_list" model="ir.ui.view">
+        <field name="name">dairy.milk.analysis.list</field>
+        <field name="model">dairy.milk.analysis</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="milk_type"/>
+                <field name="in_qty" sum="Total In"/>
+                <field name="out_qty" sum="Total Out"/>
+                <field name="net_qty" sum="Net Stock"/>
+                <field name="purchase_amount" sum="Total Purchase" groups="dairy_core.group_dairy_accountant"/>
+                <field name="sale_amount" sum="Total Sales" groups="dairy_core.group_dairy_accountant"/>
+                <field name="profit" sum="Net Profit" groups="dairy_core.group_dairy_accountant"/>
+            </list>
+        </field>
+    </record>
+
     <record id="view_dairy_milk_analysis_pivot" model="ir.ui.view">
         <field name="name">dairy.milk.analysis.pivot</field>
         <field name="model">dairy.milk.analysis</field>
@@ -28,14 +45,30 @@
         </field>
     </record>
 
+    <record id="view_dairy_milk_analysis_search" model="ir.ui.view">
+        <field name="name">dairy.milk.analysis.search</field>
+        <field name="model">dairy.milk.analysis</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="date"/>
+                <filter string="Buffalo Milk" name="buffalo" domain="[('milk_type', '=', 'buffalo')]"/>
+                <filter string="Cow Milk" name="cow" domain="[('milk_type', '=', 'cow')]"/>
+                <group>
+                    <filter string="Milk Type" name="grp_type" context="{'group_by': 'milk_type'}"/>
+                    <filter string="Date" name="grp_date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_dairy_milk_analysis" model="ir.actions.act_window">
         <field name="name">Milk Analysis (In/Out &amp; Profit)</field>
         <field name="res_model">dairy.milk.analysis</field>
-        <field name="view_mode">pivot,graph</field>
+        <field name="view_mode">pivot,graph,list</field>
     </record>
 
-    <menuitem id="menu_dairy_reporting" name="Reporting"
-              parent="dairy_collection.menu_dairy_root" sequence="30"/>
-    <menuitem id="menu_dairy_milk_analysis" name="Milk Analysis"
+    <menuitem id="menu_dairy_reporting" name="Reporting &amp; Analytics"
+              parent="dairy_core.menu_dairy_erp_root" sequence="80" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_milk_analysis" name="Milk &amp; Profit Analysis"
               parent="menu_dairy_reporting" action="action_dairy_milk_analysis" sequence="10"/>
 </odoo>

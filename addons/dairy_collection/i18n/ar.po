@@ -1,33 +1,713 @@
 # Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dairy_collection
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
-"Language: ar\n"
+"Project-Id-Version: Odoo Server 20.0+e-20261003\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 11:11+0000\n"
+"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: dairy_collection
-#: model:ir.ui.menu,name:dairy_collection.menu_dairy_root
-msgid "Dairy"
-msgstr "الألبان"
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid ""
+"<br/>\n"
+"                                <strong>Date:</strong>"
+msgstr "<br/>\n                                <strong>التاريخ:</strong>"
 
 #. module: dairy_collection
-#: model:ir.ui.menu,name:dairy_collection.menu_dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid ""
+"<br/>\n"
+"                                <strong>Shift:</strong>"
+msgstr "<br/>\n                                <strong>الوردية:</strong>"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid ""
+"<br/>\n"
+"                                <strong>Status:</strong>"
+msgstr "<br/>\n                                <strong>الحالة:</strong>"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "<strong>Milk Type:</strong>"
+msgstr "<strong>نوع اللبن:</strong>"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "<strong>Notes:</strong>"
+msgstr "<strong>ملاحظات:</strong>"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "<strong>Supplier:</strong>"
+msgstr "<strong>المزرعة / المورد:</strong>"
+
+#. module: dairy_collection
+#: model:ir.module.module,description:base.module_dairy_collection
+msgid ""
+"================\n"
+"Dairy Collection\n"
+"================\n"
+"\n"
+"Raw milk intake (Fixed/Pont), cow-from-buffalo separation, returns & wastage, weekly tank audits, QWeb PDF slips, and secured REST API.\n"
+"\n"
+"* **Odoo Version:** 20.0\n"
+"* **Author:** Ahmed Magdy\n"
+"* **License:** LGPL-3\n"
+msgstr "================\nDairy Collection\n================\n\nRaw milk intake (Fixed/Pont), cow-from-buffalo separation, returns & wastage, weekly tank audits, QWeb PDF slips, and secured REST API.\n\n* **Odoo Version:** 20.0\n* **Author:** Ahmed Magdy\n* **License:** LGPL-3\n"
+
+#. module: dairy_collection
+#: model:ir.model.constraint,message:dairy_collection.constraint_dairy_tank_audit_unique_tank_audit_week
+msgid "A weekly tank audit already exists for this accounting week!"
+msgstr "يوجد جرد أسبوعي مسجل بالفعل لهذا الأسبوع المحاسبي!"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__week_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__week_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__week_id
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_search
+msgid "Accounting Week"
+msgstr "الأسبوع المحاسبي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_needaction
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_needaction
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_buffalo_kg
+msgid "Actual Buffalo in Tank (kg)"
+msgstr "الرصيد الفعلي جاموسي بالتانك (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_buffalo_kg
+msgid "Actual Buffalo to Tank (kg)"
+msgstr "الصافي الفعلي جاموسي للتانك (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_cow_kg
+msgid "Actual Cow in Tank (kg)"
+msgstr "الرصيد الفعلي بقري بالتانك (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_cow_kg
+msgid "Actual Cow to Tank (kg)"
+msgstr "الصافي الفعلي بقري للتانك (كجم)"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
+msgid "Apply Price"
+msgstr "تطبيق السعر"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__audit_date
+msgid "Audit Date"
+msgstr "تاريخ الجرد"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__avg_buffalo_price
+msgid "Avg Buffalo Price"
+msgstr "متوسط سعر الجاموسي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__avg_cow_price
+msgid "Avg Cow Price"
+msgstr "متوسط سعر البقري"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__milk_type__buffalo
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__milk_type__buffalo
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+msgid "Buffalo Milk"
+msgstr "لبن جاموسي"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Buffalo Tank"
+msgstr "تانك اللبن الجاموسي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_buffalo_kg
+msgid "Buffalo Variance (kg)"
+msgstr "فرق / عجز الجاموسي (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_buffalo_value
+msgid "Buffalo Variance Value"
+msgstr "قيمة فرق الجاموسي"
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_bulk_price_wizard
+msgid "Bulk Update Milk Unit Price"
+msgstr "تحديث جماعي لسعر اللبن"
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_bulk_price_wizard
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
+msgid "Bulk Update Unit Price"
+msgstr "تحديث السعر جماعياً"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__pricing_mode__pont
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__pricing_mode__pont
+msgid "By Pont"
+msgstr "بالبنط"
+
+#. module: dairy_collection
+#: model:res.groups,comment:dairy_collection.group_dairy_user
+msgid "Can create, read, and edit milk collection receipts (cannot delete)."
+msgstr "يمكنه إنشاء وعرض وتعديل استلامات اللبن (بدون حذف)."
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Cannot add or modify receipts in a closed accounting week."
+msgstr "لا يمكن إضافة أو تعديل استلامات في أسبوع محاسبي مغلق."
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid "Cannot record returns/wastage in a closed accounting week."
+msgstr "لا يمكن تسجيل مرتجعات أو هالك في أسبوع محاسبي مغلق."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__company_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__company_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Compute Expected Tank"
+msgstr "حساب الرصيد المتوقع للتانك"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__confirmed
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__milk_type__cow
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__milk_type__cow
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+msgid "Cow Milk"
+msgstr "لبن بقري"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
+msgid "Cow Separated from Buffalo (kg)"
+msgstr "بقري مفروز من الجاموسي (كجم)"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Cow Tank"
+msgstr "تانك اللبن البقري"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_cow_kg
+msgid "Cow Variance (kg)"
+msgstr "فرق / عجز البقري (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_cow_value
+msgid "Cow Variance Value"
+msgstr "قيمة فرق البقري"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__create_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__create_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__create_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__create_uid
+msgid "Created by"
+msgstr "أُنشئ بواسطة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__create_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__create_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__create_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__credit_or_loss_amount
+msgid "Credit / Loss Value"
+msgstr "قيمة الخصم / الهالك"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_good
+msgid "Customer Return (Good - Back to Tank)"
+msgstr "مرتجع عميل سليم (يعود للتانك)"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_spoiled
+msgid "Customer Return (Spoiled - Not to Tank)"
+msgstr "مرتجع عميل تالف (لا يعود للتانك)"
+
+#. module: dairy_collection
+#: model:res.groups,name:dairy_collection.group_dairy_manager
+msgid "Dairy / Manager (Legacy)"
+msgstr "الألبان / مدير (قديم)"
+
+#. module: dairy_collection
+#: model:res.groups,name:dairy_collection.group_dairy_user
+msgid "Dairy / User (Legacy)"
+msgstr "الألبان / مستخدم (قديم)"
+
+#. module: dairy_collection
+#: model:ir.module.module,shortdesc:base.module_dairy_collection
+msgid "Dairy Collection"
+msgstr "استلام اللبن الخام"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__entry_date
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__default_milk_price
+#: model:ir.model.fields,field_description:dairy_collection.field_res_users__default_milk_price
+msgid "Default Milk Price (per kg)"
+msgstr "سعر الشراء الافتراضي (للكيلو)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__draft
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__entry_type
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+msgid "Entry Type"
+msgstr "نوع الحركة"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__shift__evening
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__shift__evening
+msgid "Evening"
+msgstr "مسائي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__expected_buffalo_kg
+msgid "Expected Buffalo (kg)"
+msgstr "المتوقع جاموسي بالتانك (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__expected_cow_kg
+msgid "Expected Cow (kg)"
+msgstr "المتوقع بقري بالتانك (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__partner_id
+msgid "Farm / Customer"
+msgstr "المزرعة / العميل"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__farm_rejected_quality
+msgid "Farm Rejected (Quality Log Only)"
+msgstr "مرفوض جودة على الميزان (سجل فقط)"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Fat %"
+msgstr "نسبة الدهن %"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__fat_percentage
+msgid "Fat % / Pont"
+msgstr "البنط / نسبة الدهن %"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Fat percentage / Pont must be between 0 and 15."
+msgstr "نسبة الدهن / البنط يجب أن تكون بين 0 و 15."
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__pricing_mode__fixed
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__pricing_mode__fixed
+msgid "Fixed / kg"
+msgstr "سعر ثابت / كجم"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: dairy_collection
+#: model:res.groups,comment:dairy_collection.group_dairy_manager
+msgid ""
+"Full access to milk collection receipts including delete and bulk price "
+"update."
+msgstr "صلاحية كاملة لاستلامات اللبن شاملة الحذف والتحديث الجماعي للأسعار."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__has_message
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__has_message
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسائل"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__id
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_needaction
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_needaction
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، توجد رسائل جديدة تتطلب انتباهك."
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_has_error
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_has_error
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، يوجد خطأ تسليم في بعض الرسائل."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_is_follower
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_is_follower
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__write_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__write_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__write_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__write_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__write_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__write_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Mark as Paid"
+msgstr "تسجيل كمدفوع"
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة الرمز"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_has_error
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_has_error
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Milk Collection Receipt"
+msgstr "إيصال استلام لبن"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Milk Collection Receipt:"
+msgstr "إيصال استلام لبن:"
+
+#. module: dairy_collection
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_intake
+msgid "Milk Intake & Quality"
+msgstr "استلام اللبن والجودة"
+
+#. module: dairy_collection
+#: model:ir.actions.report,name:dairy_collection.action_report_milk_receipt
+msgid "Milk Receipt Slip"
+msgstr "إيصال استلام لبن (PDF)"
+
+#. module: dairy_collection
 #: model:ir.actions.act_window,name:dairy_collection.action_dairy_milk_receipt
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_receipts
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
 msgid "Milk Receipts"
-msgstr "إيصالات استلام الألبان"
+msgstr "استلامات اللبن"
 
 #. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__name
-msgid "Reference"
-msgstr "المرجع"
+#: model:ir.model,name:dairy_collection.model_dairy_milk_return
+msgid "Milk Return & Wastage"
+msgstr "مرتجعات وهالك اللبن"
 
 #. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__supplier_id
-msgid "Supplier"
-msgstr "المورد"
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_milk_return
+msgid "Milk Returns & Wastage"
+msgstr "المرتجعات والهالك"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__is_milk_supplier
+#: model:ir.model.fields,field_description:dairy_collection.field_res_users__is_milk_supplier
+msgid "Milk Supplier"
+msgstr "مورد لبن"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__milk_type
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__milk_type
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Milk Type"
+msgstr "نوع اللبن"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__shift__morning
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__shift__morning
+msgid "Morning"
+msgstr "صباحي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__new_unit_price
+msgid "New Unit Price (per kg)"
+msgstr "سعر الوحدة الجديد (للكيلو)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد النشاط القادم"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط القادم"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط القادم"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__notes
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__notes
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__notes
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_needaction_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_needaction_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_has_error_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_has_error_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ تسليم"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Only confirmed receipts can be marked as paid."
+msgstr "الاستلامات المؤكدة فقط يمكن تسجيلها كمدفوعة."
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Only draft receipts can be confirmed."
+msgstr "إيصالات الاستلام المسودة فقط يمكن تأكيدها."
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__pont
+msgid "Pont / Fat %"
+msgstr "البنط / نسبة الدهن %"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Pont / Fat % must be greater than zero when Pricing Mode is By Pont."
+msgstr "يجب إدخال البنط أكبر من صفر عند اختيار التسعير بالبنط."
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
+msgid ""
+"Portion of buffalo delivery separated as cow milk on the scale. Farm is "
+"billed on total; tank receives actual split."
+msgstr "كمية البقري المفروزة من الجاموسي على الميزان (تُحاسب المزرعة على الإجمالي ويستلم التانك الصافي الفعلي)."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__pricing_mode
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__pricing_mode
+msgid "Pricing Mode"
+msgstr "طريقة التسعير"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Quality notes or remarks..."
+msgstr "ملاحظات الفحص والجودة..."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__quantity_kg
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__quantity_kg
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Quantity (kg)"
+msgstr "الكمية (كجم)"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid "Quantity (kg) must be greater than zero."
+msgstr "الكمية (كجم) يجب أن تكون أكبر من صفر."
+
+#. module: dairy_collection
+#: model:ir.module.module,summary:base.module_dairy_collection
+msgid ""
+"Raw milk intake (Fixed/Pont), separation, returns/wastage, weekly tank audit"
+" & REST API"
+msgstr "استلام اللبن الخام (ثابت/بنط)، الفرز، المرتجعات والهالك، الجرد الأسبوعي للتانك وواجهة REST API"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__reason
+msgid "Reason"
+msgstr "السبب"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__date
@@ -35,34 +715,61 @@ msgid "Receipt Date"
 msgstr "تاريخ الاستلام"
 
 #. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Receipt date must fall within the selected accounting week."
+msgstr "تاريخ الاستلام يجب أن يقع داخل فترة الأسبوع المحاسبي المختار."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Reset to Draft"
+msgstr "إرجاع لمسودة"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_user_id
+msgid "Responsible User"
+msgstr "المسؤول"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid "Return/wastage date must fall within the selected accounting week."
+msgstr "تاريخ المرتجع / الهالك يجب أن يقع داخل فترة الأسبوع المحاسبي المختار."
+
+#. module: dairy_collection
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_returns
+msgid "Returns & Wastage"
+msgstr "المرتجعات والهالك"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Search Milk Receipts"
+msgstr "بحث في استلامات اللبن"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Separated cow milk cannot be negative."
+msgstr "كمية البقري المفروزة لا يمكن أن تكون سالبة."
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Separated cow milk cannot exceed total buffalo quantity."
+msgstr "كمية البقري المفروزة لا يمكن أن تتجاوز كمية الجاموسي."
+
+#. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__shift
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__shift
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
 msgid "Shift"
 msgstr "الوردية"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__milk_type
-msgid "Milk Type"
-msgstr "نوع اللبن"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__quantity_kg
-msgid "Quantity (kg)"
-msgstr "الكمية (كجم)"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__fat_percentage
-msgid "Fat %"
-msgstr "نسبة الدسم %"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__unit_price
-msgid "Unit Price"
-msgstr "سعر الكيلو"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__total_amount
-msgid "Total Amount"
-msgstr "الإجمالي"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__state
@@ -70,16 +777,81 @@ msgid "Status"
 msgstr "الحالة"
 
 #. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__is_milk_supplier
-msgid "Milk Supplier"
-msgstr "مورد ألبان"
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: مستحق اليوم\nمخطط: أنشطة مستقبلية."
 
 #. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__default_milk_price
-msgid "Default Milk Price (per kg)"
-msgstr "سعر الكيلو الافتراضي"
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__supplier_id
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Supplier"
+msgstr "المورد / المزرعة"
 
 #. module: dairy_collection
-#: model:ir.actions.act_window,name:dairy_collection.action_dairy_bulk_price_wizard
-msgid "Bulk Update Unit Price"
-msgstr "تحديث سعر الكيلو جماعياً"
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__tank_wastage
+msgid "Tank Wastage / Spillage"
+msgstr "هالك / تسريب التانك"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid ""
+"This shift is already closed. Only a Dairy Manager can modify closed shifts."
+msgstr "هذه الوردية مغلقة بالفعل — المدير العام فقط يمكنه التعديل في الورديات المغلقة."
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid ""
+"This shift is already closed. Only a Dairy Manager can modify returns in "
+"closed shifts."
+msgstr "هذه الوردية مغلقة بالفعل — المدير العام فقط يمكنه تعديل المرتجعات في الورديات المغلقة."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__total_amount
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
+msgid "Total Amount"
+msgstr "الإجمالي"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي على السجل."
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__unit_price
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__unit_price
+msgid "Unit / Pont Price"
+msgstr "سعر الكيلو / البنط"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Unit price cannot be negative."
+msgstr "سعر الوحدة لا يمكن أن يكون سالباً."
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_tank_audit
+msgid "Weekly Tank Audit"
+msgstr "الجرد الأسبوعي للتانك"
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_tank_audit
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_tank_audit
+msgid "Weekly Tank Audits"
+msgstr "الجرد الأسبوعي للتانك"

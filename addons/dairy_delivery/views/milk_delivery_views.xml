@@ -9,13 +9,18 @@
                   decoration-success="state == 'delivered'"
                   decoration-muted="state == 'cancelled'">
                 <field name="name"/>
+                <field name="week_id" optional="show"/>
                 <field name="date"/>
+                <field name="shift"/>
                 <field name="customer_id"/>
                 <field name="milk_type"/>
                 <field name="quantity_kg" sum="Total Quantity"/>
-                <field name="unit_price"/>
-                <field name="total_amount" sum="Total Amount"/>
-                <field name="driver_name"/>
+                <field name="pont" optional="show"/>
+                <field name="pricing_mode" optional="show" groups="dairy_core.group_dairy_accountant"/>
+                <field name="unit_price" groups="dairy_core.group_dairy_accountant"/>
+                <field name="transport_total" optional="show" groups="dairy_core.group_dairy_accountant"/>
+                <field name="total_amount" sum="Total Amount" groups="dairy_core.group_dairy_accountant"/>
+                <field name="driver_name" optional="show"/>
                 <field name="state" widget="badge"/>
             </list>
         </field>
@@ -42,14 +47,22 @@
                     <group>
                         <group>
                             <field name="customer_id" readonly="state != 'draft'"/>
+                            <field name="week_id" readonly="state != 'draft'"/>
                             <field name="date" readonly="state != 'draft'"/>
+                            <field name="shift" readonly="state != 'draft'"/>
                             <field name="milk_type" readonly="state != 'draft'"/>
                             <field name="available_qty"/>
                         </group>
                         <group>
                             <field name="quantity_kg" readonly="state != 'draft'"/>
-                            <field name="unit_price" readonly="state != 'draft'"/>
-                            <field name="total_amount"/>
+                            <field name="pont" readonly="state != 'draft'"/>
+                            <field name="pricing_mode" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="unit_price" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="transport_mode" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="transport_rate" readonly="state != 'draft'" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="milk_subtotal" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="transport_total" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="total_amount" groups="dairy_core.group_dairy_accountant"/>
                             <field name="driver_name" readonly="state != 'draft'"/>
                             <field name="vehicle_no" readonly="state != 'draft'"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -72,7 +85,22 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_dairy_delivery" name="Milk Deliveries"
-              parent="dairy_collection.menu_dairy_root"
-              action="action_dairy_milk_delivery" sequence="20"/>
+    <record id="view_dairy_milk_delivery_search" model="ir.ui.view">
+        <field name="name">dairy.milk.delivery.search</field>
+        <field name="model">dairy.milk.delivery</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="week_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Delivered" name="delivered" domain="[('state', '=', 'delivered')]"/>
+                <group>
+                    <filter string="Customer" name="grp_cust" context="{'group_by': 'customer_id'}"/>
+                    <filter string="Milk Type" name="grp_type" context="{'group_by': 'milk_type'}"/>
+                    <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
 </odoo>

@@ -3,3 +3,7 @@ access_dairy_milk_delivery_user,dairy.milk.delivery user,dairy.milk.delivery,dai
 access_dairy_milk_delivery_manager,dairy.milk.delivery manager,dairy.milk.delivery,dairy_collection.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
 access_dairy_milk_analysis_user,dairy.milk.analysis user,dairy.milk.analysis,dairy_collection.group_dairy_user,r,"[('company_id', 'in', company_ids)]"
 access_dairy_milk_analysis_manager,dairy.milk.analysis manager,dairy.milk.analysis,dairy_collection.group_dairy_manager,r,"[('company_id', 'in', company_ids)]"
+access_dairy_delivery_core_op,dairy.delivery.core.op,dairy.milk.delivery,dairy_core.group_dairy_operator,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_delivery_core_mgr,dairy.delivery.core.mgr,dairy.milk.delivery,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_transfer_core_op,dairy.transfer.core.op,dairy.internal.transfer,dairy_core.group_dairy_operator,cru,"[('company_id', 'in', company_ids)]"
+access_dairy_transfer_core_mgr,dairy.transfer.core.mgr,dairy.internal.transfer,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"

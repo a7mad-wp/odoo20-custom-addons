@@ -1,0 +1,857 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dairy_collection
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261003\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 11:11+0000\n"
+"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid ""
+"<br/>\n"
+"                                <strong>Date:</strong>"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid ""
+"<br/>\n"
+"                                <strong>Shift:</strong>"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid ""
+"<br/>\n"
+"                                <strong>Status:</strong>"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "<strong>Milk Type:</strong>"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "<strong>Notes:</strong>"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "<strong>Supplier:</strong>"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.module.module,description:base.module_dairy_collection
+msgid ""
+"================\n"
+"Dairy Collection\n"
+"================\n"
+"\n"
+"Raw milk intake (Fixed/Pont), cow-from-buffalo separation, returns & wastage, weekly tank audits, QWeb PDF slips, and secured REST API.\n"
+"\n"
+"* **Odoo Version:** 20.0\n"
+"* **Author:** Ahmed Magdy\n"
+"* **License:** LGPL-3\n"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.constraint,message:dairy_collection.constraint_dairy_tank_audit_unique_tank_audit_week
+msgid "A weekly tank audit already exists for this accounting week!"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__week_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__week_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__week_id
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_search
+msgid "Accounting Week"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_needaction
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_needaction
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_buffalo_kg
+msgid "Actual Buffalo in Tank (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_buffalo_kg
+msgid "Actual Buffalo to Tank (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_cow_kg
+msgid "Actual Cow in Tank (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_cow_kg
+msgid "Actual Cow to Tank (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
+msgid "Apply Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_attachment_count
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__audit_date
+msgid "Audit Date"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__avg_buffalo_price
+msgid "Avg Buffalo Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__avg_cow_price
+msgid "Avg Cow Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__milk_type__buffalo
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__milk_type__buffalo
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+msgid "Buffalo Milk"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Buffalo Tank"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_buffalo_kg
+msgid "Buffalo Variance (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_buffalo_value
+msgid "Buffalo Variance Value"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_bulk_price_wizard
+msgid "Bulk Update Milk Unit Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_bulk_price_wizard
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
+msgid "Bulk Update Unit Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__pricing_mode__pont
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__pricing_mode__pont
+msgid "By Pont"
+msgstr ""
+
+#. module: dairy_collection
+#: model:res.groups,comment:dairy_collection.group_dairy_user
+msgid "Can create, read, and edit milk collection receipts (cannot delete)."
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Cancel"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Cannot add or modify receipts in a closed accounting week."
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid "Cannot record returns/wastage in a closed accounting week."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__company_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__company_id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__company_id
+msgid "Company"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Compute Expected Tank"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Confirm"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__confirmed
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__milk_type__cow
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__milk_type__cow
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+msgid "Cow Milk"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
+msgid "Cow Separated from Buffalo (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Cow Tank"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_cow_kg
+msgid "Cow Variance (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_cow_value
+msgid "Cow Variance Value"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__create_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__create_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__create_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__create_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__create_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__create_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__credit_or_loss_amount
+msgid "Credit / Loss Value"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_good
+msgid "Customer Return (Good - Back to Tank)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_spoiled
+msgid "Customer Return (Spoiled - Not to Tank)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:res.groups,name:dairy_collection.group_dairy_manager
+msgid "Dairy / Manager (Legacy)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:res.groups,name:dairy_collection.group_dairy_user
+msgid "Dairy / User (Legacy)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.module.module,shortdesc:base.module_dairy_collection
+msgid "Dairy Collection"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__entry_date
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Date"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__default_milk_price
+#: model:ir.model.fields,field_description:dairy_collection.field_res_users__default_milk_price
+msgid "Default Milk Price (per kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__display_name
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__draft
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Draft"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__entry_type
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_return_search
+msgid "Entry Type"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__shift__evening
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__shift__evening
+msgid "Evening"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__expected_buffalo_kg
+msgid "Expected Buffalo (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__expected_cow_kg
+msgid "Expected Cow (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__partner_id
+msgid "Farm / Customer"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__farm_rejected_quality
+msgid "Farm Rejected (Quality Log Only)"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Fat %"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__fat_percentage
+msgid "Fat % / Pont"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Fat percentage / Pont must be between 0 and 15."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__pricing_mode__fixed
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__pricing_mode__fixed
+msgid "Fixed / kg"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_follower_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_partner_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:res.groups,comment:dairy_collection.group_dairy_manager
+msgid ""
+"Full access to milk collection receipts including delete and bulk price "
+"update."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__has_message
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__has_message
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__id
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__id
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_needaction
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_needaction
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_has_error
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_has_error
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_is_follower
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_is_follower
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__write_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__write_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__write_uid
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__write_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__write_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__write_date
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Mark as Paid"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_has_error
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_has_error
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_ids
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Milk Collection Receipt"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Milk Collection Receipt:"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_intake
+msgid "Milk Intake & Quality"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.actions.report,name:dairy_collection.action_report_milk_receipt
+msgid "Milk Receipt Slip"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_milk_receipt
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_receipts
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
+msgid "Milk Receipts"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_milk_return
+msgid "Milk Return & Wastage"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_milk_return
+msgid "Milk Returns & Wastage"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_res_partner__is_milk_supplier
+#: model:ir.model.fields,field_description:dairy_collection.field_res_users__is_milk_supplier
+msgid "Milk Supplier"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__milk_type
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__milk_type
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Milk Type"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__shift__morning
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__shift__morning
+msgid "Morning"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__new_unit_price
+msgid "New Unit Price (per kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__notes
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__notes
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__notes
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Notes"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_needaction_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__message_has_error_counter
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_needaction_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_needaction_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__message_has_error_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_return__message_has_error_counter
+#: model:ir.model.fields,help:dairy_collection.field_dairy_tank_audit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Only confirmed receipts can be marked as paid."
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Only draft receipts can be confirmed."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__pont
+msgid "Pont / Fat %"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Pont / Fat % must be greater than zero when Pricing Mode is By Pont."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
+msgid ""
+"Portion of buffalo delivery separated as cow milk on the scale. Farm is "
+"billed on total; tank receives actual split."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__pricing_mode
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__pricing_mode
+msgid "Pricing Mode"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Quality notes or remarks..."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__quantity_kg
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__quantity_kg
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Quantity (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid "Quantity (kg) must be greater than zero."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.module.module,summary:base.module_dairy_collection
+msgid ""
+"Raw milk intake (Fixed/Pont), separation, returns/wastage, weekly tank audit"
+" & REST API"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__reason
+msgid "Reason"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__date
+msgid "Receipt Date"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Receipt date must fall within the selected accounting week."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__name
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__name
+msgid "Reference"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid "Return/wastage date must fall within the selected accounting week."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_returns
+msgid "Returns & Wastage"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Search Milk Receipts"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Separated cow milk cannot be negative."
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Separated cow milk cannot exceed total buffalo quantity."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__shift
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__shift
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Shift"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__state
+msgid "Status"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__supplier_id
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
+msgid "Supplier"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__tank_wastage
+msgid "Tank Wastage / Spillage"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid ""
+"This shift is already closed. Only a Dairy Manager can modify closed shifts."
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_return.py:0
+msgid ""
+"This shift is already closed. Only a Dairy Manager can modify returns in "
+"closed shifts."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__total_amount
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
+msgid "Total Amount"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_list
+msgid "Total Quantity"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,help:dairy_collection.field_dairy_milk_receipt__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__unit_price
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__unit_price
+msgid "Unit / Pont Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.report_milk_receipt
+msgid "Unit Price"
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
+#: code:addons/dairy_collection/models/milk_receipt.py:0
+msgid "Unit price cannot be negative."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model,name:dairy_collection.model_dairy_tank_audit
+msgid "Weekly Tank Audit"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.actions.act_window,name:dairy_collection.action_dairy_tank_audit
+#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_tank_audit
+msgid "Weekly Tank Audits"
+msgstr ""

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_dairy_core" model="ir.ui.view">
+        <field name="name">res.partner.form.dairy.core</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Dairy ERP" name="dairy_erp_page">
+                    <group>
+                        <group string="Roles &amp; Balances">
+                            <field name="is_dairy_farm"/>
+                            <field name="is_dairy_customer"/>
+                            <field name="dairy_settlement_cycle" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="dairy_opening_balance" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="dairy_farm_balance" invisible="not is_dairy_farm" groups="dairy_core.group_dairy_accountant"/>
+                            <field name="dairy_customer_balance" invisible="not is_dairy_customer" groups="dairy_core.group_dairy_accountant"/>
+                        </group>
+                        <group string="Limits &amp; Transport" groups="dairy_core.group_dairy_accountant">
+                            <field name="dairy_advance_limit" invisible="not is_dairy_farm"/>
+                            <field name="dairy_credit_limit" invisible="not is_dairy_customer"/>
+                            <field name="dairy_transport_mode" invisible="not is_dairy_customer"/>
+                            <field name="dairy_transport_rate" invisible="not is_dairy_customer"/>
+                        </group>
+                    </group>
+                    <group string="Farm Pricing (Suppliers)" invisible="not is_dairy_farm" groups="dairy_core.group_dairy_accountant">
+                        <group>
+                            <field name="dairy_farm_buffalo_mode"/>
+                            <field name="dairy_buffalo_price"/>
+                            <field name="dairy_buffalo_pont_price"/>
+                        </group>
+                        <group>
+                            <field name="dairy_farm_cow_mode"/>
+                            <field name="dairy_cow_price"/>
+                            <field name="dairy_cow_pont_price"/>
+                        </group>
+                    </group>
+                    <group string="Customer Pricing (Factories / Buyers)" invisible="not is_dairy_customer" groups="dairy_core.group_dairy_accountant">
+                        <group>
+                            <field name="dairy_cust_buffalo_mode"/>
+                            <field name="dairy_sale_buffalo_price"/>
+                            <field name="dairy_sale_buffalo_pont_price"/>
+                        </group>
+                        <group>
+                            <field name="dairy_cust_cow_mode"/>
+                            <field name="dairy_sale_cow_price"/>
+                            <field name="dairy_sale_cow_pont_price"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
