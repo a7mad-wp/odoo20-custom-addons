@@ -55,7 +55,7 @@ A modular, **OCA-compliant Odoo 20.0** vertical ERP suite built from scratch for
 
 1. **Clone the repository:**
    ```bash
-   git clone -b 20.0-full-erp git@github.com:a7mad-wp/odoo20-custom-addons.git
+   git clone -b 20.0 git@github.com:a7mad-wp/odoo20-custom-addons.git
    cd odoo20-custom-addons
    ```
 
