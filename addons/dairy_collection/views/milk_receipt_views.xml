@@ -42,6 +42,8 @@
                             invisible="state in ('paid', 'cancelled')"/>
                     <button name="action_reset_draft" string="Reset to Draft" type="object"
                             invisible="state != 'cancelled'"/>
+                    <button name="action_request_deletion" string="Request Deletion" type="object"
+                            class="btn-outline-danger" invisible="state == 'draft'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,paid"/>
                 </header>
                 <sheet>

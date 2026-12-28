@@ -8,8 +8,10 @@
                 <field name="name"/>
                 <field name="request_type"/>
                 <field name="requested_by_id"/>
+                <field name="reason"/>
                 <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
                 <field name="decided_by_id"/>
+                <field name="decided_at"/>
             </list>
         </field>
     </record>
@@ -25,22 +27,23 @@
                     <field name="state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
                 </header>
                 <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
-                            <field name="name"/>
-                            <field name="request_type"/>
+                            <field name="request_type" readonly="state != 'pending'"/>
                             <field name="requested_by_id"/>
+                            <field name="auto_execute_delete" invisible="request_type != 'delete_record'" readonly="state != 'pending'"/>
                         </group>
                         <group>
-                            <field name="res_model"/>
-                            <field name="res_id"/>
                             <field name="decided_by_id"/>
                             <field name="decided_at"/>
+                            <field name="res_model" invisible="not res_model"/>
+                            <field name="res_id" invisible="not res_id"/>
                         </group>
                     </group>
                     <group>
-                        <field name="reason"/>
-                        <field name="decision_note"/>
+                        <field name="reason" readonly="state != 'pending'"/>
+                        <field name="decision_note" readonly="state != 'pending'"/>
                     </group>
                 </sheet>
                 <chatter/>
@@ -48,11 +51,6 @@
         </field>
     </record>
 
-    <record id="action_dairy_approval_request" model="ir.actions.act_window">
-        <field name="name">Approval Requests</field>
-        <field name="res_model">dairy.approval.request</field>
-        <field name="view_mode">list,form</field>
-    </record>
     <record id="view_dairy_approval_request_search" model="ir.ui.view">
         <field name="name">dairy.approval.request.search</field>
         <field name="model">dairy.approval.request</field>
@@ -69,5 +67,11 @@
                 </group>
             </search>
         </field>
+    </record>
+
+    <record id="action_dairy_approval_request" model="ir.actions.act_window">
+        <field name="name">Approval Requests</field>
+        <field name="res_model">dairy.approval.request</field>
+        <field name="view_mode">list,form</field>
     </record>
 </odoo>

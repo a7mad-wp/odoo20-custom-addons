@@ -23,5 +23,6 @@
         <field name="target">new</field>
         <field name="binding_model_id" ref="model_dairy_milk_receipt"/>
         <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('dairy_core.group_dairy_accountant'))]"/>
     </record>
 </odoo>

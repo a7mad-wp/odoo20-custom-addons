@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261003\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 11:11+0000\n"
-"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"POT-Creation-Date: 2026-12-27 10:01+0000\n"
+"PO-Revision-Date: 2026-12-27 10:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -120,8 +120,8 @@ msgstr "التصنيف"
 
 #. module: dairy_manufacturing
 #: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_erp_factory
-msgid "Cheese Factory & Inventory"
-msgstr "معمل الأجبان والمخزون"
+msgid "Cheese Factory"
+msgstr "معمل الأجبان"
 
 #. module: dairy_manufacturing
 #: model:ir.model,name:dairy_manufacturing.model_dairy_production_batch
@@ -357,14 +357,14 @@ msgstr "وارد"
 #. odoo-python
 #: code:addons/dairy_manufacturing/models/production_batch.py:0
 msgid ""
-"Insufficient buffalo milk in tank! Available: %.2f kg, Required: %.2f kg"
-msgstr "رصيد اللبن الجاموسي بالتانك غير كافٍ! المتاح: %.2f كجم، المطلوب: %.2f كجم"
+"Insufficient buffalo milk balance! Available: %.2f kg, Required: %.2f kg"
+msgstr "رصيد اللبن الجاموسي غير كافٍ! المتاح: %.2f كجم، المطلوب: %.2f كجم"
 
 #. module: dairy_manufacturing
 #. odoo-python
 #: code:addons/dairy_manufacturing/models/production_batch.py:0
-msgid "Insufficient cow milk in tank! Available: %.2f kg, Required: %.2f kg"
-msgstr "رصيد اللبن البقري بالتانك غير كافٍ! المتاح: %.2f كجم، المطلوب: %.2f كجم"
+msgid "Insufficient cow milk balance! Available: %.2f kg, Required: %.2f kg"
+msgstr "رصيد اللبن البقري غير كافٍ! المتاح: %.2f كجم، المطلوب: %.2f كجم"
 
 #. module: dairy_manufacturing
 #. odoo-python
@@ -675,6 +675,11 @@ msgstr "كميات اللبن الخام لا يمكن أن تكون سالبة.
 #: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__ref_number
 msgid "Reference"
 msgstr "المرجع"
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_form
+msgid "Request Deletion"
+msgstr "طلب حذف"
 
 #. module: dairy_manufacturing
 #: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_production_batch__activity_user_id

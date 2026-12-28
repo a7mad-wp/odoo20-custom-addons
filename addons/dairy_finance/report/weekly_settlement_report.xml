@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_weekly_settlement" model="ir.actions.report">
+        <field name="name">Weekly Statement &amp; Invoice (PDF)</field>
+        <field name="model">dairy.partner.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">dairy_finance.report_weekly_settlement</field>
+        <field name="binding_model_id" ref="model_dairy_partner_invoice"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_weekly_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" dir="rtl" style="font-family: Arial, Tahoma, sans-serif;">
+                        <h2 class="text-center mb-2">كشف حساب وفاتورة أسبوعية</h2>
+                        <div class="row mb-3 border p-2 rounded">
+                            <div class="col-6">
+                                <strong>الشريك:</strong> <span t-field="o.partner_id"/><br/>
+                                <strong>النوع:</strong> <span t-field="o.partner_type"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>الأسبوع المحاسبي:</strong> <span t-field="o.week_id"/><br/>
+                                <strong>الفترة:</strong> <span t-field="o.week_id.start_date"/> إلى <span t-field="o.week_id.end_date"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3 text-center">
+                            <div class="col-4 border p-2"><strong>إجمالي الجاموسي:</strong> <span t-field="o.total_buffalo_kg"/> كجم</div>
+                            <div class="col-4 border p-2"><strong>إجمالي البقري:</strong> <span t-field="o.total_cow_kg"/> كجم</div>
+                            <div class="col-4 border p-2"><strong>عدد الحركات:</strong> <span t-field="o.operations_count"/></div>
+                        </div>
+
+                        <t t-if="o.partner_type == 'farm'">
+                            <t t-set="lines" t-value="o._get_week_receipts()"/>
+                            <h4 class="mt-3">تفصيل توريدات اللبن خلال الأسبوع</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>الوردية</th>
+                                        <th>النوع</th>
+                                        <th>الكمية (كجم)</th>
+                                        <th>البنط</th>
+                                        <th>السعر</th>
+                                        <th>الإجمالي</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="lines" t-as="ln">
+                                        <td><span t-field="ln.date"/></td>
+                                        <td><span t-field="ln.shift"/></td>
+                                        <td><span t-field="ln.milk_type"/></td>
+                                        <td><span t-field="ln.quantity_kg"/></td>
+                                        <td><span t-field="ln.fat_percentage"/></td>
+                                        <td><span t-field="ln.unit_price"/></td>
+                                        <td><span t-field="ln.total_amount"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="o.partner_type == 'customer'">
+                            <t t-set="lines" t-value="o._get_week_deliveries()"/>
+                            <h4 class="mt-3">تفصيل توزيعات اللبن خلال الأسبوع</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>الوردية</th>
+                                        <th>النوع</th>
+                                        <th>الكمية (كجم)</th>
+                                        <th>السعر</th>
+                                        <th>النقل</th>
+                                        <th>الإجمالي</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="lines" t-as="ln">
+                                        <td><span t-field="ln.date"/></td>
+                                        <td><span t-field="ln.shift"/></td>
+                                        <td><span t-field="ln.milk_type"/></td>
+                                        <td><span t-field="ln.quantity_kg"/></td>
+                                        <td><span t-field="ln.unit_price"/></td>
+                                        <td><span t-field="ln.transport_total"/></td>
+                                        <td><span t-field="ln.total_amount"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="o.transaction_ids">
+                            <h4 class="mt-3">السلف والدفعات خلال الأسبوع</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>رقم السند</th>
+                                        <th>النوع</th>
+                                        <th>المبلغ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.transaction_ids" t-as="tx">
+                                        <td><span t-field="tx.tx_date"/></td>
+                                        <td><span t-field="tx.name"/></td>
+                                        <td><span t-field="tx.tx_type"/></td>
+                                        <td><span t-field="tx.amount"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <table class="table table-sm table-bordered mt-3">
+                            <tr><th>إجمالي الأسبوع</th><td><span t-field="o.gross_week_amount"/></td></tr>
+                            <tr t-if="o.returns_week_amount"><th>خصم المرتجعات</th><td><span t-field="o.returns_week_amount"/></td></tr>
+                            <tr><th>السلف / الدفعات المسددة خلال الأسبوع</th><td><span t-field="o.advances_paid_week_amount"/></td></tr>
+                            <tr class="table-primary"><th>صافي المستحق للأسبوع</th><td><strong><span t-field="o.amount"/></strong></td></tr>
+                            <tr><th>الرصيد الكلي الجاري للشريك (شامل السابق)</th><td><span t-field="o.partner_running_balance"/></td></tr>
+                        </table>
+
+                        <div t-if="o.company_id.dairy_receipt_footer" class="mt-4 pt-2 border-top text-center text-muted small">
+                            <span t-field="o.company_id.dairy_receipt_footer"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

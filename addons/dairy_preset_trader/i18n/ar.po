@@ -9,4 +9,4 @@ msgstr ""
 #. module: dairy_preset_trader
 #: model:ir.module.module,shortdesc:base.module_dairy_preset_trader
 msgid "Dairy Preset: Dairy Trader"
-msgstr "باقة نظام الألبان: موزع / تاجر منتجات ألبان"
+msgstr "باقة AG للألبان: موزع / تاجر منتجات ألبان"

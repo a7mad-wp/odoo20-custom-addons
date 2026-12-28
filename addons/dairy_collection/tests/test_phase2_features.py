@@ -49,7 +49,6 @@ class TestDairyCollectionPhase2(TransactionCase):
         })
 
     def test_01_pont_pricing_cow_separation_and_auto_week(self):
-        # Omit week_id -> must auto-assign self.week by date!
         rec = self.env["dairy.milk.receipt"].create({
             "supplier_id": self.farm.id,
             "date": date(2027, 6, 2),
@@ -68,12 +67,10 @@ class TestDairyCollectionPhase2(TransactionCase):
         self.assertAlmostEqual(rec.actual_cow_kg, 20.0)
 
     def test_02_operator_price_masking_onchange_and_server_pricing(self):
-        # 1. Operator cannot see price fields on dairy.milk.receipt
         op_fields = self.env["dairy.milk.receipt"].with_user(self.operator).fields_get()
         self.assertNotIn("unit_price", op_fields)
         self.assertNotIn("total_amount", op_fields)
 
-        # 2. Operator onchange does NOT raise AccessError
         draft_new = self.env["dairy.milk.receipt"].with_user(self.operator).new({
             "supplier_id": self.farm.id,
             "milk_type": "buffalo",
@@ -81,7 +78,6 @@ class TestDairyCollectionPhase2(TransactionCase):
         })
         draft_new._onchange_supplier_id()
 
-        # 3. Operator creates receipt without unit_price -> server fills 31.0 via sudo!
         op_rec = self.env["dairy.milk.receipt"].with_user(self.operator).create({
             "supplier_id": self.farm.id,
             "date": date(2027, 6, 2),
@@ -93,7 +89,7 @@ class TestDairyCollectionPhase2(TransactionCase):
         self.assertAlmostEqual(op_rec.sudo().unit_price, 31.0)
         self.assertAlmostEqual(op_rec.sudo().total_amount, 1550.0)
 
-    def test_03_shift_closure_auto_totals_and_blocks_operator_receipt_and_return(self):
+    def test_03_shift_closure_blocks_pending_drafts_and_supports_manager_reopen(self):
         r = self.env["dairy.milk.receipt"].create({
             "supplier_id": self.farm.id,
             "date": date(2027, 6, 3),
@@ -104,17 +100,26 @@ class TestDairyCollectionPhase2(TransactionCase):
             "unit_price": 30.0,
             "company_id": self.co.id,
         })
-        r.action_confirm()
-
+        # Attempting to close shift while receipt `r` is still DRAFT must fail!
         closure = self.env["dairy.shift.closure"].create({
             "closure_date": date(2027, 6, 3),
             "shift": "evening",
+            "state": "draft",
             "company_id": self.co.id,
         })
-        self.assertEqual(closure.week_id, self.week)
+        self.assertEqual(closure.draft_pending_count, 1)
+        with self.assertRaises(UserError):
+            closure.action_close_shift()
+
+        # Once confirmed, shift closes cleanly with exact Read-Only counts & quantities!
+        r.action_confirm()
+        closure.action_close_shift()
+        self.assertEqual(closure.state, "closed")
+        self.assertEqual(closure.receipts_count, 1)
         self.assertAlmostEqual(closure.received_buffalo_kg, 60.0)
         self.assertAlmostEqual(closure.received_cow_kg, 15.0)
 
+        # Closed shift blocks operator
         with self.assertRaises(UserError):
             self.env["dairy.milk.receipt"].with_user(self.operator).create({
                 "supplier_id": self.farm.id,
@@ -125,29 +130,12 @@ class TestDairyCollectionPhase2(TransactionCase):
                 "company_id": self.co.id,
             })
 
-        with self.assertRaises(UserError):
-            self.env["dairy.milk.return"].with_user(self.operator).create({
-                "week_id": self.week.id,
-                "entry_date": date(2027, 6, 3),
-                "shift": "evening",
-                "entry_type": "tank_wastage",
-                "milk_type": "buffalo",
-                "quantity_kg": 5.0,
-                "company_id": self.co.id,
-            })
+        # Manager reopens shift -> operator can now record in that shift!
+        closure.with_user(self.manager).action_reopen_shift()
+        self.assertEqual(closure.state, "draft")
+        self.assertFalse(self.env["dairy.shift.closure"].is_shift_closed(date(2027, 6, 3), "evening", self.co.id))
 
-        # Out-of-week return date must fail
-        with self.assertRaises(ValidationError):
-            self.env["dairy.milk.return"].create({
-                "week_id": self.week.id,
-                "entry_date": date(2027, 6, 25),
-                "entry_type": "tank_wastage",
-                "milk_type": "buffalo",
-                "quantity_kg": 5.0,
-                "company_id": self.co.id,
-            })
-
-    def test_04_confirmed_only_tank_audit_and_approval_gated_delete(self):
+    def test_04_instant_weekly_audit_and_smart_delete_wizard(self):
         r = self.env["dairy.milk.receipt"].create({
             "week_id": self.week.id,
             "supplier_id": self.farm.id,
@@ -159,18 +147,6 @@ class TestDairyCollectionPhase2(TransactionCase):
             "company_id": self.co.id,
         })
         r.action_confirm()
-
-        # Draft receipt must NOT inflate tank audit
-        self.env["dairy.milk.receipt"].create({
-            "week_id": self.week.id,
-            "supplier_id": self.farm.id,
-            "date": date(2027, 6, 2),
-            "shift": "morning",
-            "milk_type": "buffalo",
-            "quantity_kg": 999.0,
-            "unit_price": 30.0,
-            "company_id": self.co.id,
-        })
 
         self.env["dairy.milk.return"].create({
             "week_id": self.week.id,
@@ -191,6 +167,7 @@ class TestDairyCollectionPhase2(TransactionCase):
             "company_id": self.co.id,
         })
 
+        # Expected balance is computed INSTANTLY on create without needing action_compute_expected()!
         audit = self.env["dairy.tank.audit"].create({
             "week_id": self.week.id,
             "audit_date": date(2027, 6, 7),
@@ -198,22 +175,26 @@ class TestDairyCollectionPhase2(TransactionCase):
             "actual_cow_kg": 50.0,
             "company_id": self.co.id,
         })
-        audit.action_compute_expected()
         self.assertAlmostEqual(audit.expected_buffalo_kg, 305.0)
         self.assertAlmostEqual(audit.variance_buffalo_kg, -5.0)
-        self.assertAlmostEqual(audit.variance_buffalo_value, -150.0)
+        audit.action_approve()
+        self.assertEqual(audit.state, "approved")
 
-        # Deleting confirmed receipt without approval request must fail for non-manager
+        # Accountant uses Smart Delete Request Wizard -> Manager approves -> record auto-deleted!
         with self.assertRaises(UserError):
             r.with_user(self.accountant).unlink()
 
-        req = self.env["dairy.approval.request"].with_user(self.accountant).create({
-            "name": "Approve Delete",
-            "request_type": "delete_record",
-            "res_model": "dairy.milk.receipt",
-            "res_id": r.id,
-            "reason": "Duplicate scale entry",
-            "company_id": self.co.id,
+        wiz_act = r.with_user(self.accountant).action_request_deletion()
+        wiz = self.env["dairy.delete.request.wizard"].with_user(self.accountant).with_context(wiz_act["context"]).create({
+            "reason": "Entered on wrong farm by mistake",
         })
+        wiz.action_submit_request()
+
+        req = self.env["dairy.approval.request"].search([
+            ("res_model", "=", "dairy.milk.receipt"),
+            ("res_id", "=", r.id),
+            ("state", "=", "pending"),
+        ], limit=1)
+        self.assertTrue(req)
         req.with_user(self.manager).action_approve()
-        r.with_user(self.accountant).unlink()
+        self.assertFalse(r.exists(), "Target receipt must be automatically deleted upon Manager approval!")

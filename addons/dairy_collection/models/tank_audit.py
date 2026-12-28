@@ -1,17 +1,26 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class DairyTankAudit(models.Model):
     _name = 'dairy.tank.audit'
-    _description = 'Weekly Tank Audit'
+    _description = 'Weekly Audit'
     _inherit = ['mail.thread']
     _order = 'audit_date desc, id desc'
 
     week_id = fields.Many2one('dairy.accounting.week', string='Accounting Week', required=True, index=True)
     audit_date = fields.Date(string='Audit Date', required=True, default=fields.Date.context_today)
+    state = fields.Selection(
+        [('draft', 'Draft'), ('approved', 'Approved')],
+        string='Status',
+        default='draft',
+        required=True,
+        index=True,
+        tracking=True,
+    )
 
     expected_buffalo_kg = fields.Float(string='Expected Buffalo (kg)', digits=(12, 3), readonly=True)
-    actual_buffalo_kg = fields.Float(string='Actual Buffalo in Tank (kg)', digits=(12, 3), required=True, default=0.0)
+    actual_buffalo_kg = fields.Float(string='Actual Buffalo Balance (kg)', digits=(12, 3), required=True, default=0.0)
     variance_buffalo_kg = fields.Float(
         string='Buffalo Variance (kg)', compute='_compute_variances', store=True, digits=(12, 3)
     )
@@ -21,7 +30,7 @@ class DairyTankAudit(models.Model):
     )
 
     expected_cow_kg = fields.Float(string='Expected Cow (kg)', digits=(12, 3), readonly=True)
-    actual_cow_kg = fields.Float(string='Actual Cow in Tank (kg)', digits=(12, 3), required=True, default=0.0)
+    actual_cow_kg = fields.Float(string='Actual Cow Balance (kg)', digits=(12, 3), required=True, default=0.0)
     variance_cow_kg = fields.Float(
         string='Cow Variance (kg)', compute='_compute_variances', store=True, digits=(12, 3)
     )
@@ -37,7 +46,7 @@ class DairyTankAudit(models.Model):
 
     _unique_tank_audit_week = models.Constraint(
         'unique(week_id, company_id)',
-        'A weekly tank audit already exists for this accounting week!',
+        'A weekly audit already exists for this accounting week!',
     )
 
     @api.depends('expected_buffalo_kg', 'actual_buffalo_kg', 'avg_buffalo_price', 'expected_cow_kg', 'actual_cow_kg', 'avg_cow_price')
@@ -70,11 +79,6 @@ class DairyTankAudit(models.Model):
 
     @api.model
     def compute_tank_stock(self, milk_type, company_id, week=None):
-        """
-        Single source of truth for tank balance (used by Delivery stock checks AND Weekly Tank Audit):
-        opening + confirmed actual intake + good customer returns
-        - tank wastage - delivered dispatches - internal factory transfers - confirmed production batches
-        """
         if milk_type not in ('buffalo', 'cow') or not company_id:
             return 0.0
 
@@ -127,16 +131,45 @@ class DairyTankAudit(models.Model):
 
         return opening + in_actual + good_ret - wastage - delivered - transferred - consumed_mfg
 
+    def _prepare_expected_vals(self, week, cid):
+        exp_buf = self.compute_tank_stock('buffalo', cid, week=week)
+        exp_cow = self.compute_tank_stock('cow', cid, week=week)
+        avg_buf, avg_cow = self.compute_week_avg_purchase_prices(week.id, cid)
+        return {
+            'expected_buffalo_kg': exp_buf,
+            'expected_cow_kg': exp_cow,
+            'avg_buffalo_price': avg_buf,
+            'avg_cow_price': avg_cow,
+        }
+
+    @api.onchange('week_id', 'company_id')
+    def _onchange_week_compute_expected(self):
+        if self.week_id:
+            cid = self.company_id.id or self.env.company.id
+            for k, v in self._prepare_expected_vals(self.week_id, cid).items():
+                setattr(self, k, v)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('week_id'):
+                cid = vals.get('company_id') or self.env.company.id
+                week = self.env['dairy.accounting.week'].browse(vals['week_id'])
+                vals.update(self._prepare_expected_vals(week, cid))
+        return super().create(vals_list)
+
     def action_compute_expected(self):
         for rec in self:
-            week = rec.week_id
-            cid = rec.company_id.id
-            exp_buf = self.compute_tank_stock('buffalo', cid, week=week)
-            exp_cow = self.compute_tank_stock('cow', cid, week=week)
-            avg_buf, avg_cow = self.compute_week_avg_purchase_prices(week.id, cid)
-            rec.write({
-                'expected_buffalo_kg': exp_buf,
-                'expected_cow_kg': exp_cow,
-                'avg_buffalo_price': avg_buf,
-                'avg_cow_price': avg_cow,
-            })
+            if rec.state == 'approved':
+                raise UserError(_("Cannot recompute an approved weekly audit. Reset to draft first."))
+            rec.write(self._prepare_expected_vals(rec.week_id, rec.company_id.id))
+
+    def action_approve(self):
+        for rec in self:
+            rec.write(self._prepare_expected_vals(rec.week_id, rec.company_id.id))
+            rec.write({'state': 'approved'})
+
+    def action_reset_draft(self):
+        if not self.env.user.has_group('dairy_core.group_dairy_manager'):
+            raise UserError(_("Only a Dairy Manager can reopen an approved weekly audit."))
+        self.write({'state': 'draft'})

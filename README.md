@@ -1,4 +1,4 @@
-# 🥛 Odoo 20 Dairy Management Suite (`odoo20-custom-addons`)
+# 🥛 AG Dairy ERP Suite for Odoo 20 (`AG للألبان`)
 
 ![Odoo](https://img.shields.io/badge/Odoo-20.0-714B67?logo=odoo&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -7,64 +7,55 @@
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
 ![OCA](https://img.shields.io/badge/Conventions-OCA%2020.0-brightgreen)
 
-A modular, **OCA-compliant Odoo 20.0** ERP suite built from scratch for managing **raw milk collection from farms/suppliers** and **milk delivery to factories/customers**, complete with an **OWL 3 Live KPI Dashboard**, a **secured REST API**, **SQL analytical views**, **QWeb PDF slips**, **Multi-Company security**, **Arabic localization**, and **automated `TransactionCase` unit tests**.
-
-> 🎥 **Demo Video (2–3 min):** *[Coming Soon — Link to Loom / YouTube Demo]*
+A modular, **OCA-compliant Odoo 20.0** vertical ERP suite built from scratch for **dairy collection centers, cheese factories, and dairy distributors** (`AG للألبان`), featuring **field-level Price Masking**, **Pont (Fat %) & cow-separation pricing**, **Cheese Factory production batches with WAC costing**, **Multi-Treasury & Weekly Partner Statements (QWeb PDF)**, an **OWL 3 Live KPI Dashboard**, a **secured REST API**, **100% Arabic (`ar_001`) localization**, and **automated `TransactionCase` test suites**.
 
 ---
 
-## 📦 Modules Overview
+## 📦 Architecture & Modules Overview (6 Core Modules + 4 Deployment Presets)
 
-| Module | Technical Name | Depends | Purpose |
+| Module | Technical Name | Version | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Dairy Collection** | `dairy_collection` | `base`, `mail` | Raw milk intake from suppliers, automated sequences (`MRC/YYYY/XXXX`), bulk price update wizard, QWeb PDF receipt slip, secured REST API, and Arabic `i18n/ar.po`. |
-| **Dairy Delivery** | `dairy_delivery` | `dairy_collection`, `mail` | Milk deliveries to factories/customers (`MDL/YYYY/XXXX`), real-time available stock validation via `_read_group()`, SQL Pivot/Graph profit analysis, and an interactive **OWL 3 Live KPI Dashboard**. |
+| **AG Dairy Core** | `dairy_core` | `20.0.2.0.0` | System Settings (`res.config.settings`), Period Lock Date, Accounting Weeks, System-Calculated Shift Closures (with draft blocker), Maker-Checker Delete Request Wizard, Auto Price History, Partner Running Balances, and 3-tier `res.groups.privilege` (`Operator (No Prices)` → `Accountant` → `Manager`). |
+| **Dairy Collection** | `dairy_collection` | `20.0.2.0.0` | Raw milk intake (`Fixed / kg` or `By Pont`), on-scale cow separation from buffalo milk (`cow_separated_kg`), 4 return/wastage scenarios, instant Weekly Audits (`compute_tank_stock()` single source of truth), QWeb PDF receipt slip, and secured `/api/v1/dairy/receipts` REST API. |
+| **Dairy Delivery** | `dairy_delivery` | `20.0.2.0.0` | Raw milk deliveries (`Fixed / Pont`, `Per kg / Flat` transport fees, real-balance credit limit enforcement), internal center-to-factory transfers with transit loss, PostgreSQL `UNION ALL` analytical view (`dairy.milk.analysis`), and **OWL 3 Live Operations Dashboard**. |
+| **Cheese Factory & Inventory** | `dairy_manufacturing` | `20.0.1.0.0` | Production batches (`Yield %`, auto weekly average raw milk cost, raw milk balance deduction), inventory items & stock movements with **Weighted Average Cost (WAC)**, finished product sales (`COGS` & `Gross Profit`), and raw material purchases. |
+| **Finance, Treasury & Payroll** | `dairy_finance` | `20.0.2.0.0` | Multi-Treasury accounts (Cash Safe, Mobile Wallet, InstaPay, Bank) with negative-balance guard, `draft → posted → cancelled` immutable vouchers & transfers, farm advance limits, worker daily/monthly payroll, **Bulk Weekly Invoices & Statements** (Arabic QWeb PDF), and one-click Treasury payout. |
+| **Odoo Accounting Bridge** *(Optional)* | `dairy_account` | `20.0.1.0.0` | Optional enterprise bridge (`depends: ['account']`) auto-generating `account.move` Vendor Bills (`in_invoice`) and Customer Invoices (`out_invoice` with separate transport revenue line) + Treasury journal linking. |
+| **Deployment Presets** | `dairy_preset_*` | `20.0.1.0.0` | 4 one-click industry bundles: `dairy_preset_collection_center`, `dairy_preset_factory`, `dairy_preset_trader`, and `dairy_preset_full_erp`. |
 
 ---
 
-## ✨ Key Engineering Highlights
+## ✨ Key Odoo 20 Engineering Highlights
 
-### 1. Interactive OWL 3 Live KPI Dashboard (`dairy_delivery`)
-- Built with **Odoo 20 OWL 3** (`proxy()`, `onWillStart`, `useService("orm" | "action" | "notification")`).
-- Real-time KPI cards (Total Collected, Total Delivered, Available Stock, Net Profit) with **live milk-type filters** and **clickable drill-down actions**.
+### 1. Three-Tier Security & Field-Level Price Masking (`dairy_core`)
+- Uses Odoo 20's new **`res.groups.privilege`** + unified **`security/ir.access.csv`** (with Multi-Company record domains).
+- **Operator (No Prices):** Records scale weights, fat %, separation, and shift closures while all price, subtotal, and balance fields are hidden at the ORM & View layer (`groups="dairy_core.group_dairy_accountant"`), while server-side `create()` / `write()` computes supplier & customer pricing safely via `.sudo()`.
 
-### 2. Secured REST API (`dairy_collection`)
-- Clean HTTP JSON endpoints (`type='http'` + `request.make_json_response`) returning proper HTTP status codes (`200`, `201`, `400`, `401`):
-  - `GET /api/v1/dairy/receipts` — List milk receipts.
-  - `POST /api/v1/dairy/receipts` — Create a new milk receipt.
+### 2. Unified Balance & Costing Engines (Zero N+1 Queries)
+- All real-time stock, treasury, and partner running balances (`compute_tank_stock`, `_compute_current_balance`, `_compute_dairy_balances`, `_compute_stock`) aggregate at the PostgreSQL level via **`_read_group()`** with explicit cache invalidation (`invalidate_recordset`).
+- **Period Lock Date & Shift Guards:** Prevents backdating operational or financial documents on or before `dairy_lock_date`, blocks closing shifts when unconfirmed `draft` receipts/deliveries exist, and requires a mandatory `reopen_reason` to reopen closed accounting weeks.
+
+### 3. Weekly Partner Settlements & Bulk Invoicing (`dairy_finance`)
+- One-click **`Generate All Weekly Invoices`** on `dairy.accounting.week` aggregates every active farm's and customer's weekly buffalo/cow quantities, gross supply/sales, returns, and mid-week advances/payments into `dairy.partner.invoice`.
+- Prints a detailed bilingual/Arabic **Weekly Statement & Invoice QWeb PDF** and settles directly via Treasury (`action_mark_paid`), automatically posting the payment voucher and transitioning farm receipts to `paid`.
+
+### 4. Interactive OWL 3 Live Dashboard & SQL Analytics (`dairy_delivery`)
+- Built natively for **Odoo 20 OWL 3** (`proxy()`, `onWillStart`, `useService("orm" | "action" | "notification")`).
+- Backed by a custom PostgreSQL analytical view (`_auto = False`) unifying separated intake, good returns, operational wastage, internal transfers, manufacturing consumption, and deliveries.
+
+### 5. Secured HTTP REST API (`dairy_collection`)
+- Clean REST endpoints (`type='http'` + `request.make_json_response`) returning semantic HTTP status codes (`200`, `201`, `400`, `401`):
+  - `GET /api/v1/dairy/receipts` — List milk receipts with separation & pricing breakdown.
+  - `POST /api/v1/dairy/receipts` — Push scale receipts directly from external weighbridge software.
 - Authenticated via `X-API-Key` header verified with constant-time `hmac.compare_digest()` against `ir.config_parameter` (`dairy.api_key`).
 
-**Example `curl` Request:**
-```bash
-curl -X GET "http://localhost:8020/api/v1/dairy/receipts" \
-  -H "X-API-Key: dairy-secret-key-2026" \
-  -H "X-Odoo-Database: admin"
-```
-
-### 3. Performance & Zero N+1 Queries
-- Cross-module real-time stock validation in `dairy.milk.delivery` uses **`_read_group()`** for database-level aggregation (zero N+1 queries).
-- PostgreSQL **B-Tree indexes** (`index=True`) on high-filter fields.
-- Batch `write()` operations inside `dairy.bulk.price.wizard` (`TransientModel`).
-
-### 4. Reporting & Analytics
-- **QWeb PDF Report:** Printable `Milk Receipt Slip` (`dairy_collection`).
-- **PostgreSQL Analytical View (`_auto = False`):** `dairy.milk.analysis` using `UNION ALL` to compute `in_qty`, `out_qty`, `net_qty`, `purchase_amount`, `sale_amount`, and `profit` with **Pivot & Graph** views.
-
-### 5. Odoo 20 Security & Localization
-- Uses Odoo 20's unified **`security/ir.access.csv`** with role-based groups (`Dairy / User` vs `Dairy / Manager`) and **Multi-Company** record domain isolation.
-- Full **Arabic (`ar_001`)** translation (`i18n/ar.po`).
-
-### 6. Automated Unit & Security Testing
-- `TransactionCase` test suites (`tests/test_milk_receipt.py` & `tests/test_milk_delivery.py`) tagged with `@tagged('post_install', '-at_install')`.
-- Covers business logic, `@api.constrains` (`ValidationError`), stock availability checks, and security boundaries (`AccessError`) — **100% passing (`0 failed, 0 errors`)**.
-
 ---
 
-## 🚀 Local Setup & Running Tests (Docker)
+## 🚀 Local Setup & Running Automated Tests (Docker)
 
-1. **Clone the repository (branch `20.0`):**
+1. **Clone the repository:**
    ```bash
-   git clone -b 20.0 git@github.com:a7mad-wp/odoo20-custom-addons.git
+   git clone -b 20.0-full-erp git@github.com:a7mad-wp/odoo20-custom-addons.git
    cd odoo20-custom-addons
    ```
 
@@ -75,12 +66,12 @@ curl -X GET "http://localhost:8020/api/v1/dairy/receipts" \
    - Odoo UI: `http://localhost:8020`
    - Remote Debugger (`debugpy`): `0.0.0.0:5678`
 
-3. **Install / Upgrade Modules & Run Automated Tests:**
+3. **Install / Upgrade Suite & Run Automated `TransactionCase` Tests:**
    ```bash
-   docker compose exec odoo odoo -d admin \
-     -i dairy_collection,dairy_delivery \
+   docker compose exec -T web odoo -c /etc/odoo/odoo.conf --no-http -d admin \
+     -u dairy_core,dairy_collection,dairy_delivery,dairy_manufacturing,dairy_finance,dairy_preset_full_erp \
      --test-enable --stop-after-init \
-     --test-tags /dairy_collection,/dairy_delivery
+     --test-tags /dairy_core,/dairy_collection,/dairy_delivery,/dairy_manufacturing,/dairy_finance
    ```
 
 ---

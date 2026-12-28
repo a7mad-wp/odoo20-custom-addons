@@ -56,13 +56,13 @@ class DairyMilkReceipt(models.Model):
         help='Portion of buffalo delivery separated as cow milk on the scale. Farm is billed on total; tank receives actual split.',
     )
     actual_buffalo_kg = fields.Float(
-        string='Actual Buffalo to Tank (kg)',
+        string='Net Actual Buffalo (kg)',
         compute='_compute_actual_tank_kg',
         store=True,
         digits=(10, 3),
     )
     actual_cow_kg = fields.Float(
-        string='Actual Cow to Tank (kg)',
+        string='Net Actual Cow (kg)',
         compute='_compute_actual_tank_kg',
         store=True,
         digits=(10, 3),
@@ -192,6 +192,7 @@ class DairyMilkReceipt(models.Model):
             check_date = vals.get('date') or fields.Date.context_today(self)
             shift = vals.get('shift') or 'morning'
             company_id = vals.get('company_id') or self.env.company.id
+            self.env['res.company'].check_dairy_period_open(check_date, self.env['res.company'].browse(company_id))
             self._check_shift_not_closed(check_date, shift, company_id)
             if not vals.get('week_id'):
                 week = Week.sudo().find_week_for_date(check_date, company_id)
@@ -220,6 +221,8 @@ class DairyMilkReceipt(models.Model):
         return records
 
     def write(self, vals):
+        for rec in self:
+            self.env['res.company'].check_dairy_period_open(vals.get('date', rec.date), rec.company_id)
         if not self.env.su:
             for rec in self:
                 self._check_shift_not_closed(
@@ -232,6 +235,8 @@ class DairyMilkReceipt(models.Model):
         return res
 
     def unlink(self):
+        for rec in self:
+            self.env['res.company'].check_dairy_period_open(rec.date, rec.company_id)
         non_draft = self.filtered(lambda r: r.state != 'draft')
         if non_draft:
             self.env['dairy.approval.request'].check_delete_approved(non_draft)
@@ -254,3 +259,7 @@ class DairyMilkReceipt(models.Model):
 
     def action_reset_draft(self):
         self.write({'state': 'draft'})
+
+    def action_request_deletion(self):
+        self.ensure_one()
+        return self.env['dairy.approval.request'].open_delete_request_wizard(self)

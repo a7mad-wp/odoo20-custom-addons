@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_dairy_account" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.dairy.account</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dairy_core.res_config_settings_view_form_dairy"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='dairy_core']" position="inside">
+                <block title="Odoo Accounting Integration (GL)" name="dairy_gl_block">
+                    <setting id="dairy_auto_post_gl_setting" string="Auto-Generate Odoo Invoices &amp; Bills"
+                             help="Automatically create Vendor Bills and Customer Invoices in Odoo Accounting">
+                        <field name="dairy_auto_post_gl"/>
+                    </setting>
+                    <setting id="dairy_gl_accounts_setting" string="Default GL Accounts" invisible="not dairy_auto_post_gl">
+                        <div class="content-group mt8">
+                            <div><label for="dairy_milk_purchase_account_id" class="o_light_label me-2"/><field name="dairy_milk_purchase_account_id"/></div>
+                            <div><label for="dairy_milk_sales_account_id" class="o_light_label me-2"/><field name="dairy_milk_sales_account_id"/></div>
+                            <div><label for="dairy_transport_revenue_account_id" class="o_light_label me-2"/><field name="dairy_transport_revenue_account_id"/></div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_dairy_treasury_form_account" model="ir.ui.view">
+        <field name="name">dairy.treasury.account.form.gl</field>
+        <field name="model">dairy.treasury.account</field>
+        <field name="inherit_id" ref="dairy_finance.view_dairy_treasury_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_number']" position="after">
+                <field name="journal_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_dairy_receipt_form_account" model="ir.ui.view">
+        <field name="name">dairy.milk.receipt.form.gl</field>
+        <field name="model">dairy.milk.receipt</field>
+        <field name="inherit_id" ref="dairy_collection.view_dairy_milk_receipt_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='total_amount']" position="after">
+                <field name="account_move_id" invisible="not account_move_id" groups="dairy_core.group_dairy_accountant"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_dairy_delivery_form_account" model="ir.ui.view">
+        <field name="name">dairy.milk.delivery.form.gl</field>
+        <field name="model">dairy.milk.delivery</field>
+        <field name="inherit_id" ref="dairy_delivery.view_dairy_milk_delivery_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='total_amount']" position="after">
+                <field name="account_move_id" invisible="not account_move_id" groups="dairy_core.group_dairy_accountant"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

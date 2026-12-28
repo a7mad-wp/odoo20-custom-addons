@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="Dairy ERP" name="dairy_erp_page">
+                <page string="AG Dairy" name="dairy_erp_page">
                     <group>
                         <group string="Roles &amp; Balances">
                             <field name="is_dairy_farm"/>

@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "AG Dairy — Odoo Accounting Bridge"
+msgstr "AG للألبان — الربط مع الحسابات العامة"
+
+msgid "Optional bridge generating Odoo Vendor Bills & Customer Invoices (account.move) from AG Dairy operations"
+msgstr "إضافة اختيارية لتوليد فواتير الموردين والعملاء تلقائياً في حسابات أودو العامة"
+
+msgid "Auto-Generate Odoo Invoices / Bills"
+msgstr "توليد فواتير أودو المحاسبية تلقائياً"
+
+msgid "Auto-Generate Odoo Invoices & Bills"
+msgstr "توليد فواتير أودو المحاسبية تلقائياً"
+
+msgid "Automatically create draft/posted account.move documents from confirmed dairy receipts, deliveries, and factory sales."
+msgstr "إنشاء فواتير موردين وعملاء تلقائياً في حسابات أودو من عمليات الاستلام والتوزيع ومبيعات المعمل المؤكدة."
+
+msgid "Automatically create Vendor Bills and Customer Invoices in Odoo Accounting"
+msgstr "إنشاء فواتير الموردين والعملاء تلقائياً في تطبيق الحسابات العامة"
+
+msgid "Odoo Accounting Integration (GL)"
+msgstr "الربط مع الحسابات العامة (Odoo Accounting)"
+
+msgid "Default GL Accounts"
+msgstr "حسابات الأستاذ العام الافتراضية"
+
+msgid "Milk Purchases Expense Account"
+msgstr "حساب مصروف مشتريات اللبن الخام"
+
+msgid "Milk Sales Revenue Account"
+msgstr "حساب إيراد مبيعات اللبن"
+
+msgid "Transport Revenue Account"
+msgstr "حساب إيراد أجور النقل"
+
+msgid "Linked Accounting Journal"
+msgstr "دفتر اليومية المحاسبي المرتبط"
+
+msgid "Vendor Bill"
+msgstr "فاتورة المورد المحاسبية"
+
+msgid "Customer Invoice"
+msgstr "فاتورة العميل المحاسبية"
+
+msgid "Raw Milk Receipt %s (%s)"
+msgstr "استلام لبن خام %s (%s)"
+
+msgid "Milk Delivery %s (%s)"
+msgstr "توزيع لبن خام %s (%s)"
+
+msgid "Milk Transport Fee (%s)"
+msgstr "أجور نقل لبن (%s)"
+
+msgid "Factory Sale %s (%s)"
+msgstr "مبيعات معمل الأجبان %s (%s)"

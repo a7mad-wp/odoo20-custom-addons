@@ -164,6 +164,7 @@
             <form>
                 <header>
                     <button name="action_confirm" string="Confirm Batch" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_request_deletion" string="Request Deletion" type="object" class="btn-outline-danger" invisible="state != 'done'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
                 </header>
                 <sheet>
@@ -363,10 +364,10 @@
     </record>
 
     <!-- Menus -->
-    <menuitem id="menu_dairy_erp_factory" name="Cheese Factory &amp; Inventory" parent="dairy_core.menu_dairy_erp_root" sequence="50"/>
-    <menuitem id="menu_dairy_inventory_items" name="Inventory Items" parent="menu_dairy_erp_factory" action="action_dairy_inventory_item" sequence="10"/>
-    <menuitem id="menu_dairy_stock_movements" name="Stock Movements" parent="menu_dairy_erp_factory" action="action_dairy_stock_movement" sequence="15"/>
-    <menuitem id="menu_dairy_production_batches" name="Production Batches" parent="menu_dairy_erp_factory" action="action_dairy_production_batch" sequence="20"/>
-    <menuitem id="menu_dairy_product_sales" name="Factory Product Sales" parent="menu_dairy_erp_factory" action="action_dairy_product_sale" sequence="30" groups="dairy_core.group_dairy_accountant"/>
-    <menuitem id="menu_dairy_product_purchases" name="Materials &amp; Purchases" parent="menu_dairy_erp_factory" action="action_dairy_product_purchase" sequence="40" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_erp_factory" name="Cheese Factory" parent="dairy_core.menu_dairy_erp_root" sequence="20"/>
+    <menuitem id="menu_dairy_production_batches" name="Production Batches" parent="menu_dairy_erp_factory" action="action_dairy_production_batch" sequence="10"/>
+    <menuitem id="menu_dairy_inventory_items" name="Inventory Items" parent="menu_dairy_erp_factory" action="action_dairy_inventory_item" sequence="20"/>
+    <menuitem id="menu_dairy_stock_movements" name="Stock Movements" parent="menu_dairy_erp_factory" action="action_dairy_stock_movement" sequence="30"/>
+    <menuitem id="menu_dairy_product_sales" name="Factory Product Sales" parent="menu_dairy_erp_factory" action="action_dairy_product_sale" sequence="40" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_product_purchases" name="Materials &amp; Purchases" parent="menu_dairy_erp_factory" action="action_dairy_product_purchase" sequence="50" groups="dairy_core.group_dairy_accountant"/>
 </odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dairy_delete_request_wizard_form" model="ir.ui.view">
+        <field name="name">dairy.delete.request.wizard.form</field>
+        <field name="model">dairy.delete.request.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request Deletion Approval">
+                <group>
+                    <field name="target_name"/>
+                    <field name="reason" placeholder="Write why this confirmed document needs to be deleted..."/>
+                </group>
+                <footer>
+                    <button name="action_submit_request" string="Send Request to Manager" type="object" class="btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

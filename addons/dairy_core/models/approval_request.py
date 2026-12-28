@@ -8,7 +8,7 @@ class DairyApprovalRequest(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "create_date desc, id desc"
 
-    name = fields.Char(string="Reference", required=True, default="New Request")
+    name = fields.Char(string="Reference", required=True, default="New Request", readonly=True)
     request_type = fields.Selection(
         [
             ("price_change", "Price Change"),
@@ -18,12 +18,17 @@ class DairyApprovalRequest(models.Model):
         ],
         string="Request Type",
         required=True,
-        default="price_change",
+        default="delete_record",
         index=True,
         tracking=True,
     )
-    res_model = fields.Char(string="Target Model", index=True)
-    res_id = fields.Integer(string="Target Record ID", index=True)
+    res_model = fields.Char(string="Target Model", readonly=True, index=True)
+    res_id = fields.Integer(string="Target Record ID", readonly=True, index=True)
+    auto_execute_delete = fields.Boolean(
+        string="Execute Deletion Automatically on Approval",
+        default=True,
+        help="When enabled, approving a Delete Record request immediately deletes the target document.",
+    )
     reason = fields.Text(string="Reason", required=True)
     state = fields.Selection(
         [
@@ -50,6 +55,22 @@ class DairyApprovalRequest(models.Model):
     )
 
     @api.model
+    def open_delete_request_wizard(self, record):
+        record.ensure_one()
+        return {
+            "name": _("Request Deletion Approval"),
+            "type": "ir.actions.act_window",
+            "res_model": "dairy.delete.request.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_res_model": record._name,
+                "default_res_id": record.id,
+                "default_target_name": record.display_name,
+            },
+        }
+
+    @api.model
     def check_delete_approved(self, records):
         if self.env.su or self.env.user.has_group("dairy_core.group_dairy_manager"):
             return True
@@ -62,7 +83,7 @@ class DairyApprovalRequest(models.Model):
             ])
             if not approved:
                 raise UserError(
-                    _("Deleting confirmed record '%s' requires an approved Deletion Request from a Dairy Manager.")
+                    _("Deleting confirmed record '%s' is not allowed directly. Use the 'Request Deletion' button to get Manager approval.")
                     % (rec.display_name,)
                 )
         return True
@@ -78,6 +99,11 @@ class DairyApprovalRequest(models.Model):
                 "decided_by_id": self.env.user.id,
                 "decided_at": fields.Datetime.now(),
             })
+            if rec.request_type == "delete_record" and rec.auto_execute_delete and rec.res_model and rec.res_id:
+                if rec.res_model in self.env:
+                    target = self.env[rec.res_model].sudo().browse(rec.res_id).exists()
+                    if target:
+                        target.unlink()
 
     def action_reject(self):
         if not self.env.user.has_group("dairy_core.group_dairy_manager"):

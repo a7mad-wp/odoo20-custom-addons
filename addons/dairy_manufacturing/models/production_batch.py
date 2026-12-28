@@ -87,6 +87,7 @@ class DairyProductionBatch(models.Model):
                 vals["name"] = self.env["ir.sequence"].sudo().next_by_code("dairy.production.batch") or "New"
             pdate = vals.get("production_date") or fields.Date.context_today(self)
             cid = vals.get("company_id") or self.env.company.id
+            self.env["res.company"].check_dairy_period_open(pdate, self.env["res.company"].browse(cid))
             if not vals.get("week_id"):
                 w = Week.sudo().find_week_for_date(pdate, cid)
                 if w:
@@ -110,27 +111,36 @@ class DairyProductionBatch(models.Model):
                 avail_buf = Audit.compute_tank_stock("buffalo", rec.company_id.id)
                 if rec.raw_buffalo_kg > avail_buf:
                     raise ValidationError(
-                        _("Insufficient buffalo milk in tank! Available: %.2f kg, Required: %.2f kg")
+                        _("Insufficient buffalo milk balance! Available: %.2f kg, Required: %.2f kg")
                         % (avail_buf, rec.raw_buffalo_kg)
                     )
             if has_audit and rec.raw_cow_kg > 0:
                 avail_cow = Audit.compute_tank_stock("cow", rec.company_id.id)
                 if rec.raw_cow_kg > avail_cow:
                     raise ValidationError(
-                        _("Insufficient cow milk in tank! Available: %.2f kg, Required: %.2f kg")
+                        _("Insufficient cow milk balance! Available: %.2f kg, Required: %.2f kg")
                         % (avail_cow, rec.raw_cow_kg)
                     )
-            prev_qty = rec.output_item_id.current_stock
-            Movement.create({
+            item_sudo = rec.output_item_id.sudo()
+            prev_qty = item_sudo.current_stock
+            Movement.sudo().create({
                 "movement_date": rec.production_date,
-                "item_id": rec.output_item_id.id,
+                "item_id": item_sudo.id,
                 "movement_type": "production_in",
                 "direction": "in",
                 "quantity": rec.produced_qty,
-                "unit_cost": rec.unit_cost,
+                "unit_cost": rec.sudo().unit_cost,
                 "ref_number": rec.name,
                 "company_id": rec.company_id.id,
             })
-            rec.output_item_id._update_weighted_avg_cost(prev_qty, rec.produced_qty, rec.total_batch_cost)
+            item_sudo._update_weighted_avg_cost(prev_qty, rec.produced_qty, rec.sudo().total_batch_cost)
             rec.output_item_id.invalidate_recordset(["current_stock", "stock_value", "is_low_stock"])
             rec.write({"state": "done"})
+
+    def action_request_deletion(self):
+        self.ensure_one()
+        return self.env["dairy.approval.request"].open_delete_request_wizard(self)
+
+    def init(self):
+        if "dairy.milk.analysis" in self.env:
+            self.env["dairy.milk.analysis"].init()

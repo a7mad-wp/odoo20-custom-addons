@@ -19,9 +19,9 @@ class DairyMilkReturn(models.Model):
     )
     entry_type = fields.Selection(
         [
-            ('customer_return_good', 'Customer Return (Good - Back to Tank)'),
-            ('customer_return_spoiled', 'Customer Return (Spoiled - Not to Tank)'),
-            ('tank_wastage', 'Tank Wastage / Spillage'),
+            ('customer_return_good', 'Customer Return (Good - Added to Stock)'),
+            ('customer_return_spoiled', 'Customer Return (Spoiled - Excluded from Stock)'),
+            ('tank_wastage', 'Operational Wastage / Spillage'),
             ('farm_rejected_quality', 'Farm Rejected (Quality Log Only)'),
         ],
         string='Entry Type',
@@ -99,6 +99,7 @@ class DairyMilkReturn(models.Model):
             edate = vals.get('entry_date') or fields.Date.context_today(self)
             shift = vals.get('shift') or 'morning'
             cid = vals.get('company_id') or self.env.company.id
+            self.env['res.company'].check_dairy_period_open(edate, self.env['res.company'].browse(cid))
             self._check_shift_not_closed(edate, shift, cid)
             if not vals.get('week_id'):
                 w = Week.sudo().find_week_for_date(edate, cid)

@@ -159,7 +159,7 @@ class TestDairyDeliveryPhase3(TransactionCase):
                 "opening_balance": 0.0,
                 "company_id": self.co.id,
             })
-            self.env["dairy.financial.transaction"].create({
+            pay_v = self.env["dairy.financial.transaction"].create({
                 "tx_date": date(2027, 5, 3),
                 "tx_type": "customer_payment",
                 "partner_id": self.customer.id,
@@ -167,6 +167,7 @@ class TestDairyDeliveryPhase3(TransactionCase):
                 "amount": 1750.0,
                 "company_id": self.co.id,
             })
+            pay_v.action_post()
             self.assertAlmostEqual(self.customer.dairy_customer_balance, 0.0)
             # Now d2 (400 <= 2000) MUST succeed!
             d2.action_deliver()

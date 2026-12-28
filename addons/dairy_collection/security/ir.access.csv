@@ -10,3 +10,4 @@ access_dairy_tank_audit_acc,dairy.tank.audit.acc,dairy.tank.audit,dairy_core.gro
 access_dairy_tank_audit_mgr,dairy.tank.audit.mgr,dairy.tank.audit,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
 access_dairy_receipt_core_op,dairy.receipt.core.op,dairy.milk.receipt,dairy_core.group_dairy_operator,cru,"[('company_id', 'in', company_ids)]"
 access_dairy_receipt_core_mgr,dairy.receipt.core.mgr,dairy.milk.receipt,dairy_core.group_dairy_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dairy_bulk_price_wizard_acc,dairy.bulk.price.wizard accountant,dairy.bulk.price.wizard,dairy_core.group_dairy_accountant,crud,

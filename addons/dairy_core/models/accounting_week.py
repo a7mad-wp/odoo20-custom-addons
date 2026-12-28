@@ -23,8 +23,8 @@ class DairyAccountingWeek(models.Model):
         index=True,
         tracking=True,
     )
-    opening_buffalo_kg = fields.Float(string="Opening Buffalo (kg)", digits=(12, 3), default=0.0)
-    opening_cow_kg = fields.Float(string="Opening Cow (kg)", digits=(12, 3), default=0.0)
+    opening_buffalo_kg = fields.Float(string="Opening Buffalo Balance (kg)", digits=(12, 3), default=0.0)
+    opening_cow_kg = fields.Float(string="Opening Cow Balance (kg)", digits=(12, 3), default=0.0)
     submitted_by_id = fields.Many2one("res.users", string="Submitted By", readonly=True)
     submitted_at = fields.Datetime(string="Submitted At", readonly=True)
     approved_by_id = fields.Many2one("res.users", string="Approved By", readonly=True)

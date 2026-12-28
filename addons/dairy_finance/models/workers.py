@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class DairyWorker(models.Model):
@@ -27,6 +27,7 @@ class DairyWorker(models.Model):
 class DairyWorkerPayment(models.Model):
     _name = "dairy.worker.payment"
     _description = "Dairy Worker Payment"
+    _inherit = ["mail.thread"]
     _order = "payment_date desc, id desc"
 
     name = fields.Char(string="Voucher No.", required=True, copy=False, readonly=True, default="New")
@@ -49,6 +50,14 @@ class DairyWorkerPayment(models.Model):
         readonly=False,
         required=True,
         digits=(14, 2),
+    )
+    state = fields.Selection(
+        [("draft", "Draft"), ("posted", "Posted"), ("cancelled", "Cancelled")],
+        string="Status",
+        default="draft",
+        required=True,
+        index=True,
+        tracking=True,
     )
     notes = fields.Text(string="Notes")
     company_id = fields.Many2one(
@@ -81,11 +90,11 @@ class DairyWorkerPayment(models.Model):
                 vals["name"] = self.env["ir.sequence"].sudo().next_by_code("dairy.worker.payment") or "New"
             pdate = vals.get("payment_date") or fields.Date.context_today(self)
             cid = vals.get("company_id") or self.env.company.id
+            self.env["res.company"].check_dairy_period_open(pdate, self.env["res.company"].browse(cid))
             if not vals.get("week_id"):
                 w = Week.sudo().find_week_for_date(pdate, cid)
                 if w:
                     vals["week_id"] = w.id
-            treasury = self.env["dairy.treasury.account"].browse(vals.get("treasury_id"))
             amt = vals.get("amount") or 0.0
             if not amt and vals.get("worker_id"):
                 w_rec = self.env["dairy.worker"].browse(vals["worker_id"])
@@ -94,8 +103,28 @@ class DairyWorkerPayment(models.Model):
                 else:
                     amt = w_rec.rate_amount
                 vals["amount"] = amt
-            if treasury and amt > 0:
-                treasury.check_sufficient_funds(amt)
-        records = super().create(vals_list)
-        records.mapped("treasury_id").invalidate_recordset(["current_balance"])
-        return records
+        return super().create(vals_list)
+
+    def write(self, vals):
+        protected = {"amount", "treasury_id", "worker_id", "payment_date"}
+        if protected.intersection(vals.keys()):
+            for rec in self:
+                if rec.state == "posted":
+                    raise UserError(_("Cannot modify financial fields of a posted worker payment. Cancel it first."))
+        return super().write(vals)
+
+    def action_post(self):
+        for rec in self:
+            if rec.state != "draft":
+                raise UserError(_("Only draft worker payments can be posted."))
+            self.env["res.company"].check_dairy_period_open(rec.payment_date, rec.company_id)
+            rec.treasury_id.check_sufficient_funds(rec.amount)
+            rec.write({"state": "posted"})
+            rec.treasury_id.invalidate_recordset(["current_balance"])
+
+    def action_cancel(self):
+        if not self.env.user.has_group("dairy_core.group_dairy_manager"):
+            raise UserError(_("Only a Dairy Manager can cancel a posted worker payment."))
+        for rec in self:
+            rec.write({"state": "cancelled"})
+            rec.treasury_id.invalidate_recordset(["current_balance"])

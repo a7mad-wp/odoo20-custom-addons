@@ -9,4 +9,4 @@ msgstr ""
 #. module: dairy_preset_factory
 #: model:ir.module.module,shortdesc:base.module_dairy_preset_factory
 msgid "Dairy Preset: Cheese Factory"
-msgstr "باقة نظام الألبان: مصنع أجبان وألبان"
+msgstr "باقة AG للألبان: مصنع أجبان وألبان"

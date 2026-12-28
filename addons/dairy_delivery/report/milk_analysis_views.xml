@@ -67,8 +67,6 @@
         <field name="view_mode">pivot,graph,list</field>
     </record>
 
-    <menuitem id="menu_dairy_reporting" name="Reporting &amp; Analytics"
-              parent="dairy_core.menu_dairy_erp_root" sequence="80" groups="dairy_core.group_dairy_accountant"/>
     <menuitem id="menu_dairy_milk_analysis" name="Milk &amp; Profit Analysis"
-              parent="menu_dairy_reporting" action="action_dairy_milk_analysis" sequence="10"/>
+              parent="dairy_core.menu_dairy_reports" action="action_dairy_milk_analysis" sequence="10"/>
 </odoo>

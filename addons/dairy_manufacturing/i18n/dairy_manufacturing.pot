@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261003\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 11:11+0000\n"
-"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"POT-Creation-Date: 2026-12-27 10:01+0000\n"
+"PO-Revision-Date: 2026-12-27 10:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -120,7 +120,7 @@ msgstr ""
 
 #. module: dairy_manufacturing
 #: model:ir.ui.menu,name:dairy_manufacturing.menu_dairy_erp_factory
-msgid "Cheese Factory & Inventory"
+msgid "Cheese Factory"
 msgstr ""
 
 #. module: dairy_manufacturing
@@ -357,13 +357,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/dairy_manufacturing/models/production_batch.py:0
 msgid ""
-"Insufficient buffalo milk in tank! Available: %.2f kg, Required: %.2f kg"
+"Insufficient buffalo milk balance! Available: %.2f kg, Required: %.2f kg"
 msgstr ""
 
 #. module: dairy_manufacturing
 #. odoo-python
 #: code:addons/dairy_manufacturing/models/production_batch.py:0
-msgid "Insufficient cow milk in tank! Available: %.2f kg, Required: %.2f kg"
+msgid "Insufficient cow milk balance! Available: %.2f kg, Required: %.2f kg"
 msgstr ""
 
 #. module: dairy_manufacturing
@@ -674,6 +674,11 @@ msgstr ""
 #. module: dairy_manufacturing
 #: model:ir.model.fields,field_description:dairy_manufacturing.field_dairy_stock_movement__ref_number
 msgid "Reference"
+msgstr ""
+
+#. module: dairy_manufacturing
+#: model_terms:ir.ui.view,arch_db:dairy_manufacturing.view_dairy_production_batch_form
+msgid "Request Deletion"
 msgstr ""
 
 #. module: dairy_manufacturing

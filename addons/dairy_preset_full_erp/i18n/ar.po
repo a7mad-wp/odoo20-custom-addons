@@ -9,4 +9,4 @@ msgstr ""
 #. module: dairy_preset_full_erp
 #: model:ir.module.module,shortdesc:base.module_dairy_preset_full_erp
 msgid "Dairy Preset: Full Commercial ERP"
-msgstr "باقة نظام الألبان: الشركة المتكاملة (Full ERP)"
+msgstr "باقة AG للألبان: الشركة المتكاملة (Full ERP)"

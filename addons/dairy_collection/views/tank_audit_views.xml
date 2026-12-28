@@ -13,6 +13,7 @@
                 <field name="expected_cow_kg"/>
                 <field name="actual_cow_kg"/>
                 <field name="variance_cow_kg"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-info="state == 'draft'"/>
             </list>
         </field>
     </record>
@@ -23,43 +24,39 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_compute_expected" string="Compute Expected Tank" type="object" class="btn-primary"/>
+                    <button name="action_compute_expected" string="Compute Expected Balance" type="object" class="btn-secondary" invisible="state == 'approved'"/>
+                    <button name="action_approve" string="Approve Audit" type="object" class="btn-primary" invisible="state == 'approved'"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" class="btn-warning" invisible="state != 'approved'" groups="dairy_core.group_dairy_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
                 </header>
                 <sheet>
                     <group>
-                        <field name="week_id"/>
-                        <field name="audit_date"/>
+                        <field name="week_id" readonly="state == 'approved'"/>
+                        <field name="audit_date" readonly="state == 'approved'"/>
                     </group>
                     <group>
-                        <group string="Buffalo Tank">
-                            <field name="expected_buffalo_kg"/>
-                            <field name="actual_buffalo_kg"/>
+                        <group string="Buffalo Milk Summary">
+                            <field name="expected_buffalo_kg" readonly="1" force_save="1"/>
+                            <field name="actual_buffalo_kg" readonly="state == 'approved'"/>
                             <field name="variance_buffalo_kg"/>
-                            <field name="avg_buffalo_price"/>
+                            <field name="avg_buffalo_price" readonly="1" force_save="1"/>
                             <field name="variance_buffalo_value"/>
                         </group>
-                        <group string="Cow Tank">
-                            <field name="expected_cow_kg"/>
-                            <field name="actual_cow_kg"/>
+                        <group string="Cow Milk Summary">
+                            <field name="expected_cow_kg" readonly="1" force_save="1"/>
+                            <field name="actual_cow_kg" readonly="state == 'approved'"/>
                             <field name="variance_cow_kg"/>
-                            <field name="avg_cow_price"/>
+                            <field name="avg_cow_price" readonly="1" force_save="1"/>
                             <field name="variance_cow_value"/>
                         </group>
                     </group>
-                    <field name="notes"/>
+                    <field name="notes" readonly="state == 'approved'"/>
                 </sheet>
                 <chatter/>
             </form>
         </field>
     </record>
 
-    <record id="action_dairy_tank_audit" model="ir.actions.act_window">
-        <field name="name">Weekly Tank Audits</field>
-        <field name="res_model">dairy.tank.audit</field>
-        <field name="view_mode">list,form</field>
-    </record>
-
-    <menuitem id="menu_dairy_erp_tank_audit" name="Weekly Tank Audits" parent="menu_dairy_erp_intake" action="action_dairy_tank_audit" sequence="30" groups="dairy_core.group_dairy_accountant"/>
     <record id="view_dairy_tank_audit_search" model="ir.ui.view">
         <field name="name">dairy.tank.audit.search</field>
         <field name="model">dairy.tank.audit</field>
@@ -67,10 +64,19 @@
             <search>
                 <field name="week_id"/>
                 <field name="audit_date"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
                 <group>
                     <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
                 </group>
             </search>
         </field>
     </record>
+
+    <record id="action_dairy_tank_audit" model="ir.actions.act_window">
+        <field name="name">Weekly Audits</field>
+        <field name="res_model">dairy.tank.audit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_dairy_erp_tank_audit" name="Weekly Audits" parent="dairy_core.menu_dairy_reports" action="action_dairy_tank_audit" sequence="20" groups="dairy_core.group_dairy_accountant"/>
 </odoo>

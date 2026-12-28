@@ -74,7 +74,7 @@ class DairyProductSale(models.Model):
             cust_sudo = rec.customer_id.sudo()
             cust_sudo.invalidate_recordset(["dairy_customer_balance"])
             limit = cust_sudo.dairy_credit_limit or 0.0
-            if limit > 0 and (cust_sudo.dairy_customer_balance + rec.total_amount) > limit:
+            if rec.company_id.sudo().dairy_enforce_credit_limit and limit > 0 and (cust_sudo.dairy_customer_balance + rec.total_amount) > limit:
                 raise ValidationError(
                     _("Customer credit limit exceeded! Current balance: %.2f + Sale: %.2f > Limit: %.2f")
                     % (cust_sudo.dairy_customer_balance, rec.total_amount, limit)

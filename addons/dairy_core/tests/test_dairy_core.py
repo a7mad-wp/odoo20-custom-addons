@@ -158,3 +158,9 @@ class TestDairyCore(TransactionCase):
         ):
             self.assertNotIn(secret_field, op_fields)
             self.assertIn(secret_field, acc_fields)
+
+    def test_07_period_lock_date_blocks_locked_dates(self):
+        self.test_company.dairy_lock_date = date(2027, 1, 15)
+        with self.assertRaises(UserError):
+            self.env["res.company"].check_dairy_period_open(date(2027, 1, 10), self.test_company)
+        self.assertTrue(self.env["res.company"].check_dairy_period_open(date(2027, 1, 16), self.test_company))

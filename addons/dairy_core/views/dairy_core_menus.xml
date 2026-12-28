@@ -16,15 +16,25 @@
         <field name="context">{'default_is_dairy_customer': True}</field>
     </record>
 
-    <menuitem id="menu_dairy_erp_root" name="Dairy ERP" sequence="10"/>
+    <!-- Root App with AG Dairy custom icon -->
+    <menuitem id="menu_dairy_erp_root"
+              name="AG Dairy"
+              web_icon="dairy_core,static/description/icon.png"
+              sequence="10"/>
 
-    <menuitem id="menu_dairy_core_partners" name="Partners" parent="menu_dairy_erp_root" sequence="20"/>
-    <menuitem id="menu_dairy_farms" name="Farms &amp; Suppliers" parent="menu_dairy_core_partners" action="action_dairy_farms" sequence="10"/>
-    <menuitem id="menu_dairy_customers" name="Customers &amp; Factories" parent="menu_dairy_core_partners" action="action_dairy_customers" sequence="20"/>
+    <!-- Top Section 2: Daily Operations -->
+    <menuitem id="menu_dairy_operations" name="Daily Operations" parent="menu_dairy_erp_root" sequence="10"/>
+    <menuitem id="menu_dairy_shift_closure" name="Shift Closures" parent="menu_dairy_operations" action="action_dairy_shift_closure" sequence="50"/>
 
-    <menuitem id="menu_dairy_core_control" name="Control &amp; Periods" parent="menu_dairy_erp_root" sequence="90"/>
-    <menuitem id="menu_dairy_accounting_week" name="Accounting Weeks" parent="menu_dairy_core_control" action="action_dairy_accounting_week" sequence="10"/>
-    <menuitem id="menu_dairy_shift_closure" name="Shift Closures" parent="menu_dairy_core_control" action="action_dairy_shift_closure" sequence="20"/>
-    <menuitem id="menu_dairy_approval_request" name="Approval Requests" parent="menu_dairy_core_control" action="action_dairy_approval_request" sequence="30"/>
-    <menuitem id="menu_dairy_price_history" name="Price History" parent="menu_dairy_core_control" action="action_dairy_price_history" sequence="40" groups="dairy_core.group_dairy_accountant"/>
+    <!-- Top Section 5: Reports -->
+    <menuitem id="menu_dairy_reports" name="Reports" parent="menu_dairy_erp_root" sequence="40" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_price_history" name="Price History" parent="menu_dairy_reports" action="action_dairy_price_history" sequence="30"/>
+
+    <!-- Top Section 6: Configuration -->
+    <menuitem id="menu_dairy_configuration" name="Configuration" parent="menu_dairy_erp_root" sequence="90" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_system_settings" name="System Settings" parent="menu_dairy_configuration" action="action_dairy_config_settings" sequence="1" groups="dairy_core.group_dairy_manager"/>
+    <menuitem id="menu_dairy_accounting_week" name="Accounting Weeks" parent="menu_dairy_configuration" action="action_dairy_accounting_week" sequence="10"/>
+    <menuitem id="menu_dairy_approval_request" name="Approval Requests" parent="menu_dairy_configuration" action="action_dairy_approval_request" sequence="20"/>
+    <menuitem id="menu_dairy_farms" name="Farms &amp; Suppliers" parent="menu_dairy_configuration" action="action_dairy_farms" sequence="30"/>
+    <menuitem id="menu_dairy_customers" name="Customers &amp; Factories" parent="menu_dairy_configuration" action="action_dairy_customers" sequence="40"/>
 </odoo>

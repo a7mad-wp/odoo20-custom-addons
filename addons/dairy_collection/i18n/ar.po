@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261003\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 11:11+0000\n"
-"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"POT-Creation-Date: 2026-12-27 10:01+0000\n"
+"PO-Revision-Date: 2026-12-27 10:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -67,7 +67,7 @@ msgstr "================\nDairy Collection\n================\n\nRaw milk intake 
 
 #. module: dairy_collection
 #: model:ir.model.constraint,message:dairy_collection.constraint_dairy_tank_audit_unique_tank_audit_week
-msgid "A weekly tank audit already exists for this accounting week!"
+msgid "A weekly audit already exists for this accounting week!"
 msgstr "يوجد جرد أسبوعي مسجل بالفعل لهذا الأسبوع المحاسبي!"
 
 #. module: dairy_collection
@@ -114,28 +114,29 @@ msgstr "أيقونة نوع النشاط"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_buffalo_kg
-msgid "Actual Buffalo in Tank (kg)"
-msgstr "الرصيد الفعلي جاموسي بالتانك (كجم)"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_buffalo_kg
-msgid "Actual Buffalo to Tank (kg)"
-msgstr "الصافي الفعلي جاموسي للتانك (كجم)"
+msgid "Actual Buffalo Balance (kg)"
+msgstr "الرصيد الفعلي جاموسي (كجم)"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_cow_kg
-msgid "Actual Cow in Tank (kg)"
-msgstr "الرصيد الفعلي بقري بالتانك (كجم)"
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_cow_kg
-msgid "Actual Cow to Tank (kg)"
-msgstr "الصافي الفعلي بقري للتانك (كجم)"
+msgid "Actual Cow Balance (kg)"
+msgstr "الرصيد الفعلي بقري (كجم)"
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
 msgid "Apply Price"
 msgstr "تطبيق السعر"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Approve Audit"
+msgstr "اعتماد الجرد"
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_tank_audit__state__approved
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_search
+msgid "Approved"
+msgstr "معتمد"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__message_attachment_count
@@ -169,8 +170,8 @@ msgstr "لبن جاموسي"
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
-msgid "Buffalo Tank"
-msgstr "تانك اللبن الجاموسي"
+msgid "Buffalo Milk Summary"
+msgstr "جرد اللبن الجاموسي"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_buffalo_kg
@@ -223,6 +224,12 @@ msgstr "لا يمكن إضافة أو تعديل استلامات في أسبو�
 
 #. module: dairy_collection
 #. odoo-python
+#: code:addons/dairy_collection/models/tank_audit.py:0
+msgid "Cannot recompute an approved weekly audit. Reset to draft first."
+msgstr "لا يمكن إعادة حساب جرد أسبوعي معتمد — أرجعه لمسودة أولاً."
+
+#. module: dairy_collection
+#. odoo-python
 #: code:addons/dairy_collection/models/milk_return.py:0
 msgid "Cannot record returns/wastage in a closed accounting week."
 msgstr "لا يمكن تسجيل مرتجعات أو هالك في أسبوع محاسبي مغلق."
@@ -236,8 +243,8 @@ msgstr "الشركة"
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
-msgid "Compute Expected Tank"
-msgstr "حساب الرصيد المتوقع للتانك"
+msgid "Compute Expected Balance"
+msgstr "حساب الرصيد المتوقع"
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
@@ -264,14 +271,14 @@ msgid "Cow Milk"
 msgstr "لبن بقري"
 
 #. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Cow Milk Summary"
+msgstr "جرد اللبن البقري"
+
+#. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
 msgid "Cow Separated from Buffalo (kg)"
 msgstr "بقري مفروز من الجاموسي (كجم)"
-
-#. module: dairy_collection
-#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
-msgid "Cow Tank"
-msgstr "تانك اللبن البقري"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__variance_cow_kg
@@ -306,13 +313,13 @@ msgstr "قيمة الخصم / الهالك"
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_good
-msgid "Customer Return (Good - Back to Tank)"
-msgstr "مرتجع عميل سليم (يعود للتانك)"
+msgid "Customer Return (Good - Added to Stock)"
+msgstr "مرتجع عميل سليم (يُضاف للرصيد)"
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_spoiled
-msgid "Customer Return (Spoiled - Not to Tank)"
-msgstr "مرتجع عميل تالف (لا يعود للتانك)"
+msgid "Customer Return (Spoiled - Excluded from Stock)"
+msgstr "مرتجع عميل تالف (لا يُضاف للرصيد)"
 
 #. module: dairy_collection
 #: model:res.groups,name:dairy_collection.group_dairy_manager
@@ -352,6 +359,7 @@ msgstr "الاسم المعروض"
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__draft
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_tank_audit__state__draft
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
 msgid "Draft"
 msgstr "مسودة"
@@ -371,12 +379,12 @@ msgstr "مسائي"
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__expected_buffalo_kg
 msgid "Expected Buffalo (kg)"
-msgstr "المتوقع جاموسي بالتانك (كجم)"
+msgstr "الرصيد المتوقع جاموسي (كجم)"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__expected_cow_kg
 msgid "Expected Cow (kg)"
-msgstr "المتوقع بقري بالتانك (كجم)"
+msgstr "الرصيد المتوقع بقري (كجم)"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__partner_id
@@ -530,11 +538,6 @@ msgid "Milk Collection Receipt:"
 msgstr "إيصال استلام لبن:"
 
 #. module: dairy_collection
-#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_intake
-msgid "Milk Intake & Quality"
-msgstr "استلام اللبن والجودة"
-
-#. module: dairy_collection
 #: model:ir.actions.report,name:dairy_collection.action_report_milk_receipt
 msgid "Milk Receipt Slip"
 msgstr "إيصال استلام لبن (PDF)"
@@ -580,6 +583,16 @@ msgstr "صباحي"
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "موعد نشاطي"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_buffalo_kg
+msgid "Net Actual Buffalo (kg)"
+msgstr "الصافي الفعلي جاموسي (كجم)"
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_cow_kg
+msgid "Net Actual Cow (kg)"
+msgstr "الصافي الفعلي بقري (كجم)"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_bulk_price_wizard__new_unit_price
@@ -639,6 +652,12 @@ msgstr "عدد الرسائل التي بها خطأ تسليم"
 
 #. module: dairy_collection
 #. odoo-python
+#: code:addons/dairy_collection/models/tank_audit.py:0
+msgid "Only a Dairy Manager can reopen an approved weekly audit."
+msgstr "المدير العام فقط يمكنه إعادة فتح جرد أسبوعي معتمد."
+
+#. module: dairy_collection
+#. odoo-python
 #: code:addons/dairy_collection/models/milk_receipt.py:0
 msgid "Only confirmed receipts can be marked as paid."
 msgstr "الاستلامات المؤكدة فقط يمكن تسجيلها كمدفوعة."
@@ -648,6 +667,11 @@ msgstr "الاستلامات المؤكدة فقط يمكن تسجيلها كم�
 #: code:addons/dairy_collection/models/milk_receipt.py:0
 msgid "Only draft receipts can be confirmed."
 msgstr "إيصالات الاستلام المسودة فقط يمكن تأكيدها."
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__tank_wastage
+msgid "Operational Wastage / Spillage"
+msgstr "هالك / عجز تشغيلي"
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__paid
@@ -670,7 +694,7 @@ msgstr "يجب إدخال البنط أكبر من صفر عند اختيار ا
 msgid ""
 "Portion of buffalo delivery separated as cow milk on the scale. Farm is "
 "billed on total; tank receives actual split."
-msgstr "كمية البقري المفروزة من الجاموسي على الميزان (تُحاسب المزرعة على الإجمالي ويستلم التانك الصافي الفعلي)."
+msgstr "كمية البقري المفروزة من الجاموسي على الميزان (تُحاسب المزرعة على الإجمالي ويُضاف الصافي الفعلي للرصيد)."
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__pricing_mode
@@ -702,7 +726,7 @@ msgstr "الكمية (كجم) يجب أن تكون أكبر من صفر."
 msgid ""
 "Raw milk intake (Fixed/Pont), separation, returns/wastage, weekly tank audit"
 " & REST API"
-msgstr "استلام اللبن الخام (ثابت/بنط)، الفرز، المرتجعات والهالك، الجرد الأسبوعي للتانك وواجهة REST API"
+msgstr "استلام اللبن الخام (ثابت/بنط)، الفرز، المرتجعات والهالك، الجرد الأسبوعي وواجهة REST API"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_return__reason
@@ -728,6 +752,12 @@ msgstr "المرجع"
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Request Deletion"
+msgstr "طلب حذف"
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
 msgid "Reset to Draft"
 msgstr "إرجاع لمسودة"
 
@@ -773,6 +803,7 @@ msgstr "الوردية"
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__state
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -790,11 +821,6 @@ msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ ا
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
 msgid "Supplier"
 msgstr "المورد / المزرعة"
-
-#. module: dairy_collection
-#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__tank_wastage
-msgid "Tank Wastage / Spillage"
-msgstr "هالك / تسريب التانك"
 
 #. module: dairy_collection
 #. odoo-python
@@ -847,11 +873,11 @@ msgstr "سعر الوحدة لا يمكن أن يكون سالباً."
 
 #. module: dairy_collection
 #: model:ir.model,name:dairy_collection.model_dairy_tank_audit
-msgid "Weekly Tank Audit"
-msgstr "الجرد الأسبوعي للتانك"
+msgid "Weekly Audit"
+msgstr "الجرد الأسبوعي"
 
 #. module: dairy_collection
 #: model:ir.actions.act_window,name:dairy_collection.action_dairy_tank_audit
 #: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_tank_audit
-msgid "Weekly Tank Audits"
-msgstr "الجرد الأسبوعي للتانك"
+msgid "Weekly Audits"
+msgstr "الجرد الأسبوعي"

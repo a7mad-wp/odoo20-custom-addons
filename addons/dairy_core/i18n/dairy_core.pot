@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261003\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 11:11+0000\n"
-"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"POT-Creation-Date: 2026-12-27 10:01+0000\n"
+"PO-Revision-Date: 2026-12-27 10:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,11 @@ msgstr ""
 #: model:ir.model.fields,help:dairy_core.field_res_partner__dairy_credit_limit
 #: model:ir.model.fields,help:dairy_core.field_res_users__dairy_credit_limit
 msgid "0 = unlimited."
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "<strong>Warning:</strong> There are"
 msgstr ""
 
 #. module: dairy_core
@@ -39,6 +44,34 @@ msgstr ""
 #. odoo-python
 #: code:addons/dairy_core/models/accounting_week.py:0
 msgid "A Reopen Reason is required before reopening a closed accounting week."
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "A pending deletion request (%s) already exists for this document!"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.module.category,name:dairy_core.module_category_dairy_erp
+#: model:ir.module.module,shortdesc:base.module_dairy_core
+#: model:ir.ui.menu,name:dairy_core.menu_dairy_erp_root
+#: model:res.groups.privilege,name:dairy_core.res_groups_privilege_dairy_erp
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_partner_form_dairy_core
+msgid "AG Dairy"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.module.module,summary:base.module_dairy_core
+msgid ""
+"AG Dairy ERP Core: Settings, Period Lock, Accounting Weeks, Shift Closures, "
+"Approvals & Price Masking"
+msgstr ""
+
+#. module: dairy_core
+#: model:res.groups,name:dairy_core.group_dairy_accountant
+msgid "Accountant"
 msgstr ""
 
 #. module: dairy_core
@@ -102,6 +135,11 @@ msgid "Advance Over Limit"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Any shift handover notes or observations..."
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.actions.act_window,name:dairy_core.action_dairy_approval_request
 #: model:ir.ui.menu,name:dairy_core.menu_dairy_approval_request
 msgid "Approval Requests"
@@ -141,6 +179,18 @@ msgid "Bi-Weekly"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Block cash/wallet/bank outflows exceeding available balance"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid ""
+"Block deliveries and product sales when customer balance exceeds credit "
+"limit"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__buffalo_price
 msgid "Buffalo Fixed Price"
 msgstr ""
@@ -159,6 +209,25 @@ msgid "By Pont"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_delete_request_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/models/shift_closure.py:0
+msgid ""
+"Cannot close shift! There are %d unconfirmed draft receipt(s)/delivery(s) in"
+" this shift. Confirm or cancel them first."
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/models/shift_closure.py:0
+msgid "Cannot refresh a closed shift."
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__changed_at
 msgid "Changed At"
 msgstr ""
@@ -170,7 +239,9 @@ msgstr ""
 
 #. module: dairy_core
 #: model:ir.model.fields.selection,name:dairy_core.selection__dairy_accounting_week__state__closed
+#: model:ir.model.fields.selection,name:dairy_core.selection__dairy_shift_closure__state__closed
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_accounting_week_search
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_search
 msgid "Closed"
 msgstr ""
 
@@ -186,6 +257,12 @@ msgid "Closed By"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Closure Stamp"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model,name:dairy_core.model_res_company
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__company_id
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__company_id
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__company_id
@@ -194,20 +271,33 @@ msgid "Company"
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.model,name:dairy_core.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.ui.menu,name:dairy_core.menu_dairy_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Confirm & Close Shift"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__dispatches_count
+msgid "Confirmed Deliveries Count"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__receipts_count
+msgid "Confirmed Receipts Count"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model,name:dairy_core.model_res_partner
 msgid "Contact"
-msgstr ""
-
-#. module: dairy_core
-#: model:ir.ui.menu,name:dairy_core.menu_dairy_core_control
-msgid "Control & Periods"
-msgstr ""
-
-#. module: dairy_core
-#: model:ir.module.module,summary:base.module_dairy_core
-msgid ""
-"Core engine for Dairy ERP: Accounting Weeks, Shift Closures, Maker-Checker "
-"Approvals, Price History & Price Masking"
 msgstr ""
 
 #. module: dairy_core
@@ -223,6 +313,7 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__create_uid
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__create_uid
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__create_uid
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__create_uid
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__create_uid
 msgid "Created by"
@@ -231,9 +322,15 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__create_date
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__create_date
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__create_date
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__create_date
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Custom message printed at the bottom of Milk Receipt PDF slips"
 msgstr ""
 
 #. module: dairy_core
@@ -305,6 +402,11 @@ msgid "Daily"
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.ui.menu,name:dairy_core.menu_dairy_operations
+msgid "Daily Operations"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model,name:dairy_core.model_dairy_accounting_week
 msgid "Dairy Accounting Week"
 msgstr ""
@@ -316,32 +418,6 @@ msgid "Dairy Credit Limit"
 msgstr ""
 
 #. module: dairy_core
-#: model:ir.ui.menu,name:dairy_core.menu_dairy_erp_root
-#: model_terms:ir.ui.view,arch_db:dairy_core.view_partner_form_dairy_core
-msgid "Dairy ERP"
-msgstr ""
-
-#. module: dairy_core
-#: model:res.groups,name:dairy_core.group_dairy_accountant
-msgid "Dairy ERP / Accountant"
-msgstr ""
-
-#. module: dairy_core
-#: model:res.groups,name:dairy_core.group_dairy_manager
-msgid "Dairy ERP / Manager"
-msgstr ""
-
-#. module: dairy_core
-#: model:res.groups,name:dairy_core.group_dairy_operator
-msgid "Dairy ERP / Operator (No Prices)"
-msgstr ""
-
-#. module: dairy_core
-#: model:ir.module.module,shortdesc:base.module_dairy_core
-msgid "Dairy ERP Core"
-msgstr ""
-
-#. module: dairy_core
 #: model:ir.model,name:dairy_core.model_dairy_approval_request
 msgid "Dairy Maker-Checker Approval Request"
 msgstr ""
@@ -349,6 +425,11 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model,name:dairy_core.model_dairy_price_history
 msgid "Dairy Partner Price History"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_res_company__dairy_lock_date
+msgid "Dairy Period Lock Date"
 msgstr ""
 
 #. module: dairy_core
@@ -378,10 +459,28 @@ msgstr ""
 
 #. module: dairy_core
 #. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "Delete: %s"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
 #: code:addons/dairy_core/models/approval_request.py:0
 msgid ""
-"Deleting confirmed record '%s' requires an approved Deletion Request from a "
-"Dairy Manager."
+"Deleting confirmed record '%s' is not allowed directly. Use the 'Request "
+"Deletion' button to get Manager approval."
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "Deletion approval request submitted by %s. Reason: %s"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "Deletion request '%s' has been sent to the Manager for approval."
 msgstr ""
 
 #. module: dairy_core
@@ -397,10 +496,33 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__display_name
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__display_name
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__display_name
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__display_name
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__display_name
+#: model:ir.model.fields,field_description:dairy_core.field_res_company__display_name
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:dairy_core.field_res_partner__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__target_name
+msgid "Document"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__res_id
+msgid "Document ID"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__res_model
+msgid "Document Type"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields.selection,name:dairy_core.selection__dairy_shift_closure__state__draft
+msgid "Draft Review"
 msgstr ""
 
 #. module: dairy_core
@@ -415,9 +537,21 @@ msgid "End Date must be on or after Start Date."
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_res_company__dairy_enforce_credit_limit
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__dairy_enforce_credit_limit
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Enforce Customer Credit Limit"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields.selection,name:dairy_core.selection__dairy_shift_closure__shift__evening
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_search
 msgid "Evening"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__auto_execute_delete
+msgid "Execute Deletion Automatically on Approval"
 msgstr ""
 
 #. module: dairy_core
@@ -519,6 +653,11 @@ msgid ""
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Freeze all operational and financial records on or before this date"
+msgstr ""
+
+#. module: dairy_core
 #: model:res.groups,comment:dairy_core.group_dairy_manager
 msgid ""
 "Full Dairy ERP access including approvals and reopening closed periods."
@@ -539,8 +678,11 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__id
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__id
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__id
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__id
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__id
+#: model:ir.model.fields,field_description:dairy_core.field_res_company__id
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__id
 #: model:ir.model.fields,field_description:dairy_core.field_res_partner__id
 msgid "ID"
 msgstr ""
@@ -581,6 +723,7 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__write_uid
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__write_uid
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__write_uid
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__write_uid
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__write_uid
 msgid "Last Updated by"
@@ -589,6 +732,7 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__write_date
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__write_date
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__write_date
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__write_date
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__write_date
 msgid "Last Updated on"
@@ -597,6 +741,11 @@ msgstr ""
 #. module: dairy_core
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_partner_form_dairy_core
 msgid "Limits & Transport"
+msgstr ""
+
+#. module: dairy_core
+#: model:res.groups,name:dairy_core.group_dairy_manager
+msgid "Manager"
 msgstr ""
 
 #. module: dairy_core
@@ -638,9 +787,19 @@ msgid "Milk Customer / Factory"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Milk Deliveries (Delivered)"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_res_partner__is_dairy_farm
 #: model:ir.model.fields,field_description:dairy_core.field_res_users__is_dairy_farm
 msgid "Milk Farm / Supplier"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Milk Intake (Confirmed)"
 msgstr ""
 
 #. module: dairy_core
@@ -679,9 +838,21 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: dairy_core
+#: model:res.groups.privilege,placeholder:dairy_core.res_groups_privilege_dairy_erp
+msgid "No"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,help:dairy_core.field_res_company__dairy_lock_date
+#: model:ir.model.fields,help:dairy_core.field_res_config_settings__dairy_lock_date
+msgid ""
+"No operational or financial dairy document dated on or before this date can "
+"be created, modified, or deleted."
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__notes
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__notes
-#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__notes
 msgid "Notes"
 msgstr ""
 
@@ -739,6 +910,12 @@ msgstr ""
 
 #. module: dairy_core
 #. odoo-python
+#: code:addons/dairy_core/models/shift_closure.py:0
+msgid "Only a Dairy Manager can reopen a closed shift."
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
 #: code:addons/dairy_core/models/accounting_week.py:0
 msgid "Only closed weeks can be reopened."
 msgstr ""
@@ -775,12 +952,17 @@ msgstr ""
 
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__opening_buffalo_kg
-msgid "Opening Buffalo (kg)"
+msgid "Opening Buffalo Balance (kg)"
 msgstr ""
 
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__opening_cow_kg
-msgid "Opening Cow (kg)"
+msgid "Opening Cow Balance (kg)"
+msgstr ""
+
+#. module: dairy_core
+#: model:res.groups,name:dairy_core.group_dairy_operator
+msgid "Operator (No Prices)"
 msgstr ""
 
 #. module: dairy_core
@@ -797,11 +979,6 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_price_history__partner_role
 msgid "Partner Role"
-msgstr ""
-
-#. module: dairy_core
-#: model:ir.ui.menu,name:dairy_core.menu_dairy_core_partners
-msgid "Partners"
 msgstr ""
 
 #. module: dairy_core
@@ -822,6 +999,38 @@ msgid "Per kg"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Period Closing & Financial Controls"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__dairy_lock_date
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Period Lock Date"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/models/res_company.py:0
+msgid ""
+"Period is locked up to %s! Cannot create, modify, or delete records on or "
+"before the lock date."
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "Please enter a clear reason for deletion."
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_res_company__dairy_prevent_negative_treasury
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__dairy_prevent_negative_treasury
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Prevent Negative Treasury Balance"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields.selection,name:dairy_core.selection__dairy_approval_request__request_type__price_change
 msgid "Price Change"
 msgstr ""
@@ -833,8 +1042,31 @@ msgid "Price History"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Printing & External API"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__dairy_api_key
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "REST API Secret Key"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__reason
 msgid "Reason"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_delete_request_wizard__reason
+msgid "Reason for Deletion"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_res_company__dairy_receipt_footer
+#: model:ir.model.fields,field_description:dairy_core.field_res_config_settings__dairy_receipt_footer
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Receipt Print Footer"
 msgstr ""
 
 #. module: dairy_core
@@ -858,6 +1090,11 @@ msgid "Reference"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Refresh Totals"
+msgstr ""
+
+#. module: dairy_core
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_approval_request_form
 msgid "Reject"
 msgstr ""
@@ -874,8 +1111,36 @@ msgid "Reopen Reason"
 msgstr ""
 
 #. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Reopen Shift"
+msgstr ""
+
+#. module: dairy_core
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_accounting_week_form
 msgid "Reopen Week"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.ui.menu,name:dairy_core.menu_dairy_reports
+msgid "Reports"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/models/approval_request.py:0
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_delete_request_wizard_form
+msgid "Request Deletion Approval"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model,name:dairy_core.model_dairy_delete_request_wizard
+msgid "Request Record Deletion Approval"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "Request Sent"
 msgstr ""
 
 #. module: dairy_core
@@ -896,6 +1161,11 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__returns_wastage_kg
+msgid "Returns / Wastage (kg)"
+msgstr ""
+
+#. module: dairy_core
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_price_history_search
 msgid "Role"
 msgstr ""
@@ -903,6 +1173,11 @@ msgstr ""
 #. module: dairy_core
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_partner_form_dairy_core
 msgid "Roles & Balances"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_delete_request_wizard_form
+msgid "Send Request to Manager"
 msgstr ""
 
 #. module: dairy_core
@@ -929,6 +1204,22 @@ msgid "Shift Date"
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__notes
+msgid "Shift Handover Notes"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "Shift Selection"
+msgstr ""
+
+#. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/models/shift_closure.py:0
+msgid "Shift is already closed."
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__start_date
 msgid "Start Date"
 msgstr ""
@@ -936,6 +1227,7 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__state
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__state
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__state
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_accounting_week_search
 #: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_approval_request_search
 msgid "Status"
@@ -967,6 +1259,17 @@ msgid "Submitted By"
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.actions.act_window,name:dairy_core.action_dairy_config_settings
+#: model:ir.ui.menu,name:dairy_core.menu_dairy_system_settings
+msgid "System Settings"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid "System-Calculated Shift Summary (Read-Only)"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_approval_request__res_model
 msgid "Target Model"
 msgstr ""
@@ -977,8 +1280,39 @@ msgid "Target Record ID"
 msgstr ""
 
 #. module: dairy_core
+#. odoo-python
+#: code:addons/dairy_core/wizard/delete_request_wizard.py:0
+msgid "Target document no longer exists."
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "Thank you..."
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.constraint,message:dairy_core.constraint_dairy_shift_closure_unique_shift_closure_company
-msgid "This shift is already closed for the selected date and company!"
+msgid "This shift record already exists for the selected date and company!"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_list
+msgid "Total Buffalo In"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_list
+msgid "Total Buffalo Out"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_list
+msgid "Total Cow In"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_list
+msgid "Total Cow Out"
 msgstr ""
 
 #. module: dairy_core
@@ -1000,6 +1334,11 @@ msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: dairy_core
+#: model:ir.model.fields,field_description:dairy_core.field_dairy_shift_closure__draft_pending_count
+msgid "Unconfirmed Drafts in Shift"
+msgstr ""
+
+#. module: dairy_core
 #: model:ir.model.fields,field_description:dairy_core.field_dairy_accounting_week__name
 msgid "Week Title"
 msgstr ""
@@ -1013,4 +1352,28 @@ msgstr ""
 #. module: dairy_core
 #: model:ir.model.fields.selection,name:dairy_core.selection__res_partner__dairy_settlement_cycle__weekly
 msgid "Weekly"
+msgstr ""
+
+#. module: dairy_core
+#: model:ir.model.fields,help:dairy_core.field_dairy_approval_request__auto_execute_delete
+msgid ""
+"When enabled, approving a Delete Record request immediately deletes the "
+"target document."
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_delete_request_wizard_form
+msgid "Write why this confirmed document needs to be deleted..."
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.res_config_settings_view_form_dairy
+msgid "X-API-Key header required by /api/v1/dairy/receipts"
+msgstr ""
+
+#. module: dairy_core
+#: model_terms:ir.ui.view,arch_db:dairy_core.view_dairy_shift_closure_form
+msgid ""
+"unconfirmed draft document(s) in this shift. You must confirm or cancel them"
+" before closing the shift."
 msgstr ""

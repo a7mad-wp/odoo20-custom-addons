@@ -195,7 +195,7 @@ class ResPartner(models.Model):
 
         if "dairy.financial.transaction" in self.env:
             for partner, tx_type, amt in self.env["dairy.financial.transaction"].sudo()._read_group(
-                domain=[("partner_id", "in", pids)],
+                domain=[("partner_id", "in", pids), ("state", "=", "posted")],
                 groupby=["partner_id", "tx_type"],
                 aggregates=["amount:sum"],
             ):

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261003\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 11:11+0000\n"
-"PO-Revision-Date: 2026-12-26 11:11+0000\n"
+"POT-Creation-Date: 2026-12-27 10:01+0000\n"
+"PO-Revision-Date: 2026-12-27 10:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -67,7 +67,7 @@ msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.constraint,message:dairy_collection.constraint_dairy_tank_audit_unique_tank_audit_week
-msgid "A weekly tank audit already exists for this accounting week!"
+msgid "A weekly audit already exists for this accounting week!"
 msgstr ""
 
 #. module: dairy_collection
@@ -114,27 +114,28 @@ msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_buffalo_kg
-msgid "Actual Buffalo in Tank (kg)"
-msgstr ""
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_buffalo_kg
-msgid "Actual Buffalo to Tank (kg)"
+msgid "Actual Buffalo Balance (kg)"
 msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__actual_cow_kg
-msgid "Actual Cow in Tank (kg)"
-msgstr ""
-
-#. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_cow_kg
-msgid "Actual Cow to Tank (kg)"
+msgid "Actual Cow Balance (kg)"
 msgstr ""
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_bulk_price_wizard_form
 msgid "Apply Price"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Approve Audit"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_tank_audit__state__approved
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_search
+msgid "Approved"
 msgstr ""
 
 #. module: dairy_collection
@@ -169,7 +170,7 @@ msgstr ""
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
-msgid "Buffalo Tank"
+msgid "Buffalo Milk Summary"
 msgstr ""
 
 #. module: dairy_collection
@@ -223,6 +224,12 @@ msgstr ""
 
 #. module: dairy_collection
 #. odoo-python
+#: code:addons/dairy_collection/models/tank_audit.py:0
+msgid "Cannot recompute an approved weekly audit. Reset to draft first."
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
 #: code:addons/dairy_collection/models/milk_return.py:0
 msgid "Cannot record returns/wastage in a closed accounting week."
 msgstr ""
@@ -236,7 +243,7 @@ msgstr ""
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
-msgid "Compute Expected Tank"
+msgid "Compute Expected Balance"
 msgstr ""
 
 #. module: dairy_collection
@@ -264,13 +271,13 @@ msgid "Cow Milk"
 msgstr ""
 
 #. module: dairy_collection
-#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
-msgid "Cow Separated from Buffalo (kg)"
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
+msgid "Cow Milk Summary"
 msgstr ""
 
 #. module: dairy_collection
-#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
-msgid "Cow Tank"
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__cow_separated_kg
+msgid "Cow Separated from Buffalo (kg)"
 msgstr ""
 
 #. module: dairy_collection
@@ -306,12 +313,12 @@ msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_good
-msgid "Customer Return (Good - Back to Tank)"
+msgid "Customer Return (Good - Added to Stock)"
 msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__customer_return_spoiled
-msgid "Customer Return (Spoiled - Not to Tank)"
+msgid "Customer Return (Spoiled - Excluded from Stock)"
 msgstr ""
 
 #. module: dairy_collection
@@ -352,6 +359,7 @@ msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_receipt__state__draft
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_tank_audit__state__draft
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
 msgid "Draft"
 msgstr ""
@@ -530,11 +538,6 @@ msgid "Milk Collection Receipt:"
 msgstr ""
 
 #. module: dairy_collection
-#: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_intake
-msgid "Milk Intake & Quality"
-msgstr ""
-
-#. module: dairy_collection
 #: model:ir.actions.report,name:dairy_collection.action_report_milk_receipt
 msgid "Milk Receipt Slip"
 msgstr ""
@@ -579,6 +582,16 @@ msgstr ""
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__my_activity_date_deadline
 msgid "My Activity Deadline"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_buffalo_kg
+msgid "Net Actual Buffalo (kg)"
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__actual_cow_kg
+msgid "Net Actual Cow (kg)"
 msgstr ""
 
 #. module: dairy_collection
@@ -639,6 +652,12 @@ msgstr ""
 
 #. module: dairy_collection
 #. odoo-python
+#: code:addons/dairy_collection/models/tank_audit.py:0
+msgid "Only a Dairy Manager can reopen an approved weekly audit."
+msgstr ""
+
+#. module: dairy_collection
+#. odoo-python
 #: code:addons/dairy_collection/models/milk_receipt.py:0
 msgid "Only confirmed receipts can be marked as paid."
 msgstr ""
@@ -647,6 +666,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/dairy_collection/models/milk_receipt.py:0
 msgid "Only draft receipts can be confirmed."
+msgstr ""
+
+#. module: dairy_collection
+#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__tank_wastage
+msgid "Operational Wastage / Spillage"
 msgstr ""
 
 #. module: dairy_collection
@@ -728,6 +752,12 @@ msgstr ""
 
 #. module: dairy_collection
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+msgid "Request Deletion"
+msgstr ""
+
+#. module: dairy_collection
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_form
+#: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_tank_audit_form
 msgid "Reset to Draft"
 msgstr ""
 
@@ -773,6 +803,7 @@ msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__state
+#: model:ir.model.fields,field_description:dairy_collection.field_dairy_tank_audit__state
 msgid "Status"
 msgstr ""
 
@@ -789,11 +820,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:dairy_collection.field_dairy_milk_receipt__supplier_id
 #: model_terms:ir.ui.view,arch_db:dairy_collection.view_dairy_milk_receipt_search
 msgid "Supplier"
-msgstr ""
-
-#. module: dairy_collection
-#: model:ir.model.fields.selection,name:dairy_collection.selection__dairy_milk_return__entry_type__tank_wastage
-msgid "Tank Wastage / Spillage"
 msgstr ""
 
 #. module: dairy_collection
@@ -847,11 +873,11 @@ msgstr ""
 
 #. module: dairy_collection
 #: model:ir.model,name:dairy_collection.model_dairy_tank_audit
-msgid "Weekly Tank Audit"
+msgid "Weekly Audit"
 msgstr ""
 
 #. module: dairy_collection
 #: model:ir.actions.act_window,name:dairy_collection.action_dairy_tank_audit
 #: model:ir.ui.menu,name:dairy_collection.menu_dairy_erp_tank_audit
-msgid "Weekly Tank Audits"
+msgid "Weekly Audits"
 msgstr ""

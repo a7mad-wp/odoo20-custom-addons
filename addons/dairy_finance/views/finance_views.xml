@@ -60,17 +60,18 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <!-- 2. Treasury Transfers -->
+    <!-- 2. Treasury Transfers (Draft -> Posted) -->
     <record id="view_dairy_treasury_transfer_list" model="ir.ui.view">
         <field name="name">dairy.treasury.transfer.list</field>
         <field name="model">dairy.treasury.transfer</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="state == 'cancelled'">
                 <field name="name"/>
                 <field name="transfer_date"/>
                 <field name="from_treasury_id"/>
                 <field name="to_treasury_id"/>
                 <field name="amount" sum="Total Transferred"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'"/>
             </list>
         </field>
     </record>
@@ -80,20 +81,26 @@
         <field name="model">dairy.treasury.transfer</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_post" string="Confirm Transfer" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel Transfer" type="object" class="btn-secondary" invisible="state != 'posted'" groups="dairy_core.group_dairy_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
-                            <field name="transfer_date"/>
-                            <field name="amount"/>
+                            <field name="transfer_date" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
                         </group>
                         <group>
-                            <field name="from_treasury_id"/>
-                            <field name="to_treasury_id"/>
+                            <field name="from_treasury_id" readonly="state != 'draft'"/>
+                            <field name="to_treasury_id" readonly="state != 'draft'"/>
                         </group>
                     </group>
-                    <field name="notes"/>
+                    <field name="notes" readonly="state != 'draft'"/>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -106,6 +113,7 @@
                 <field name="name"/>
                 <field name="from_treasury_id"/>
                 <field name="to_treasury_id"/>
+                <filter string="Posted" name="posted" domain="[('state', '=', 'posted')]"/>
             </search>
         </field>
     </record>
@@ -162,12 +170,12 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <!-- 4. Financial Transactions / Vouchers -->
+    <!-- 4. Financial Transactions / Vouchers (Draft -> Posted + Request Deletion) -->
     <record id="view_dairy_financial_transaction_list" model="ir.ui.view">
         <field name="name">dairy.financial.transaction.list</field>
         <field name="model">dairy.financial.transaction</field>
         <field name="arch" type="xml">
-            <list decoration-success="direction == 'in'" decoration-warning="direction == 'out'">
+            <list decoration-success="direction == 'in' and state == 'posted'" decoration-warning="direction == 'out' and state == 'posted'" decoration-muted="state == 'cancelled'">
                 <field name="name"/>
                 <field name="tx_date"/>
                 <field name="week_id" optional="show"/>
@@ -176,6 +184,7 @@
                 <field name="partner_id"/>
                 <field name="treasury_id"/>
                 <field name="amount" sum="Total Amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'"/>
             </list>
         </field>
     </record>
@@ -185,23 +194,29 @@
         <field name="model">dairy.financial.transaction</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_post" string="Confirm Voucher" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel Voucher" type="object" class="btn-secondary" invisible="state != 'posted'" groups="dairy_core.group_dairy_manager"/>
+                    <button name="action_request_deletion" string="Request Deletion" type="object" class="btn-outline-danger" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
-                            <field name="tx_date"/>
-                            <field name="week_id"/>
-                            <field name="tx_type"/>
+                            <field name="tx_date" readonly="state != 'draft'"/>
+                            <field name="week_id" readonly="state != 'draft'"/>
+                            <field name="tx_type" readonly="state != 'draft'"/>
                             <field name="direction"/>
                         </group>
                         <group>
-                            <field name="treasury_id"/>
-                            <field name="partner_id"/>
-                            <field name="expense_category_id" invisible="tx_type != 'general_expense'"/>
-                            <field name="amount"/>
+                            <field name="treasury_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="expense_category_id" invisible="tx_type != 'general_expense'" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
                         </group>
                     </group>
-                    <field name="description"/>
+                    <field name="description" readonly="state != 'draft'"/>
                 </sheet>
                 <chatter/>
             </form>
@@ -216,6 +231,7 @@
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="treasury_id"/>
+                <filter string="Posted" name="posted" domain="[('state', '=', 'posted')]"/>
                 <filter string="Inflow" name="inflow" domain="[('direction', '=', 'in')]"/>
                 <filter string="Outflow" name="outflow" domain="[('direction', '=', 'out')]"/>
                 <group>
@@ -292,12 +308,12 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <!-- 6. Worker Payments -->
+    <!-- 6. Worker Payments (Draft -> Posted) -->
     <record id="view_dairy_worker_payment_list" model="ir.ui.view">
         <field name="name">dairy.worker.payment.list</field>
         <field name="model">dairy.worker.payment</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="state == 'cancelled'">
                 <field name="name"/>
                 <field name="payment_date"/>
                 <field name="worker_id"/>
@@ -305,6 +321,7 @@
                 <field name="days_worked"/>
                 <field name="treasury_id"/>
                 <field name="amount" sum="Total Paid"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'"/>
             </list>
         </field>
     </record>
@@ -314,23 +331,29 @@
         <field name="model">dairy.worker.payment</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_post" string="Confirm Payment" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel Payment" type="object" class="btn-secondary" invisible="state != 'posted'" groups="dairy_core.group_dairy_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
-                            <field name="payment_date"/>
-                            <field name="week_id"/>
-                            <field name="worker_id"/>
-                            <field name="payment_type"/>
+                            <field name="payment_date" readonly="state != 'draft'"/>
+                            <field name="week_id" readonly="state != 'draft'"/>
+                            <field name="worker_id" readonly="state != 'draft'"/>
+                            <field name="payment_type" readonly="state != 'draft'"/>
                         </group>
                         <group>
-                            <field name="days_worked"/>
-                            <field name="treasury_id"/>
-                            <field name="amount"/>
+                            <field name="days_worked" readonly="state != 'draft'"/>
+                            <field name="treasury_id" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
                         </group>
                     </group>
-                    <field name="notes"/>
+                    <field name="notes" readonly="state != 'draft'"/>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -342,6 +365,7 @@
             <search>
                 <field name="name"/>
                 <field name="worker_id"/>
+                <filter string="Posted" name="posted" domain="[('state', '=', 'posted')]"/>
                 <group>
                     <filter string="Worker" name="grp_worker" context="{'group_by': 'worker_id'}"/>
                     <filter string="Accounting Week" name="grp_week" context="{'group_by': 'week_id'}"/>
@@ -356,7 +380,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <!-- 7. Partner Weekly Settlements -->
+    <!-- 7. Partner Weekly Invoices & Statements (Quantities + Detail Lines + PDF + Treasury Payout) -->
     <record id="view_dairy_partner_invoice_list" model="ir.ui.view">
         <field name="name">dairy.partner.invoice.list</field>
         <field name="model">dairy.partner.invoice</field>
@@ -365,9 +389,13 @@
                 <field name="week_id"/>
                 <field name="partner_type"/>
                 <field name="partner_id"/>
-                <field name="amount" sum="Net Amount"/>
+                <field name="total_buffalo_kg" sum="Total Buffalo"/>
+                <field name="total_cow_kg" sum="Total Cow"/>
+                <field name="gross_week_amount" sum="Total Gross"/>
+                <field name="advances_paid_week_amount" sum="Total Advances"/>
+                <field name="amount" sum="Net Amount Due"/>
                 <field name="paid_amount" sum="Paid Amount"/>
-                <field name="payment_method"/>
+                <field name="voucher_id"/>
                 <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'approved'"/>
             </list>
         </field>
@@ -379,28 +407,90 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="action_refresh_breakdown" string="Refresh Breakdown" type="object" class="btn-secondary" invisible="state == 'paid'"/>
                     <button name="action_submit" string="Submit" type="object" class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_approve" string="Approve" type="object" class="btn-success" invisible="state != 'submitted'" groups="dairy_core.group_dairy_manager"/>
-                    <button name="action_mark_paid" string="Mark Paid" type="object" class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_mark_paid" string="Pay / Collect via Treasury" type="object" class="btn-primary" invisible="state != 'approved'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,paid"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_week_operations" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="operations_count" widget="statinfo" string="Week Operations"/>
+                        </button>
+                    </div>
                     <group>
-                        <group>
+                        <group string="Partner &amp; Period">
                             <field name="week_id" readonly="state != 'draft'"/>
                             <field name="partner_type" readonly="state != 'draft'"/>
                             <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="total_buffalo_kg" readonly="1"/>
+                            <field name="total_cow_kg" readonly="1"/>
                         </group>
-                        <group>
-                            <field name="amount" readonly="state != 'draft'"/>
-                            <field name="paid_amount"/>
-                            <field name="payment_method"/>
+                        <group string="System Breakdown (Read-Only)">
+                            <field name="gross_week_amount" readonly="1"/>
+                            <field name="returns_week_amount" readonly="1" invisible="partner_type == 'farm'"/>
+                            <field name="advances_paid_week_amount" readonly="1"/>
+                            <field name="amount" readonly="1" class="fw-bold"/>
+                            <field name="partner_running_balance" readonly="1"/>
                         </group>
                     </group>
-                    <field name="notes"/>
+                    <group string="Treasury Settlement Execution">
+                        <group>
+                            <field name="treasury_id" readonly="state == 'paid'"/>
+                            <field name="payment_method" readonly="state == 'paid'"/>
+                        </group>
+                        <group>
+                            <field name="paid_amount" readonly="state == 'paid'"/>
+                            <field name="voucher_id" invisible="not voucher_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Week Advances &amp; Payments">
+                            <field name="transaction_ids" readonly="1">
+                                <list>
+                                    <field name="tx_date"/>
+                                    <field name="name"/>
+                                    <field name="tx_type"/>
+                                    <field name="treasury_id"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" readonly="state == 'paid'"/>
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter/>
             </form>
+        </field>
+    </record>
+
+    <!-- Bulk Generate Weekly Invoices button on Accounting Week -->
+    <record id="view_dairy_accounting_week_form_settlement" model="ir.ui.view">
+        <field name="name">dairy.accounting.week.form.settlement</field>
+        <field name="model">dairy.accounting.week</field>
+        <field name="inherit_id" ref="dairy_core.view_dairy_accounting_week_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_weekly_invoices" string="Generate All Weekly Invoices" type="object" class="btn-info" groups="dairy_core.group_dairy_accountant"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Smart Button on Farm / Customer Partner Form -->
+    <record id="view_partner_form_weekly_invoices" model="ir.ui.view">
+        <field name="name">res.partner.form.weekly.invoices</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_weekly_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        invisible="not is_dairy_farm and not is_dairy_customer" groups="dairy_core.group_dairy_accountant">
+                    <field name="dairy_weekly_invoice_count" widget="statinfo" string="Weekly Invoices"/>
+                </button>
+            </xpath>
         </field>
     </record>
 
@@ -427,12 +517,12 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_dairy_erp_finance" name="Treasury &amp; Payroll" parent="dairy_core.menu_dairy_erp_root" sequence="60" groups="dairy_core.group_dairy_accountant"/>
+    <menuitem id="menu_dairy_erp_finance" name="Finance &amp; Payroll" parent="dairy_core.menu_dairy_erp_root" sequence="30" groups="dairy_core.group_dairy_accountant"/>
     <menuitem id="menu_dairy_treasury" name="Treasury Accounts" parent="menu_dairy_erp_finance" action="action_dairy_treasury_account" sequence="10"/>
     <menuitem id="menu_dairy_vouchers" name="Vouchers &amp; Expenses" parent="menu_dairy_erp_finance" action="action_dairy_financial_transaction" sequence="20"/>
     <menuitem id="menu_dairy_transfers" name="Treasury Transfers" parent="menu_dairy_erp_finance" action="action_dairy_treasury_transfer" sequence="30"/>
     <menuitem id="menu_dairy_settlements" name="Weekly Settlements" parent="menu_dairy_erp_finance" action="action_dairy_partner_invoice" sequence="40"/>
     <menuitem id="menu_dairy_workers" name="Workers" parent="menu_dairy_erp_finance" action="action_dairy_worker" sequence="50"/>
     <menuitem id="menu_dairy_worker_payments" name="Worker Payments" parent="menu_dairy_erp_finance" action="action_dairy_worker_payment" sequence="60"/>
-    <menuitem id="menu_dairy_expense_categories" name="Expense Categories" parent="menu_dairy_erp_finance" action="action_dairy_expense_category" sequence="70"/>
+    <menuitem id="menu_dairy_expense_categories" name="Expense Categories" parent="dairy_core.menu_dairy_configuration" action="action_dairy_expense_category" sequence="50"/>
 </odoo>

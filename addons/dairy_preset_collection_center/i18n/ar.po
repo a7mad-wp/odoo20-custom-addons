@@ -9,4 +9,4 @@ msgstr ""
 #. module: dairy_preset_collection_center
 #: model:ir.module.module,shortdesc:base.module_dairy_preset_collection_center
 msgid "Dairy Preset: Collection Center"
-msgstr "باقة نظام الألبان: مركز تجميع وتوزيع لبن"
+msgstr "باقة AG للألبان: مركز تجميع وتوزيع لبن"

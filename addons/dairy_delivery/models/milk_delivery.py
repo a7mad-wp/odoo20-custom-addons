@@ -208,6 +208,7 @@ class DairyMilkDelivery(models.Model):
             ddate = vals.get('date') or fields.Date.context_today(self)
             shift = vals.get('shift') or 'morning'
             cid = vals.get('company_id') or self.env.company.id
+            self.env['res.company'].check_dairy_period_open(ddate, self.env['res.company'].browse(cid))
             self._check_shift_not_closed(ddate, shift, cid)
             if not vals.get('week_id'):
                 w = Week.sudo().find_week_for_date(ddate, cid)
@@ -261,7 +262,7 @@ class DairyMilkDelivery(models.Model):
             cust_sudo.invalidate_recordset(['dairy_customer_balance'])
             limit = cust_sudo.dairy_credit_limit or 0.0
             this_total = rec.sudo().total_amount
-            if limit > 0:
+            if rec.company_id.sudo().dairy_enforce_credit_limit and limit > 0:
                 current_balance = cust_sudo.dairy_customer_balance
                 if current_balance + this_total > limit:
                     raise ValidationError(
@@ -276,3 +277,7 @@ class DairyMilkDelivery(models.Model):
 
     def action_reset_draft(self):
         self.write({'state': 'draft'})
+
+    def action_request_deletion(self):
+        self.ensure_one()
+        return self.env['dairy.approval.request'].open_delete_request_wizard(self)
